@@ -72,6 +72,8 @@ class CatalogController < ApplicationController
   before_action :redirect_browse
 
   configure_blacklight do |config|
+    config.bootstrap_version = 5
+
     # chris beer recommended for latest version of unapi
     config.unapi = {
       'oai_dc_xml' => { :content_type => 'text/xml' }
@@ -180,6 +182,8 @@ class CatalogController < ApplicationController
 
     # Custom index view components
     config.index.constraints_component = ConstraintsComponent
+    config.index.document_component = DocumentComponent
+    config.index.facet_group_component = FacetGroupComponent
 
     # solr field configuration for search results/index views
     config.index.title_field = 'fulltitle_display', 'fulltitle_vern_display' #display as 'fulltitle_vern / title : subtitle'
@@ -220,15 +224,14 @@ class CatalogController < ApplicationController
     #
     # :show may be set to false if you don't want the facet to be drawn in the
     # facet bar
-    #if  RAILS_ENV = 'development'
-    #config.add_facet_field 'availability_facet', :label => 'Availability Status', :limit => 30, :collapse => false
-    #end
+
     config.add_facet_field 'online', :label => 'Access', :limit => 2, :collapse => false
     config.add_facet_field 'format',
                            label: 'Format',
                            limit: 10,
                            collapse: false,
                            include_in_advanced_search: true,
+                           advanced_search_component: AdvancedFacetFieldCheckboxesComponent,
                            advanced_search_order: 1,
                            sort: 'count'
     config.add_facet_field 'location',
@@ -247,15 +250,15 @@ class CatalogController < ApplicationController
                            show: true,
                            include_in_advanced_search: true,
                            if: :has_search_parameters?,
+                           component: RangeFacetComponent,
                            advanced_search_component: AdvancedRangeLimitComponent,
                            advanced_search_order: 0
-
-    config.add_facet_field 'workid_facet', :label => 'Work', :show => false
     config.add_facet_field 'language_facet',
                            label: 'Language',
                            limit: 5,
                            show: true,
                            include_in_advanced_search: true,
+                           advanced_search_component: AdvancedFacetFieldCheckboxesComponent,
                            advanced_search_order: 2,
                            sort: 'count'
     config.add_facet_field 'fast_topic_facet', :label => 'Subject', :limit => 5, if: :has_search_parameters?
@@ -263,9 +266,7 @@ class CatalogController < ApplicationController
     config.add_facet_field 'fast_era_facet', :label => 'Subject: Era', :limit => 5, if: :has_search_parameters?
     config.add_facet_field 'fast_genre_facet', :label => 'Genre', :limit => 5, if: :has_search_parameters?
     config.add_facet_field 'subject_content_facet', :label => 'Fiction/Non-Fiction', :limit => 5, if: :has_search_parameters?
-    config.add_facet_field 'lc_alpha_facet', :label => 'Call Number', :limit => 5, :show => false
     config.add_facet_field 'hierarchy_facet', :hierarchy => true
-    config.add_facet_field 'authortitle_facet', :show => false, :label => "Author-Title"
     # Display only top 10 call number levels server-side, render remainder via ajax
     config.add_facet_field 'lc_callnum_facet',
                            if: :has_search_parameters?,
@@ -281,25 +282,37 @@ class CatalogController < ApplicationController
      }
  }
 
-    config.add_facet_field 'collection', :show => false
-
-
     config.add_facet_field 'acquired_dt_query',  label: 'Date Acquired', query: {
       last_1_week: { label: 'Since last week', fq: "acquired_dt:[NOW-14DAY TO NOW-7DAY]"},
       last_1_month: { label: 'Since last month', fq: "acquired_dt:[NOW-30DAY TO NOW-7DAY]"},
       last_1_years: { label: 'Since last year', fq: "acquired_dt:[NOW-1YEAR TO NOW-7DAY]"}
     }, if: :has_search_parameters?
 
+    # Facets not shown in side bar, but available for filtering
+    config.add_facet_field 'author_corp_roman_facet', show: false, include_in_request: false, label: "Author: Corporate Name (Roman)"
+    config.add_facet_field 'author_event_roman_facet', show: false, include_in_request: false, label: "Author: Event (Roman)"
+    config.add_facet_field 'author_pers_roman_facet', show: false, include_in_request: false, label: "Author: Personal Name (Roman)"
+    config.add_facet_field 'authortitle_facet', show: false, include_in_request: false, label: "Author-Title"
+    config.add_facet_field 'availability_facet', show: false, include_in_request: false, label: "Availability"
+    config.add_facet_field 'collection', show: false, include_in_request: false, label: "Collection"
+    config.add_facet_field 'ebsco_title_facet', show: false, include_in_request: false, label: "EBSCO Title"
+    config.add_facet_field 'format_main_facet', show: false, include_in_request: false, label: "Format Main"
+    config.add_facet_field 'source', show: false, include_in_request: false, label: 'Source'
+    config.add_facet_field 'statcode_facet', show: false, include_in_request: false, label: "Stat Code"
+    config.add_facet_field 'subject_overlay_facet', show: false, include_in_request: false, label: 'Subject Overlay'
+    config.add_facet_field 'subject_work_lc_facet', show: false, include_in_request: false, label: "Subject: Work LC"
+    config.add_facet_field 'workid_facet', show: false, include_in_request: false, label: 'Work'
 
-    # config.add_facet_field 'facet', :multiple => true
-    # config.add_facet_field 'first_facet,last_facet', :pivot => ['first_facet', 'last_facet']
-    # config.add_facet_field 'my_query_field', :query => { 'label' => 'value:1', 'label2' => 'value:2'}
-    # config.add_facet_field 'facet', :single => true
-    # config.add_facet_field 'facet', :tag => 'my_tag', :ex => 'my_tag'
+    # Generate staff-only subject facet fields based on the given pattern
+    %w[topic genr pers corp event era geo gen sub].each do |type|
+      %w[lc lcgft lcjsh fast aat agrovoc homoit mesh rbmscv zst local unk other].each do |source|
+        facet_field_name = "subject_#{type}_#{source}_facet"
+        config.add_facet_field facet_field_name, show: false, include_in_request: false, label: "Subject: #{type.capitalize} #{source.upcase}"
+      end
+    end
 
     #config.default_solr_params[:'facet.field'] = config.facet_fields.keys
     config.add_facet_fields_to_solr_request!
-
 
     # Have BL send all facet field names to Solr, which has been the default
     # previously. Simply remove these lines if you'd rather use Solr request
@@ -881,5 +894,4 @@ class CatalogController < ApplicationController
       current_user: current_user
     }
   end
-
 end
