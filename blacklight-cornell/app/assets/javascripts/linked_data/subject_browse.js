@@ -109,8 +109,6 @@ function SubjectDataBrowse() {
       $('#comment-container').removeClass();
       $('#comment-container').addClass('col-sm-12').addClass('col-md-12').addClass('col-lg-12');
     }
-    // Show the acknowledgement box if any text is present
-    toggleAcknowledgements();
   };
 
   function qidAndLabel(data) {
@@ -119,7 +117,7 @@ function SubjectDataBrowse() {
       qid: data.entity?.split('/')[4] || 'x'
     }
   };
-
+  
   // we can use the wikidata QID to get an entity description from DBpedia
   async function getDbpediaDescription(data = {}) {
     const { qid, label } = qidAndLabel(data);
@@ -143,8 +141,6 @@ function SubjectDataBrowse() {
       $('#dbp-comment').text(wdDescription);
       $('#dbp-comment').show();
     }
-    // Show the acknowledgement box if any text is present
-    toggleAcknowledgements();
   };
 
   function showDetails({ dbpedia, wikidata }) {
@@ -155,6 +151,7 @@ function SubjectDataBrowse() {
     } else {
       displayCatalogMetadata();
     }
+    displayAcknowledgement();
   };
   
   function displayCatalogMetadata() {
@@ -166,22 +163,24 @@ function SubjectDataBrowse() {
     $('#ref-info').addClass('mt-4');
   };
 
+  // Drop acknowledgement elements that nothing was rendered into, and only show
+  // the acknowledgement container if at least one of them has content
+  function displayAcknowledgement() {
+    $('#wiki-acknowledge, #wiki-image-acknowledge').each(function() {
+      if (!this.innerHTML.trim().length) $(this).remove();
+    });
+    if ($('#ld-acknowledge').children().length) {
+      $('#ld-acknowledge').removeClass('d-none');
+    } else {
+      $('#ld-acknowledge').remove();
+    }
+  };
+
   // Relies on both presence of value and ability to display this data
   function canRender(propertyName, value) {
     return !!value && !ldExcluder.isPropertyExcluded(propertyName);
   };
 
-  // Removes 'd-none' when either ack span has text.
-  function toggleAcknowledgements() {
-    const hasWikiText = $('#wiki-acknowledge').text().trim().length > 0;
-    const hasImgText  = $('#wiki-image-acknowledge').text().trim().length > 0;
-    const $box = $('#wiki-acknowledge, #wiki-image-acknowledge').closest('.ld-acknowledge');
-    if (hasWikiText || hasImgText) {
-      $box.removeClass('d-none');
-    } else {
-      $box.addClass('d-none');
-    }
-  }
   return { renderLinkedData };
 };
 
