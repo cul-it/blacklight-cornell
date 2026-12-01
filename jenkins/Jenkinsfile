@@ -1,7 +1,25 @@
-// True when every file changed since the last build of this branch/PR is CHANGELOG.md,
-// e.g. the dev -> main PR picking up the merged release-notes PR. Merge commits list no
-// files, so they are ignored. A first build (no change set) returns false and runs tests.
-def onlyChangelogChanged() {
+// ===========================================================================
+// Changelog-only check
+//
+// Skips integration tests when CHANGELOG.md is the ONLY file that changed.
+// It looks at two things, and skips if EITHER shows only CHANGELOG.md:
+//
+//   1. What changed since this branch's last Jenkins build
+//        -> catches the dev -> main PR picking up the merged release notes
+//   2. What's different from the branch it will merge into
+//        -> catches brand-new changelog-only branches (no last build yet)
+//
+// When in doubt (nothing to compare, or an error), tests RUN.
+// ===========================================================================
+
+// True if the list has files and every one is CHANGELOG.md.
+def onlyChangelog(List paths) {
+    return !paths.isEmpty() && paths.every { it == 'CHANGELOG.md' }
+}
+
+// Check 1: files changed since the last build of this branch/PR.
+// Empty on a branch's first build.
+def filesSinceLastBuild() {
     def paths = []
     for (changeSet in currentBuild.changeSets) {
         for (entry in changeSet.items) {
@@ -10,7 +28,33 @@ def onlyChangelogChanged() {
             }
         }
     }
-    return !paths.isEmpty() && paths.every { it == 'CHANGELOG.md' }
+    return paths
+}
+
+// Check 2: files that differ from the branch this one merges into.
+//   PR build        -> compare to the PR's target (e.g. dev)
+//   plain branch    -> compare to dev
+//   dev or main     -> nothing to compare to, skip this check
+def filesVsTarget() {
+    def target = env.CHANGE_TARGET ?: (env.BRANCH_NAME in ['dev', 'main'] ? null : 'dev')
+    if (!target) {
+        return []
+    }
+    try {
+        // Download the latest target branch. The repo is public, so no login needed.
+        sh "git fetch --no-tags --quiet https://github.com/cul-it/blacklight-cornell.git +refs/heads/${target}:refs/remotes/compare/${target}"
+        // List files changed on this branch since it split off from the target.
+        def out = sh(script: "git diff --name-only refs/remotes/compare/${target}...HEAD", returnStdout: true).trim()
+        return out ? out.tokenize('\n') : []
+    } catch (err) {
+        echo "Could not compare against ${target} (${err}); running tests."
+        return []
+    }
+}
+
+// Used by the "Integration tests" stage's `when` block below.
+def onlyChangelogChanged() {
+    return onlyChangelog(filesSinceLastBuild()) || onlyChangelog(filesVsTarget())
 }
 
 pipeline {
@@ -33,7 +77,7 @@ pipeline {
         // Skip integration tests for release-notes-only changes:
         //  - automated release-notes PRs (copilot-changelog-*, opened by
         //    .github/workflows/changelog-copilot.yml)
-        //  - builds whose only change is CHANGELOG.md (dev -> main PR updated with the notes)
+        //  - builds where CHANGELOG.md is the only file changed (see onlyChangelogChanged)
         // Skipped stages still report SUCCESS to GitHub.
         stage("Integration tests") {
             when {

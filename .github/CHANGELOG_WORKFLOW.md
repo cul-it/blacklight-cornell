@@ -61,11 +61,13 @@ flowchart LR
 Jenkins skips the test suite when **either** is true:
 
 - The branch is a release-notes branch (`copilot-changelog-*`)
-- The **only** file changed since the last build is `CHANGELOG.md`
+- `CHANGELOG.md` is the **only** file changed, compared to either:
+  - the branch's last Jenkins build, **or**
+  - the branch it merges into (`dev` for plain branches)
 
 Skipped builds still show ✅ on GitHub, so you can merge.
 
-> ⚠️ A branch's **first** Jenkins build always runs the full tests. There's no earlier build to compare against.
+> 💡 Hand-edited changelog branches are skipped too, even on their first build. Change any other file and the tests run.
 
 ---
 
