@@ -5,6 +5,7 @@
 
 ### 🐛 Bug Fixes
 
+- Adding note update to tes tif test still are ignored.
 - Fix search result and bookmark counters so page 2 starts at 21 instead of double-counting the page offset (DACCESS-1028: https://culibrary.atlassian.net/browse/DACCESS-1028) (#2557)
 - Fix changelog automation to create one release-notes PR per sprint and skip Jenkins integration tests for CHANGELOG-only changes, with a new workflow guide (DACCESS-952: https://culibrary.atlassian.net/browse/DACCESS-952) (#2559)
 
