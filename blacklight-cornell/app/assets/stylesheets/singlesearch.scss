@@ -305,7 +305,7 @@ div.view-all {
 // Match autocomplete suggestions to main site
 // -----------------------------------------------//
 .ui-widget {
-  font-family: $font-family-base !important;
+  font-family: $font-family-base !important; // use site font rather than best bets verdana
   li { font-size: 16px; }
 }
 
