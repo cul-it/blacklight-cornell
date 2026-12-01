@@ -1,3 +1,62 @@
+// ===========================================================================
+// Changelog-only check
+//
+// Skips integration tests when CHANGELOG.md is the ONLY file that changed.
+// It looks at two things, and skips if EITHER shows only CHANGELOG.md:
+//
+//   1. What changed since this branch's last Jenkins build
+//        -> catches the dev -> main PR picking up the merged release notes
+//   2. What's different from the branch it will merge into
+//        -> catches brand-new changelog-only branches (no last build yet)
+//
+// When in doubt (nothing to compare, or an error), tests RUN.
+// ===========================================================================
+
+// True if the list has files and every one is CHANGELOG.md.
+def onlyChangelog(List paths) {
+    return !paths.isEmpty() && paths.every { it == 'CHANGELOG.md' }
+}
+
+// Check 1: files changed since the last build of this branch/PR.
+// Empty on a branch's first build.
+def filesSinceLastBuild() {
+    def paths = []
+    for (changeSet in currentBuild.changeSets) {
+        for (entry in changeSet.items) {
+            for (file in entry.affectedFiles) {
+                paths << file.path
+            }
+        }
+    }
+    return paths
+}
+
+// Check 2: files that differ from the branch this one merges into.
+//   PR build        -> compare to the PR's target (e.g. dev)
+//   plain branch    -> compare to dev
+//   dev or main     -> nothing to compare to, skip this check
+def filesVsTarget() {
+    def target = env.CHANGE_TARGET ?: (env.BRANCH_NAME in ['dev', 'main'] ? null : 'dev')
+    if (!target) {
+        return []
+    }
+    try {
+        // Download the latest target branch. The repo is public, so no login needed.
+        sh "git fetch --no-tags --quiet https://github.com/cul-it/blacklight-cornell.git +refs/heads/${target}:refs/remotes/compare/${target}"
+        // List files changed on this branch since it split off from the target.
+        def out = sh(script: "git diff --name-only refs/remotes/compare/${target}...HEAD", returnStdout: true).trim()
+        return out ? out.tokenize('\n') : []
+    } catch (err) {
+        echo "Could not compare against ${target} (${err}); running tests."
+        return []
+    }
+}
+
+// Used by the "Integration tests" stage's `when` block below.
+def onlyChangelogChanged() {
+    return onlyChangelog(filesSinceLastBuild()) || onlyChangelog(filesVsTarget())
+}
+
 pipeline {
     agent any
     environment {
@@ -15,66 +74,84 @@ pipeline {
         booleanParam(name: 'TEST_BUILD_NO_CACHE', defaultValue: false, description: 'Rebuild test image with --no-cache') // --no-cache option that can be manually triggered on builds with Jenkins
     }
     stages {
-        // use this version for normal situations
-        stage("Cucumber tests") {
-            steps {
-                echo "The branch is ${env.GIT_BRANCH}"
-                echo "Running Cucumber tests with ${params.NUM_PROCESSES} processes"
-                timeout(120) {
-                    wrap([$class: 'Xvfb', additionalOptions: '', assignedLabels: '', autoDisplayName: true, debug: true, displayNameOffset: 0, installationName: 'default', parallelBuild: true, screen: '1024x758x24', timeout: 25]) {
-                        sh """
-                            export FEATURE=${params.CUCUMBER_FEATURE_TESTS}
-                            export JENKINS_WORKSPACE=${WORKSPACE}
-                            export NUM_PROCESSES=${params.NUM_PROCESSES}
-                            export TEST_ID=${env.TEST_ID}
-                            export TEST_BUILD_NO_CACHE=${params.TEST_BUILD_NO_CACHE}
-                            ./jenkins/cucumber-features.sh
-                        """
+        // Skip integration tests for release-notes-only changes:
+        //  - automated release-notes PRs (copilot-changelog-*, opened by
+        //    .github/workflows/changelog-copilot.yml)
+        //  - builds where CHANGELOG.md is the only file changed (see onlyChangelogChanged)
+        // Skipped stages still report SUCCESS to GitHub.
+        stage("Integration tests") {
+            when {
+                not {
+                    anyOf {
+                        branch pattern: "copilot-changelog-.*", comparator: "REGEXP"
+                        changeRequest branch: "copilot-changelog-.*", comparator: "REGEXP"
+                        expression { onlyChangelogChanged() }
                     }
                 }
             }
-        }
+            stages {
+                // use this version for normal situations
+                stage("Cucumber tests") {
+                    steps {
+                        echo "The branch is ${env.GIT_BRANCH}"
+                        echo "Running Cucumber tests with ${params.NUM_PROCESSES} processes"
+                        timeout(120) {
+                            wrap([$class: 'Xvfb', additionalOptions: '', assignedLabels: '', autoDisplayName: true, debug: true, displayNameOffset: 0, installationName: 'default', parallelBuild: true, screen: '1024x758x24', timeout: 25]) {
+                                sh """
+                                    export FEATURE=${params.CUCUMBER_FEATURE_TESTS}
+                                    export JENKINS_WORKSPACE=${WORKSPACE}
+                                    export NUM_PROCESSES=${params.NUM_PROCESSES}
+                                    export TEST_ID=${env.TEST_ID}
+                                    export TEST_BUILD_NO_CACHE=${params.TEST_BUILD_NO_CACHE}
+                                    ./jenkins/cucumber-features.sh
+                                """
+                            }
+                        }
+                    }
+                }
 
-        stage("Rspec tests") {
-            steps {
-                echo "Running Rspec tests"
-                timeout(90) {
-                    wrap([$class: 'Xvfb', additionalOptions: '', assignedLabels: '', autoDisplayName: true, debug: true, displayNameOffset: 0, installationName: 'default', parallelBuild: true, screen: '1024x758x24', timeout: 25]) {
-                        sh """
-                            export JENKINS_WORKSPACE=${WORKSPACE}
-                            export TEST_ID=${env.TEST_ID}
-                            ./jenkins/rspec.sh
-                        """
+                stage("Rspec tests") {
+                    steps {
+                        echo "Running Rspec tests"
+                        timeout(90) {
+                            wrap([$class: 'Xvfb', additionalOptions: '', assignedLabels: '', autoDisplayName: true, debug: true, displayNameOffset: 0, installationName: 'default', parallelBuild: true, screen: '1024x758x24', timeout: 25]) {
+                                sh """
+                                    export JENKINS_WORKSPACE=${WORKSPACE}
+                                    export TEST_ID=${env.TEST_ID}
+                                    ./jenkins/rspec.sh
+                                """
+                            }
+                        }
                     }
                 }
-            }
-        }
-        stage('Publish Coverage (RCov)') {
-            steps {
-                echo "Publishing RCov-style coverage"
-                publishHTML(target: [
-                    allowMissing: false,
-                    alwaysLinkToLastBuild: true,
-                    keepAll: true,
-                    reportDir: "${WORKSPACE}/blacklight-cornell/coverage/rcov",
-                    reportFiles: 'index.html',
-                    reportName: 'Code Coverage Report (RCov)',
-                    reportTitles: 'Discovery and Access Team Code Coverage (RCov)'
-                ])
-            }
-        }
-        stage('Publish Coverage (SimpleCov HTML)') {
-            steps {
-                echo "Publishing SimpleCov HTML coverage"
-                publishHTML(target: [
-                    allowMissing: false,
-                    alwaysLinkToLastBuild: true,
-                    keepAll: true,
-                    reportDir: "${WORKSPACE}/blacklight-cornell/coverage",
-                    reportFiles: 'index.html',
-                    reportName: 'SimpleCov HTML Coverage',
-                    reportTitles: 'Discovery and Access Team SimpleCov Coverage'
-                ])
+                stage('Publish Coverage (RCov)') {
+                    steps {
+                        echo "Publishing RCov-style coverage"
+                        publishHTML(target: [
+                            allowMissing: false,
+                            alwaysLinkToLastBuild: true,
+                            keepAll: true,
+                            reportDir: "${WORKSPACE}/blacklight-cornell/coverage/rcov",
+                            reportFiles: 'index.html',
+                            reportName: 'Code Coverage Report (RCov)',
+                            reportTitles: 'Discovery and Access Team Code Coverage (RCov)'
+                        ])
+                    }
+                }
+                stage('Publish Coverage (SimpleCov HTML)') {
+                    steps {
+                        echo "Publishing SimpleCov HTML coverage"
+                        publishHTML(target: [
+                            allowMissing: false,
+                            alwaysLinkToLastBuild: true,
+                            keepAll: true,
+                            reportDir: "${WORKSPACE}/blacklight-cornell/coverage",
+                            reportFiles: 'index.html',
+                            reportName: 'SimpleCov HTML Coverage',
+                            reportTitles: 'Discovery and Access Team SimpleCov Coverage'
+                        ])
+                    }
+                }
             }
         }
     }
