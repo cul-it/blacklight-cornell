@@ -50,6 +50,7 @@ gem "rufus-scheduler"
 gem "sassc-rails" # TODO: This has reached end of life, will need to replace when we remove sprockets
 gem "savon" # TODO: We might not need this - see https://culibrary.atlassian.net/browse/DACCESS-605 (SerialsSolutions?)
 gem "sprockets", "< 4.0" # Sprockets 4+ doesn't accept regexp in precompile directives
+gem "json", "< 3.0" # json 3 removed `create_additions:`, which sprockets 3.x passes when loading the asset manifest (breaks production boot)
 gem "status-page"
 gem "terser", "~> 1.1"
 gem "ultraviolet"
@@ -74,7 +75,6 @@ group :development, :test do
   gem "rspec"
   gem "rspec-rails"
   gem "selenium-webdriver"
-  gem "webrat"
 end
 
 group :development, :test, :integration do

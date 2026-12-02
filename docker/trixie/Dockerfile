@@ -9,10 +9,12 @@ ARG GIT_COMMIT=0.0
 
 FROM ruby:${RUBY_VERSION}-slim-trixie AS ruby_base
 
+# git and libvips are left out of the final image to avoid unfixed High CVEs (libvips is unused;
+#   git is only needed by bundler, so it's installed in the bundler stages below).
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y build-essential=12.* \
-    cron=3.* default-libmysqlclient-dev=1.1.* git=1:2.47.* \
-    libvips42t64=8.16.* pkg-config=1.8.* libyaml-dev=0.2.* && \
+    cron=3.* default-libmysqlclient-dev=1.1.* \
+    pkg-config=1.8.* libyaml-dev=0.2.* && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* /usr/share/doc /usr/share/man
 
@@ -31,7 +33,9 @@ ENV RAILS_LOG_TO_STDOUT="1" \
 
 WORKDIR ${APP_PATH}
 COPY ./blacklight-cornell/Gemfile ./blacklight-cornell/Gemfile.lock ./
-RUN bundle install
+# git is needed to install git-sourced gems
+RUN apt-get update -qq && apt-get install --no-install-recommends -y git=1:2.47.* && \
+    bundle install
 
 # Copy blacklight-cornell app
 COPY ./blacklight-cornell ${APP_PATH}
@@ -57,7 +61,9 @@ ENV RAILS_LOG_TO_STDOUT="1" \
 WORKDIR ${APP_PATH}
 COPY ./blacklight-cornell/Gemfile ./blacklight-cornell/Gemfile.lock ./
 COPY ./mount /app
-RUN bundle config set --local with "${RAILS_ENV}" && \
+# git is needed to install git-sourced gems
+RUN apt-get update -qq && apt-get install --no-install-recommends -y git=1:2.47.* && \
+    bundle config set --local with "${RAILS_ENV}" && \
     bundle config set --local without "${BUNDLE_WITHOUT}" && \
     bundle install && \
     gem install aws-sdk-s3 -v '~> 1.199' && \
