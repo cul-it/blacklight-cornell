@@ -6,7 +6,7 @@ header {
     display: inline-block;
     line-height: 1em;
     font-family: $font-family-cul;
-    @include font-size(2.2rem);
+    @include font-size(2.25rem);
   	a {
       color: $dark-gray;
       text-decoration: none;
