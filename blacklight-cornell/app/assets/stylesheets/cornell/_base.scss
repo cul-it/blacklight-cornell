@@ -49,6 +49,7 @@ footer {
 h2 { 
 	margin: 1rem 0;
 	@include font-size(1.6rem);
+	font-weight: 400;
 }
 h3 {
 	@include font-size(1.4rem);
