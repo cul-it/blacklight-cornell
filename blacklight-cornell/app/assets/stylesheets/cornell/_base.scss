@@ -48,9 +48,12 @@ footer {
 
 h2 { 
 	margin: 1rem 0;
-	font-size: 26px;
+	@include font-size(1.6rem);
 }
-h3 { font-size: 20px; line-height: 1.5em;}
+h3 {
+	@include font-size(1.4rem);
+	line-height: 1.5em;
+}
 
 // Home page text
 // ------------------------

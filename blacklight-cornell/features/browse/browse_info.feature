@@ -7,12 +7,12 @@ Feature: Browse info
 	@browse
 	Scenario: View an author authority record for a personal name
 	Given I request the personal name author item view for Jauss, Hans Robert
-	Then I should see the text 'Total Works By:'
+	Then I should see the text 'works by'
 
 	@browse
 	Scenario: View a subject authority record for a geographic name
 	Given I request the geographic name subject item view for China > History
-	Then I should see the text 'Total Works About:'
+	Then I should see the text 'works about'
 
   @browse
   Scenario: View an author title authority record for a work
