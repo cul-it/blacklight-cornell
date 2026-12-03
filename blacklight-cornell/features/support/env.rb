@@ -183,24 +183,32 @@ After do
 end
 
 # https://github.com/teampoltergeist/poltergeist/issues/375#issuecomment-112860044
-def wait_for_ajax
-  timeout = [Capybara.default_max_wait_time, 60].max
-  Timeout.timeout(timeout) do
-    loop until finished_all_ajax_requests?
+# Polls jQuery.active against a deadline instead of wrapping the poll in
+# Timeout.timeout. Timeout can interrupt a WebDriver HTTP call mid-response,
+# leaving an unread response on the persistent connection so the next command
+# receives the previous command's result.
+AJAX_POLL_INTERVAL = 0.1
+
+def wait_for_ajax(timeout: [Capybara.default_max_wait_time, 60].max)
+  return unless Capybara.current_driver == Capybara.javascript_driver
+
+  deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + timeout
+  until finished_all_ajax_requests?
+    if Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
+      warn "wait_for_ajax: jQuery.active still > 0 after #{timeout}s on #{page.current_url}"
+      break
+    end
+    sleep AJAX_POLL_INTERVAL
   end
 end
 
 def finished_all_ajax_requests?
-  begin
-    page.evaluate_script('(typeof jQuery !== "undefined") ? jQuery.active : 0').zero?
-  rescue Capybara::NotSupportedByDriverError => e
-    true
-  rescue Exception => e
-    puts 'Exception in finished_all_ajax_requests?'
-    puts "Exception Class: #{ e.class.name }"
-    puts "Exception Message: #{ e.message }"
-    true
-  end
+  page.evaluate_script('window.jQuery ? jQuery.active : 0').to_i.zero?
+rescue Capybara::NotSupportedByDriverError
+  true
+rescue StandardError => e
+  warn "finished_all_ajax_requests?: #{e.class}: #{e.message}"
+  true
 end
 
 @all_item_view
