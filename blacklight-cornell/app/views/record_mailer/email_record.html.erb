@@ -1,12 +1,23 @@
+<!DOCTYPE html>
 <html lang="en">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+        <style>
+            p, ul { margin: 5px 0; }
+            body { margin: 20px; }
+        </style>
+    </head>
     <body>
     <%- if @message.present? -%>
-        <p><%= t('blacklight.email.text.message', :message => @message) %><p>
-        <p>---</p>
+    <div style="margin-bottom: 15px;">
+        <p><%= t('blacklight.email.text.message', :message => @message) %></p>
+        <p>-----</p>
+    </div>
     <%- end -%>
 
     <% @documents.each_with_index do |document, index| %>
         <% semantics = document.to_semantic_values %>
+        <div style="margin-bottom: 30px;">
         <p><strong><a href="<%= polymorphic_url(document, {:only_path => false}.merge(@url_gen_params)) %>">
         <% if semantics[:title].present? %>
             <%= semantics[:title].join(" ") %>
@@ -16,7 +27,6 @@
         </a></strong></p>
         <%= render_email_field(semantics, "author") %>
         <%= render_email_field(semantics, "format") %>
-        <%= render_email_field(semantics, "language") %>
         <% if @availability[index].present? %>
             <p><%= t('blacklight.email.text.availability') %></p>
             <ul>
@@ -25,9 +35,16 @@
             <% end %>
             </ul>
         <% end %>
-        <% if index < @documents.length - 1 %>
-            <p>---</p>
-        <% end %>
+        </div>
     <% end %>
+    <p>Need assistance or have questions? <a href="https://www.library.cornell.edu/get-help/ask">Ask a librarian</a>.</p>
+    <div style="margin-top: 15px;">
+        <p>Thank you,</p>
+        <p>Cornell University Library</p>
+        <a href="https://www.library.cornell.edu">
+            <p>library.cornell.edu</p>
+            <%= image_tag '/img/CULibraryRed.svg', alt: 'Cornell University Library Logo', style: 'max-width: 175px; height: auto;' %>
+        </a>
+    </div>
     </body>
 </html>

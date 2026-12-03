@@ -41,6 +41,9 @@ BlacklightCornell::Application.configure do
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "example.com" }
 
+  # Set the asset host for mailer templates
+  config.action_mailer.asset_host = "http://example.com"
+
   # Print deprecation notices to the stderr.
   config.active_support.deprecation = :stderr
 
