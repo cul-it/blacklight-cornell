@@ -11,10 +11,11 @@ FROM ruby:${RUBY_VERSION}-slim-trixie AS ruby_base
 
 # git and libvips are left out of the final image to avoid unfixed High CVEs (libvips is unused;
 #   git is only needed by bundler, so it's installed in the bundler stages below).
+# login.defs and passwd are listed to upgrade the base image's shadow package to the patched security release.
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y build-essential=12.* \
     cron=3.* default-libmysqlclient-dev=1.1.* \
-    pkg-config=1.8.* libyaml-dev=0.2.* && \
+    pkg-config=1.8.* libyaml-dev=0.2.* login.defs=1:4.17.* passwd=1:4.17.* && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* /usr/share/doc /usr/share/man
 
