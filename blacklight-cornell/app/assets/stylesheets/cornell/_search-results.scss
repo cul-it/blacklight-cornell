@@ -12,7 +12,7 @@ body.book_bags-index #documents .document {
 .blacklight-title_display {
 	margin: 0 0 .5em 0;
 	font-weight: normal;
-	font-size: 1.4rem;
+	@include font-size(1.2rem);
 	a {
 		margin-left: .25em;
 	}

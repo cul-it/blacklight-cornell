@@ -157,7 +157,7 @@ div.view-all {
   li {
     margin-bottom: .75rem;
     line-height: 1.5em;
-    font-size: 1rem;
+    font-size: .9rem;
   }
   i {
     color: $link-color;
@@ -269,8 +269,9 @@ div.view-all {
 .top-results {
   text-transform: uppercase;
   font-weight: 700;
-  padding-top: .3rem;
+  padding-top: .5rem;
   padding-right: .75rem;
+  font-size: .9rem;
 }
 #jumpbar {
   padding-bottom: 1em;
