@@ -10,7 +10,7 @@ ARG GIT_COMMIT=0.0
 FROM ruby:${RUBY_VERSION}-slim-trixie AS ruby_base
 
 # git and libvips are left out of the final image to avoid unfixed High CVEs (libvips is unused;
-#   git is only needed by bundler, so it's installed in the bundler stages below).
+#   git is only needed by bundler, so it's installed in the bundler stages and development images below).
 # login.defs and passwd are listed to upgrade the base image's shadow package to the patched security release.
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y build-essential=12.* \
@@ -141,6 +141,15 @@ RUN groupadd -r ${GROUP} && useradd -r -g ${GROUP} ${USER} && \
     chown -R ${USER}:${GROUP} /home/crunner && \
     chmod gu+rw /var/run && chmod gu+s /usr/sbin/cron && \
     touch /var/log/cron.log
+
+# git is only installed in development images so git-sourced gems can be updated inside a running container;
+# (my-account, requests, etc); It's kept out of other images to avoid unfixed High CVEs.
+RUN if [ "${RAILS_ENV}" = "development" ]; then \
+      apt-get update -qq && \
+      apt-get install --no-install-recommends -y git=1:2.47.* && \
+      apt-get clean && \
+      rm -rf /var/lib/apt/lists/*; \
+    fi
 
 # Copy application code from builder
 COPY --from=web_app_bundler --chown=${USER}:${GROUP} ${BUNDLE_PATH} ${BUNDLE_PATH}
