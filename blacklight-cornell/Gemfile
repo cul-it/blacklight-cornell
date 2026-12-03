@@ -20,7 +20,7 @@ gem "dotenv-rails"
 gem "ebsco-eds"
 gem "font-awesome-rails"
 gem "exception_notification"
-gem "htmlentities" # No longer updated: https://culibrary.atlassian.net/browse/DACCESS-1044
+gem "htmlentities" # TODO: No longer updated: https://culibrary.atlassian.net/browse/DACCESS-1044
 gem "httpclient"
 gem "jquery-rails"
 gem "jquery-ui-rails", "8.0.0"
@@ -32,9 +32,9 @@ gem "omniauth", "~> 2.2"
 gem "omniauth-saml", "~> 2.2"
 gem "omniauth-rails_csrf_protection"
 gem "piwik_analytics", "~> 1.0.1"
-gem "puma", "~> 7.2"
+gem "puma", "~> 8.1"
 gem "rack-cors", require: "rack/cors"
-gem "redis-session-store"
+gem "redis-session-store" # TODO: No longer updated and pins redis to < 6.0: https://culibrary.atlassian.net/browse/DACCESS-1050
 gem "repost"
 gem "rexml"
 gem "rsolr"
@@ -51,7 +51,7 @@ gem "yaml_db"
 
 gem "blacklight_cornell_requests", git: "https://github.com/cul-it/blacklight-cornell-requests", tag: "v5.6"
 gem "cul-folio-edge", git: "https://github.com/cul-it/cul-folio-edge"
-gem "my_account", git: "https://github.com/cul-it/cul-my-account", branch: "dev"
+gem "my_account", git: "https://github.com/cul-it/cul-my-account", branch: "DACCESS-1020-sprockets4"
 
 group :development, :test do
   gem "awesome_print"

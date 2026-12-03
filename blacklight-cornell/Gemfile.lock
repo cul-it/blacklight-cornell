@@ -27,10 +27,10 @@ GIT
 
 GIT
   remote: https://github.com/cul-it/cul-my-account
-  revision: 41823b52ea2e0752e26b2a8bccffb737ac371396
-  branch: dev
+  revision: 0227a3fff03b5a8cce1ce8e8d912fa98c29878d6
+  branch: DACCESS-1020-sprockets4
   specs:
-    my_account (2.6.3)
+    my_account (2.6.4)
       blacklight (>= 7.0, < 9.0)
       cul-folio-edge (> 3.3)
       haml
@@ -490,7 +490,7 @@ GEM
     mime-types (3.7.1)
       logger
       mime-types-data (~> 3.2025, >= 3.2025.0507)
-    mime-types-data (3.2026.1129)
+    mime-types-data (3.2026.1202)
     mini_mime (1.1.5)
     mini_portile2 (2.8.9)
     mini_racer (0.22.2)
@@ -600,7 +600,7 @@ GEM
       byebug (~> 13.0)
       pry (>= 0.13, < 0.17)
     public_suffix (4.0.7)
-    puma (7.2.4)
+    puma (8.1.4)
       nio4r (~> 2.0)
     raabro (1.5.0)
     racc (1.8.1)
@@ -817,7 +817,7 @@ GEM
       addressable
       faraday (>= 1.9, < 3)
       nokogiri (>= 1.13.9)
-    webmock (4.0.0)
+    webmock (4.1.0)
       addressable (>= 2.8.0)
       crack (>= 0.4.6)
       hashdiff (>= 0.4.0, < 2.0.0)
@@ -902,7 +902,7 @@ DEPENDENCIES
   piwik_analytics (~> 1.0.1)
   pry
   pry-byebug
-  puma (~> 7.2)
+  puma (~> 8.1)
   rack-cors
   rails (~> 8.1.0)
   rails-controller-testing
