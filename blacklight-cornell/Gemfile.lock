@@ -27,14 +27,14 @@ GIT
 
 GIT
   remote: https://github.com/cul-it/cul-my-account
-  revision: 0227a3fff03b5a8cce1ce8e8d912fa98c29878d6
-  branch: DACCESS-1020-sprockets4
+  revision: cbd8e9fd032b66583e17c52b3f97ba8f1aba8c69
+  branch: dev
   specs:
     my_account (2.6.4)
       blacklight (>= 7.0, < 9.0)
       cul-folio-edge (> 3.3)
       haml
-      rails (~> 8.0)
+      rails (~> 8.1)
       rest-client
       sprockets-rails
       xml-simple
@@ -436,7 +436,7 @@ GEM
       thor (>= 0.14, < 2.0)
     jquery-ui-rails (8.0.0)
       railties (>= 3.2.16)
-    json (2.21.2)
+    json (3.2.0)
     kaminari (1.3.3)
       activesupport (>= 4.1.0)
       kaminari-actionview (= 1.3.3)
