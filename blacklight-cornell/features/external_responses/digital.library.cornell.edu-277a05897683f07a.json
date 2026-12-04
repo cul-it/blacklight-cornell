@@ -1,0 +1,57 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=building+sustainable+hybrid+organizations%3A+the+case+of+commercial+microfinance+organizations&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "chla2795421",
+          "title_tesim": [
+            "The Literature of forestry and agroforestry"
+          ],
+          "creator_facet_tesim": [
+            "McDonald, Peter; Lassoie, J. P."
+          ],
+          "collection_tesim": [
+            "Core Historical Literature of Agriculture"
+          ],
+          "date_tesim": [
+            "1996"
+          ]
+        },
+        {
+          "id": "chla2188814",
+          "title_tesim": [
+            "The Literature of agricultural engineering"
+          ],
+          "creator_facet_tesim": [
+            "Hall, Carl W.; Olsen, Wallace C."
+          ],
+          "collection_tesim": [
+            "Core Historical Literature of Agriculture"
+          ],
+          "date_tesim": [
+            "1992"
+          ]
+        },
+        {
+          "id": "chla2742217",
+          "title_tesim": [
+            "The literature of crop science"
+          ],
+          "creator_facet_tesim": [
+            "Olsen, Wallace C."
+          ],
+          "collection_tesim": [
+            "Core Historical Literature of Agriculture"
+          ],
+          "date_tesim": [
+            "1995"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 8
+      }
+    }
+  }
+}

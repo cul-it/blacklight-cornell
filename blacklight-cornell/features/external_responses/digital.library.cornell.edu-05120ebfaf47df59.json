@@ -1,0 +1,48 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=If+Only+They%E2%80%99+Ask%3A+Gender%2C+Recruitment%2C+and+Political+Ambition&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "hearth4732504_5372_001",
+          "title_tesim": [
+            "Journal of home economics: Volume 82, Number 4"
+          ],
+          "collection_tesim": [
+            "Home Economics Archive: Research, Tradition and History"
+          ],
+          "date_tesim": [
+            "1990"
+          ]
+        },
+        {
+          "id": "hearth4732504_5370_001",
+          "title_tesim": [
+            "Journal of home economics: Volume 82, Number 1"
+          ],
+          "collection_tesim": [
+            "Home Economics Archive: Research, Tradition and History"
+          ],
+          "date_tesim": [
+            "1990"
+          ]
+        },
+        {
+          "id": "may855504",
+          "title_tesim": [
+            "Reform and repeal : a sermon preached of Fast-Day, April 6, 1854, and Legal anarchy, a sermon preached on June 4, 1854, after the rendition of Anthony Burns"
+          ],
+          "collection_tesim": [
+            "Samuel J. May Anti-Slavery Pamphlet Collection"
+          ],
+          "date_tesim": [
+            "1854"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 162
+      }
+    }
+  }
+}

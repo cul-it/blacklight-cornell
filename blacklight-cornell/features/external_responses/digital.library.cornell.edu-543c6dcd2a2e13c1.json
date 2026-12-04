@@ -1,0 +1,66 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=george+burr+upton&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "ss:31876661",
+          "title_tesim": [
+            "George Lincoln Burr Caricature"
+          ],
+          "collection_tesim": [
+            "Campus Artifacts, Art & Memorabilia"
+          ],
+          "description_tesim": [
+            "\"George Lincoln Burr, Cornell Class of 1877, was Cornell University President Andrew D. White's personal secretary and librarian. Originally hired when he was a sophomore, Burr worked closely and collaboratively with President White in collecting the over 30,000 books that White donated to the Cornell University Library. When this collection was moved to the new University Library (now Uris Library), Burr became the first curator of the White Historical Library. He is credited with building and enriching the Library’s collections on the Reformation and witchcraft. He was also a popular professor in the Cornell History department\" [After 1879, the White collection became the product of a partnership between White and his talented librarian. Each traveled to Europe on extended book-buying trips, and both had an astute eye for valuable and uncommon books.\n\nThe artist, Roland Herbert Bainton, a renowned Yale historian and Reformation scholar, wrote a biography of Mr. Burr:“George Lincoln Burr: His Life” (1943). The original pen and ink drawing is on display in the A. D. White Library in Uris Library” [“George Lincoln Burr in the President White Library, Cornell University. Drawn by R. H. Bainton,”Cornell Univesity and Library Advisor Council: Book Collection Contest, Cornell University, accessed August 14, http://www.library.cornell.edu/bookcontest/burr.html].",
+            "Andrew D. White's librarian, professor of history"
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/e461f76c-322a-40ac-8e09-38ec84042233_size0"
+          ],
+          "date_tesim": [
+            "ca. 1940-1943"
+          ]
+        },
+        {
+          "id": "ss:8329918",
+          "title_tesim": [
+            "Portrait photograph of George Lincoln Burr"
+          ],
+          "collection_tesim": [
+            "Images from the Rare Book and Manuscript Collections"
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/5b116b9d-52a8-4542-9014-e07a68e2063b_size0"
+          ],
+          "date_tesim": [
+            "Early 1900s"
+          ]
+        },
+        {
+          "id": "ss:31876662",
+          "title_tesim": [
+            "George Lincoln Burr Portrait"
+          ],
+          "collection_tesim": [
+            "Campus Artifacts, Art & Memorabilia"
+          ],
+          "description_tesim": [
+            "Andrew D. White personal librarian",
+            "Christian Midjo was born in Trondheim, Norway in 1880. He studied art at the Royal Academy of Fine Arts in Copenhagen. In 1906, he emigrated to the United States and settled in Chicago. He joined the faculty at Cornell University in 1909. In 1937, he spent a semester at Deep Springs College in California. This was Midjo's first experience in a desert, and while he was there he produced numerous paintings of the stark environment. He continued to teach at Cornell, but from the 1930s on he spent as much time as possible in California. He retired there in 1947. Midjo eventually moved back to Norway where he died in 1973.  The Vesterheim Norwegian museum  has 15 of Midjo’s oil paintings, including 11 western landscapes.  "
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/6b05685e-9040-4da7-890b-dea4f3d523bc_size0"
+          ],
+          "date_tesim": [
+            "1921",
+            "1921"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 1093
+      }
+    }
+  }
+}

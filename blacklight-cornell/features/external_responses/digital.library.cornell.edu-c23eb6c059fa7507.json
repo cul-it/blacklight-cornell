@@ -1,0 +1,81 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=Hastingues&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "ss:3852068",
+          "title_tesim": [
+            "Hastingues: Distant View"
+          ],
+          "collection_tesim": [
+            "John Reps Collection - Bastides"
+          ],
+          "description_tesim": [
+            "On a site provided by a monastery",
+            "Joint Venture with Abbe of Arthous",
+            "Linear, 2-street plan whose axis follows the crest of a modest size hill",
+            "Small, sloping market square",
+            "Town gate. Limited number of arcades. Houses & other buildings of the 15-16th century."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/8f6f6320-3a6c-478a-a318-048cff6abfab_size0"
+          ],
+          "date_tesim": [
+            "2001",
+            "1289"
+          ]
+        },
+        {
+          "id": "ss:3852065",
+          "title_tesim": [
+            "Hastingues: Council House with Three Filled Arches"
+          ],
+          "collection_tesim": [
+            "John Reps Collection - Bastides"
+          ],
+          "description_tesim": [
+            "On a site provided by a monastery",
+            "Joint Venture with Abbe of Arthous",
+            "Linear, 2-street plan whose axis follows the crest of a modest size hill",
+            "Small, sloping market square",
+            "Town gate. Limited number of arcades. Houses & other buildings of the 15-16th century."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/b6723a91-cac8-4850-bb52-da73bd5c3c0c_size0"
+          ],
+          "date_tesim": [
+            "2001",
+            "1289"
+          ]
+        },
+        {
+          "id": "ss:3852067",
+          "title_tesim": [
+            "Hastingues: Distant View Detail"
+          ],
+          "collection_tesim": [
+            "John Reps Collection - Bastides"
+          ],
+          "description_tesim": [
+            "On a site provided by a monastery",
+            "Joint Venture with Abbe of Arthous",
+            "Linear, 2-street plan whose axis follows the crest of a modest size hill",
+            "Small, sloping market square",
+            "Town gate. Limited number of arcades. Houses & other buildings of the 15-16th century."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/686c78c3-7b0b-47a1-a6cc-b2bdd5061149_size0"
+          ],
+          "date_tesim": [
+            "2001",
+            "1289"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 16
+      }
+    }
+  }
+}

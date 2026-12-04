@@ -1,0 +1,54 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=purple&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "hearth7134598_8285_019",
+          "title_tesim": [
+            "Number 67 - Color and Design in the Home: Home economics bulletin"
+          ],
+          "collection_tesim": [
+            "Home Economics Archive: Research, Tradition and History"
+          ],
+          "date_tesim": [
+            "1924"
+          ]
+        },
+        {
+          "id": "hearth7134598_8285_003",
+          "title_tesim": [
+            "Number 53 - Color Applied to Dress Design: Home economics bulletin"
+          ],
+          "collection_tesim": [
+            "Home Economics Archive: Research, Tradition and History"
+          ],
+          "date_tesim": [
+            "1924"
+          ]
+        },
+        {
+          "id": "ss:3241324",
+          "title_tesim": [
+            "Woman's baby carrier"
+          ],
+          "collection_tesim": [
+            "Selections from the Cornell Anthropology Collections"
+          ],
+          "description_tesim": [
+            "The baby carrier has a blue and white batik design. Purple ribbon is integrated into the design with white and purple embroidery, surrounded by white, purple, green, and black ribbons. The attached, smaller rectangular piece of cloth is red, blue, white, black, and purple cloth and ribbons. The carrier has a black backing."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/64108841-82c1-432a-95cd-76269f4fedcd_size0"
+          ],
+          "date_tesim": [
+            "1963"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 3420
+      }
+    }
+  }
+}

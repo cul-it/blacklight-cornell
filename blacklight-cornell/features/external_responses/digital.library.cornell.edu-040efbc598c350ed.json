@@ -1,0 +1,51 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=u+%26+lc&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "bol0091",
+          "title_tesim": [
+            "Cuadros de reducción de las antiguas medidas de peso a las modernas del sistema métrico decimal"
+          ],
+          "creator_facet_tesim": [
+            "Unknown Author"
+          ],
+          "collection_tesim": [
+            "Alfredo Montalvo Bolivian Digital Pamphlets Collection"
+          ]
+        },
+        {
+          "id": "chla2908173",
+          "title_tesim": [
+            "Principles of valuation"
+          ],
+          "creator_facet_tesim": [
+            "Grimes, John Alden. "
+          ],
+          "collection_tesim": [
+            "Core Historical Literature of Agriculture"
+          ],
+          "date_tesim": [
+            "1928"
+          ]
+        },
+        {
+          "id": "bol0351",
+          "title_tesim": [
+            "Reglamento del servicio de sanidad militar de Bolivia"
+          ],
+          "creator_facet_tesim": [
+            "Unknown Author"
+          ],
+          "collection_tesim": [
+            "Alfredo Montalvo Bolivian Digital Pamphlets Collection"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 774
+      }
+    }
+  }
+}

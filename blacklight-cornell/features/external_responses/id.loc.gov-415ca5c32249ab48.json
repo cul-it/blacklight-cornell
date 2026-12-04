@@ -1,0 +1,15 @@
+{
+  "key": "GET https://id.loc.gov/authorities/names/suggest?q=Jauss%2C%20Hans%20Robert.%20%C3%84sthetische%20Erfahrung%20und%20literarische%20Hermeneutik.%201.%20Versuche%20im%20Feld%20der%20%C3%A4sthetischen%20Erfahrung.%20English&rdftype=NameTitle&count=1",
+  "response": [
+    "Jauss, Hans Robert. Ästhetische Erfahrung und literarische Hermeneutik. 1. Versuche im Feld der ästhetischen Erfahrung. English",
+    [
+      "Jauss, Hans Robert. Ästhetische Erfahrung und literarische Hermeneutik. 1. Versuche im Feld der ästhetischen Erfahrung. English"
+    ],
+    [
+      "1 result"
+    ],
+    [
+      "http://id.loc.gov/authorities/names/n82052179"
+    ]
+  ]
+}
