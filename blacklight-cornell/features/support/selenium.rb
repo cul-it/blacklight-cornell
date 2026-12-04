@@ -41,4 +41,4 @@ RSpec.configure do |config|
   end
 end
 
-Capybara.server = :webrick
+Capybara.server = :puma, { Silent: true }

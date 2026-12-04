@@ -27,14 +27,14 @@ GIT
 
 GIT
   remote: https://github.com/cul-it/cul-my-account
-  revision: 41823b52ea2e0752e26b2a8bccffb737ac371396
+  revision: cbd8e9fd032b66583e17c52b3f97ba8f1aba8c69
   branch: dev
   specs:
-    my_account (2.6.3)
+    my_account (2.6.4)
       blacklight (>= 7.0, < 9.0)
       cul-folio-edge (> 3.3)
       haml
-      rails (~> 8.0)
+      rails (~> 8.1)
       rest-client
       sprockets-rails
       xml-simple
@@ -314,11 +314,11 @@ GEM
     domain_name (0.7.20261117)
     dot-properties (0.1.4)
       bundler (>= 2.2.33)
-    dotenv (2.8.1)
+    dotenv (3.2.0)
     dotenv-deployment (0.0.2)
-    dotenv-rails (2.8.1)
-      dotenv (= 2.8.1)
-      railties (>= 3.2)
+    dotenv-rails (3.2.0)
+      dotenv (= 3.2.0)
+      railties (>= 6.1)
     drb (2.2.3)
     ebsco-eds (1.1.7)
       activesupport (>= 5.2)
@@ -368,7 +368,7 @@ GEM
     fugit (1.14.0)
       et-orbi (~> 1.4)
       raabro (~> 1.4)
-    globalid (1.4.0)
+    globalid (1.5.0)
       activesupport (>= 6.1)
     guard (2.21.0)
       formatador (>= 0.2.4)
@@ -400,7 +400,7 @@ GEM
       railties (>= 5.1)
     hashdiff (1.3.0)
     hashie (4.1.0)
-    htmlentities (4.3.4)
+    htmlentities (4.4.2)
     http-2 (1.3.0)
     http (6.0.4)
       http-cookie (~> 1.0)
@@ -408,7 +408,7 @@ GEM
     http-accept (1.7.0)
     http-cookie (1.1.6)
       domain_name (~> 0.5)
-    httpclient (2.9.0)
+    httpclient (2.11.0)
       mutex_m
     httpi (4.1.0)
       base64
@@ -436,7 +436,7 @@ GEM
       thor (>= 0.14, < 2.0)
     jquery-ui-rails (8.0.0)
       railties (>= 3.2.16)
-    json (2.21.2)
+    json (3.2.0)
     kaminari (1.3.3)
       activesupport (>= 4.1.0)
       kaminari-actionview (= 1.3.3)
@@ -451,16 +451,14 @@ GEM
     kaminari-core (1.3.3)
     language_list (1.2.1)
     latex-decode (0.5.0)
-    libnotify (0.9.4)
-      ffi (>= 1.0.11)
     library_stdnums (1.6.0)
-    libv8-node (16.10.0.0)
-    libv8-node (16.10.0.0-aarch64-linux)
-    libv8-node (16.10.0.0-arm64-darwin)
-    libv8-node (16.10.0.0-x86_64-darwin)
-    libv8-node (16.10.0.0-x86_64-darwin-19)
-    libv8-node (16.10.0.0-x86_64-linux)
-    libv8-node (16.10.0.0-x86_64-linux-musl)
+    libv8-node (24.12.0.1)
+    libv8-node (24.12.0.1-aarch64-linux)
+    libv8-node (24.12.0.1-aarch64-linux-musl)
+    libv8-node (24.12.0.1-arm64-darwin)
+    libv8-node (24.12.0.1-x86_64-darwin)
+    libv8-node (24.12.0.1-x86_64-linux)
+    libv8-node (24.12.0.1-x86_64-linux-musl)
     listen (3.10.1)
       logger
       rb-fsevent (~> 0.10, >= 0.10.3)
@@ -492,11 +490,11 @@ GEM
     mime-types (3.7.1)
       logger
       mime-types-data (~> 3.2025, >= 3.2025.0507)
-    mime-types-data (3.2026.1129)
+    mime-types-data (3.2026.1202)
     mini_mime (1.1.5)
     mini_portile2 (2.8.9)
-    mini_racer (0.6.2)
-      libv8-node (~> 16.10.0.0)
+    mini_racer (0.22.2)
+      libv8-node (~> 24.12.0.1)
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
@@ -581,7 +579,6 @@ GEM
       actionpack
       activesupport
       rails (>= 3.0.0)
-    plist (3.7.2)
     popper_js (2.11.8)
     pp (0.6.4)
       prettyprint
@@ -603,25 +600,27 @@ GEM
       byebug (~> 13.0)
       pry (>= 0.13, < 0.17)
     public_suffix (4.0.7)
-    puma (7.2.4)
+    puma (8.1.4)
       nio4r (~> 2.0)
     raabro (1.5.0)
     racc (1.8.1)
-    rack (2.2.26)
+    rack (3.2.9)
     rack-contrib (2.5.0)
       rack (< 4)
-    rack-cors (2.0.2)
-      rack (>= 2.0.0)
-    rack-protection (3.2.0)
+    rack-cors (3.0.0)
+      logger
+      rack (>= 3.0.14)
+    rack-protection (4.2.2)
       base64 (>= 0.1.0)
-      rack (~> 2.2, >= 2.2.4)
-    rack-session (1.0.2)
-      rack (< 3)
+      logger (>= 1.6.0)
+      rack (>= 3.0.0, < 4)
+    rack-session (2.1.2)
+      base64 (>= 0.1.0)
+      rack (>= 3.0.0)
     rack-test (2.3.0)
       rack (>= 1.3)
-    rackup (1.0.1)
-      rack (< 3)
-      webrick
+    rackup (2.3.1)
+      rack (>= 3)
     rails (8.1.4.1)
       actioncable (= 8.1.4.1)
       actionmailbox (= 8.1.4.1)
@@ -660,7 +659,6 @@ GEM
     rb-fsevent (0.11.2)
     rb-inotify (0.11.1)
       ffi (~> 1.0)
-    rb-readline (0.5.5)
     rbs (4.2.0)
       logger
       prism (>= 1.6.0)
@@ -680,7 +678,7 @@ GEM
     regexp_parser (2.13.4)
     reline (0.7.0)
       io-console (~> 0.5)
-    repost (0.4.2)
+    repost (0.6.0)
     responders (3.2.1)
       actionpack (>= 7.0)
       railties (>= 7.0)
@@ -714,8 +712,6 @@ GEM
       rspec-mocks (>= 3.13.0, < 5.0.0)
       rspec-support (>= 3.13.0, < 5.0.0)
     rspec-support (3.13.8)
-    rspec_junit_formatter (0.8.0)
-      rspec-core (>= 3.13, < 4)
     ruby-saml (1.18.1)
       nokogiri (>= 1.13.10)
       rexml
@@ -753,10 +749,10 @@ GEM
       simplecov (>= 0.4.1)
     singleton (0.3.0)
     slop (4.10.1)
-    sprockets (3.7.5)
-      base64
-      concurrent-ruby (~> 1.0)
-      rack (> 1, < 3)
+    sprockets (4.4.1)
+      concurrent-ruby (~> 1.1)
+      logger
+      rack (>= 2.2.4, < 4)
     sprockets-rails (3.5.2)
       actionpack (>= 6.1)
       activesupport (>= 6.1)
@@ -782,8 +778,6 @@ GEM
     temple (0.10.7)
     terser (1.2.9)
       execjs (>= 0.3.0, < 3)
-    textpow (1.4.0)
-      plist (>= 3.0.1)
     thor (1.5.0)
     tilt (2.10.0)
     time (0.5.0)
@@ -807,12 +801,11 @@ GEM
     tsort (0.2.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
-    ultraviolet (1.0.1)
-      textpow (>= 1.3.0)
     uri (1.1.2)
     useragent (0.16.11)
-    utf8-cleaner (1.0.0)
+    utf8-cleaner (2.0.1)
       activesupport
+      rack (~> 3.0)
     vcr (6.4.1)
     view_component (3.27.0)
       activesupport (>= 5.2.0, < 8.2)
@@ -824,11 +817,10 @@ GEM
       addressable
       faraday (>= 1.9, < 3)
       nokogiri (>= 1.13.9)
-    webmock (4.0.0)
+    webmock (4.1.0)
       addressable (>= 2.8.0)
       crack (>= 0.4.6)
       hashdiff (>= 0.4.0, < 2.0.0)
-    webrick (1.9.2)
     websocket (1.2.11)
     websocket-driver (0.9.2)
       base64
@@ -881,35 +873,27 @@ DEPENDENCIES
   capybara
   capybara-email
   coffee-rails (~> 4.0)
-  concurrent-ruby
   cucumber
   cucumber-rails
   cul-folio-edge!
   database_cleaner
-  devise (>= 4.7.0)
+  devise
   devise-guests (~> 0.3)
-  dotenv-rails (= 2.8.1)
+  dotenv-rails
   ebsco-eds
   exception_notification
-  ffi
   font-awesome-rails
   guard-rspec
-  haml
-  haml-rails
-  htmlentities (~> 4.3.4)
-  httpclient (~> 2.9.0)
+  htmlentities
+  httpclient
   jquery-rails
   jquery-ui-rails (= 8.0.0)
-  json (< 3.0)
-  kaminari (>= 0.15)
-  libnotify
-  libv8-node
+  kaminari
   marc
   meta_request
-  mini_racer (= 0.6.2)
+  mini_racer
   my_account!
   mysql2 (~> 0.5.6)
-  net-smtp
   nokogiri (~> 1.19.5)
   omniauth (~> 2.2)
   omniauth-rails_csrf_protection
@@ -918,20 +902,17 @@ DEPENDENCIES
   piwik_analytics (~> 1.0.1)
   pry
   pry-byebug
-  puma (~> 7.2)
+  puma (~> 8.1)
   rack-cors
   rails (~> 8.1.0)
   rails-controller-testing
-  rb-inotify
-  rb-readline (~> 0.5.x)
   redis-session-store
-  repost (~> 0.4.2)
+  repost
   rexml
   rsolr
   rspec
   rspec-rails
-  rspec_junit_formatter
-  ruby-saml (~> 1.18)
+  ruby-saml
   rufus-scheduler
   sassc-rails
   savon
@@ -939,11 +920,10 @@ DEPENDENCIES
   simplecov
   simplecov-rcov
   spreewald!
-  sprockets (< 4.0)
+  sprockets (~> 4.2)
   sqlite3
   status-page
   terser (~> 1.1)
-  ultraviolet
   utf8-cleaner
   vcr
   webmock
