@@ -27,6 +27,10 @@ module BookBagIsolation
     client.prepare('DELETE FROM book_bags WHERE bagname LIKE ?').execute("%#{SUFFIX}%")
   rescue StandardError => e
     warn "BookBagIsolation: could not clean up test bags (#{SUFFIX}): #{e.class}: #{e.message}"
+  ensure
+    # BookBag#disconnect doesn't close connections, so close this one ourselves
+    # rather than leave it open on the shared MySQL server.
+    client&.close
   end
 end
 
