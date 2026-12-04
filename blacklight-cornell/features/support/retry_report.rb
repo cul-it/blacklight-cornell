@@ -10,8 +10,7 @@
 module RetryReport
   PROCESS = ENV['TEST_ENV_NUMBER'].to_s.empty? ? '1' : ENV['TEST_ENV_NUMBER']
   TAG = '[cucumber-retry]'
-  # ANSI colors; set NO_COLOR=1 to turn them off. The tag itself stays plain so
-  # searching the log for "[cucumber-retry]" still works.
+  # ANSI colors
   COLORS = { red: 31, green: 32, yellow: 33, cyan: 36 }.freeze
 
   @attempts = Hash.new(0)
@@ -25,7 +24,7 @@ module RetryReport
     end
 
     def say(message, color = nil)
-      message = "\e[1;#{COLORS[color]}m#{message}\e[0m" if color && ENV['NO_COLOR'].to_s.empty?
+      message = "\e[1;#{COLORS[color]}m#{message}\e[0m" if color
       $stdout.puts("#{TAG} [process #{PROCESS}] #{message}")
       $stdout.flush
     end
