@@ -1,0 +1,9 @@
+{
+  "key": "GET https://id.loc.gov/authorities/names/suggest?q=Gennow%2C%20Hans%2C%20Born&rdftype=NameTitle&count=1",
+  "response": [
+    "Gennow, Hans, Born",
+    [],
+    [],
+    []
+  ]
+}

@@ -133,18 +133,13 @@ end
 
 
 Then("I select the first {int} catalog results") do |int|
-  @all_checkboxes = page.all(:css, "input.toggle-bookmark")
-  @confirm = page.all(:css, "label.toggle-bookmark")
-  i = 0
-  while i < int
-    page.find(:xpath, @all_checkboxes[i].path).set(true)
-    i += 1
-  end
-  # wait for the ajax processing until the item shows up checked
-  while i < int
-    page.find(:xpath, @confirm[i].path).should have_content("Selected")
-    i += 1
-  end
+  checkboxes = page.all(:css, "input.toggle-bookmark", minimum: int)
+  labels = page.all(:css, "label.toggle-bookmark", minimum: int)
+  checkboxes.first(int).each { |checkbox| checkbox.set(true) }
+  # Blacklight 8's bookmark toggle submits with fetch(), which jQuery.active (and
+  # so wait_for_ajax) doesn't track. Wait for each label to flip to "Selected" so
+  # the bookmark is saved before the next step navigates away.
+  labels.first(int).each { |label| expect(label).to have_content("Selected") }
 end
 
 Then /^there should be ([0-9]+) items selected$/ do |int|
@@ -351,5 +346,8 @@ Then("I clear transactions") do
 end
 
 Then("I did not catch any javascript errors") do
-  expect(page).to have_css('#js_error_report', visible: false, text: /^0$/)
+  unless page.has_css?('#js_error_report', visible: false, text: /^0$/)
+    report = page.find('#js_error_report', visible: false)
+    raise "Caught #{report.text(:all)} javascript error(s): #{report['data-errors']}"
+  end
 end
