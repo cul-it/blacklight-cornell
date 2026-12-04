@@ -42,6 +42,11 @@
 	      <h3 class="mb-0">Availability</h3>
 	    </div>
 	    <div class="card-block">
+			<% # display a message if there are no holdings instead of a blank availability box %>
+		  		<% if holdings_json.blank? %>
+				<p class="mb-0">We have encountered an error. Please contact <a href="mailto:LIBGATEWAY-L@lists.cornell.edu">LIBGATEWAY-L@lists.cornell.edu</a> for access to this resource.</p>
+		  <% end %>
+
 		  <% url_findingaid_displays = [] %>
 		  <% if @document['url_findingaid_display'].present? %>
 			<% url_findingaid_displays = render_display_link :document => @document, :field => 'url_findingaid_display', :format => 'default' %>
