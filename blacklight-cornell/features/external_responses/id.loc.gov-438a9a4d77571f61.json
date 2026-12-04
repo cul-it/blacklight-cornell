@@ -1,0 +1,15 @@
+{
+  "key": "GET https://id.loc.gov/authorities/names/suggest?q=Beethoven%2C%20Ludwig%20van%2C%201770-1827.%20Septet%2C%20clarinet%2C%20bassoon%2C%20horn%2C%20violin%2C%20viola%2C%20cello%2C%20double%20bass%2C%20op.%2020%2C%20E%E2%99%AD%20major&rdftype=NameTitle&count=1",
+  "response": [
+    "Beethoven, Ludwig van, 1770-1827. Septet, clarinet, bassoon, horn, violin, viola, cello, double bass, op. 20, E♭ major",
+    [
+      "Beethoven, Ludwig van, 1770-1827. Septet, clarinet, bassoon, horn, violin, viola, cello, double bass, op. 20, E♭ major"
+    ],
+    [
+      "1 result"
+    ],
+    [
+      "http://id.loc.gov/authorities/names/n81119811"
+    ]
+  ]
+}
