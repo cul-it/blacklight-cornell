@@ -31,4 +31,19 @@ Refer to [UI Development](https://github.com/cul-it/blacklight-cornell/wiki/UI-D
     - cucumber: `./jenkins-opts.sh features/assumptions/assume.feature`
     - rspec: `bundle exec rspec spec/helpers/advanced_helper_spec.rb`
 
+### Saved external responses (Wikidata, LOC, DBpedia)
+
+Cucumber doesn't call Wikidata, id.loc.gov or DBpedia live from the browser. It uses saved responses in `blacklight-cornell/features/external_responses/`. A call with no saved response goes live and is listed in yellow in the log with `[external-stub]`.
+
+To re-record them:
+
+1. Inside the test container, run the scenarios with recording on:
+    - `EXTERNAL_RESPONSES=record ./jenkins-opts.sh features/browse/browse_info.feature`
+    - Each saved response is listed in cyan with `[external-stub]`.
+1. Commit recorded files as needed (previous recording data changed, new endpoints added, etc.)
+
+Recording a request that already has a file overwrites that file. If a request on a test changes (different URL or query), it's saved as a new file and the old file stays until you delete it.
+
+`EXTERNAL_RESPONSES` can be `replay` (default), `record` or `off` (always call the live services).
+
 For additional options and a more detailed explanation, refer to [Running Tests](https://github.com/cul-it/blacklight-cornell/wiki/Running-Tests).
