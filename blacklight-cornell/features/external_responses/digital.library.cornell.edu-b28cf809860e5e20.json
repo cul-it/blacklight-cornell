@@ -1,0 +1,51 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=yard+of+pump+water&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "hearth4290144",
+          "title_tesim": [
+            "Principles and practice of plumbing"
+          ],
+          "creator_facet_tesim": [
+            "Cosgrove, J. J. b. 1869."
+          ],
+          "collection_tesim": [
+            "Home Economics Archive: Research, Tradition and History"
+          ]
+        },
+        {
+          "id": "hearth4306009",
+          "title_tesim": [
+            "Principles and practice of plumbing"
+          ],
+          "creator_facet_tesim": [
+            "Cosgrove, J. J. b. 1869."
+          ],
+          "collection_tesim": [
+            "Home Economics Archive: Research, Tradition and History"
+          ]
+        },
+        {
+          "id": "chla2800603",
+          "title_tesim": [
+            "Farm buildings and economical agricultural appliances"
+          ],
+          "creator_facet_tesim": [
+            "Malden, Walter James, 1857-"
+          ],
+          "collection_tesim": [
+            "Core Historical Literature of Agriculture"
+          ],
+          "date_tesim": [
+            "1896"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 6689
+      }
+    }
+  }
+}

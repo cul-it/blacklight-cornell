@@ -1,0 +1,57 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=work+bench&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "ss:548526",
+          "title_tesim": [
+            "Men sitting at work bench"
+          ],
+          "collection_tesim": [
+            "Images from the Rare Book and Manuscript Collections"
+          ],
+          "description_tesim": [
+            "In folder 39/3, in transport sleeve."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/71864041-7717-4361-bdf1-24752ad71f43_size0"
+          ]
+        },
+        {
+          "id": "ss:549089",
+          "title_tesim": [
+            "Tompkins County Work Bench in Cellar"
+          ],
+          "collection_tesim": [
+            "Images from the Rare Book and Manuscript Collections"
+          ],
+          "description_tesim": [
+            "No. 148"
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/0bd0f84b-3509-4f21-8a7c-1cc3dc297b33_size0"
+          ],
+          "date_tesim": [
+            "1940-05"
+          ]
+        },
+        {
+          "id": "hearth4216729",
+          "title_tesim": [
+            "Fatigue study: the elimination of humanity's greatest unnecessary waste, a first step in motion study"
+          ],
+          "creator_facet_tesim": [
+            "Gilbreth, Frank Bunker, 1868-1924."
+          ],
+          "collection_tesim": [
+            "Home Economics Archive: Research, Tradition and History"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 2811
+      }
+    }
+  }
+}

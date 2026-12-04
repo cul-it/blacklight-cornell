@@ -1,0 +1,55 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=Geryon&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "ss:3293744",
+          "title_tesim": [
+            "Burrato di Gerione[The Lair of Geryon]"
+          ],
+          "collection_tesim": [
+            "Persuasive Cartography: The PJ Mode Collection"
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/d8a94e98-dcde-4d21-9637-cf85dee656dd_size0"
+          ],
+          "date_tesim": [
+            "1506",
+            "2015-08-25"
+          ]
+        },
+        {
+          "id": "witchcraft139",
+          "title_tesim": [
+            "The World Turn'd Upside Down: or, A Plain Detection of Errors, In the Common or Vulgar Belief, Relating To Spirits, Spectres or Ghosts, Dæmons, Witches, and c.  In a Due and Serious Examination of their Nature, Power, Administration, and Operation.  In What Forms or Shape Incorporeal Spirits appear to Men, by what Means, and of what Elements they take to themselves, and form Appearances of Bodies, visible to mortal Eyes; why they appear, and what Frights and Force of Imagination often delude us into the Apprehensions of supposed Phantasms, through the Intimidation of the Mind, and c.  Also What evil Tongues have Power to produce of Hurt to Mankind, or Irational Creatures; and the Effects Men and Women are able to produce by their Communication with Good or Evil Spirits, and c.  Written at the Request of a Person of Honour by B. B., a Protestant Minister for Publick Information."
+          ],
+          "creator_facet_tesim": [
+            "Bekker, Balthasar, 1634-1698"
+          ],
+          "collection_tesim": [
+            "Digital Witchcraft Collection"
+          ],
+          "date_tesim": [
+            "1700"
+          ]
+        },
+        {
+          "id": "hearth6060088",
+          "title_tesim": [
+            "The history of silk, cotton, linen, wool, and other fibrous substances: including observations on spinning, dyeing, and weaving.  Also an account of the pastoral life of the ancients, their social state and attainments in the domestic arts"
+          ],
+          "creator_facet_tesim": [
+            "Gilroy, Clinton G. "
+          ],
+          "collection_tesim": [
+            "Home Economics Archive: Research, Tradition and History"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 6
+      }
+    }
+  }
+}
