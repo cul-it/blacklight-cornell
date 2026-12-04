@@ -1,0 +1,48 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=delights&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "may905437",
+          "title_tesim": [
+            "Trinity, Chicago."
+          ],
+          "collection_tesim": [
+            "Samuel J. May Anti-Slavery Pamphlet Collection"
+          ],
+          "date_tesim": [
+            "1865"
+          ]
+        },
+        {
+          "id": "may870126",
+          "title_tesim": [
+            "Love to God."
+          ],
+          "collection_tesim": [
+            "Samuel J. May Anti-Slavery Pamphlet Collection"
+          ],
+          "date_tesim": [
+            "1800"
+          ]
+        },
+        {
+          "id": "may870138",
+          "title_tesim": [
+            "Periodical prayer."
+          ],
+          "collection_tesim": [
+            "Samuel J. May Anti-Slavery Pamphlet Collection"
+          ],
+          "date_tesim": [
+            "1800"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 1785
+      }
+    }
+  }
+}
