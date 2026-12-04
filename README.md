@@ -31,9 +31,11 @@ Refer to [UI Development](https://github.com/cul-it/blacklight-cornell/wiki/UI-D
     - cucumber: `./jenkins-opts.sh features/assumptions/assume.feature`
     - rspec: `bundle exec rspec spec/helpers/advanced_helper_spec.rb`
 
-### Saved external responses (Wikidata, LOC, DBpedia)
+### Saved external responses (Wikidata, LOC, DBpedia, Digital Collections)
 
-Cucumber doesn't call Wikidata, id.loc.gov or DBpedia live from the browser. It uses saved responses in `blacklight-cornell/features/external_responses/`. A call with no saved response goes live and is listed in yellow in the log with `[external-stub]`.
+Cucumber doesn't call Wikidata, id.loc.gov or DBpedia (from the browser) or Digital Collections (from the Rails server, for bento search) live. 
+It uses saved responses in `blacklight-cornell/features/external_responses/`. 
+A call with no saved response goes live and is listed in yellow in the log with `[external-stub]`.
 
 To re-record them:
 

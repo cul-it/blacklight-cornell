@@ -3,6 +3,7 @@
 require 'digest'
 require 'fileutils'
 require 'json'
+require 'open-uri'
 
 # Test-only. Pages like author-title browse ask Wikidata, id.loc.gov and DBpedia
 # for extra data straight from the browser. Those services are slow or rate
@@ -21,6 +22,8 @@ module ExternalRequestsStub
     https://id.loc.gov/
     https://dbpedia.org/
   ].freeze
+  # Called by the Rails server (bento search), not the browser.
+  SERVER_HOSTS = %w[https://digital.library.cornell.edu/].freeze
   DIR = File.expand_path('../external_responses', __dir__)
   TAG = '[external-stub]'
   # ANSI colors. The tag itself stays plain so searching the log for
@@ -87,7 +90,32 @@ module ExternalRequestsStub
       $stdout.puts("#{TAG} \e[1;#{COLORS[color]}m#{message}\e[0m")
     end
   end
+
+  # Same as the browser stub, but for URI.open calls made by the Rails server.
+  module ServerPatch
+    def open(name, *rest, &block)
+      stub = ExternalRequestsStub
+      return super unless stub.enabled? && name.to_s.start_with?(*SERVER_HOSTS)
+
+      key = "GET #{name}"
+      if stub.mode == 'replay' && stub.responses.key?(key)
+        stub.say("🎥 used saved response: #{key[0, 150]}", :blue)
+        return StringIO.new(JSON.generate(stub.responses[key]))
+      end
+
+      body = super.read
+      if stub.mode == 'record'
+        stub.save(key, JSON.parse(body))
+        stub.say("💾 recorded new response: #{key[0, 150]}", :cyan)
+      else
+        stub.say("⚠️ no saved response, went live: #{key[0, 150]}", :yellow)
+      end
+      StringIO.new(body)
+    end
+  end
 end
+
+URI.singleton_class.prepend(ExternalRequestsStub::ServerPatch)
 
 Before do
   next unless ExternalRequestsStub.enabled? && Capybara.current_driver == Capybara.javascript_driver
