@@ -5,7 +5,7 @@ gem "rails", "~> 8.1.0"
 # Pin to v2.2.0 until https://github.com/rails/activerecord-session_store/issues/236 is fixed
 gem "activerecord-session_store", "2.2.0"
 gem "addressable", ">= 2.8.0"
-gem "appsignal", "~> 3.3.2" #, '2.11.10'
+gem "appsignal", "~> 3.3.2"
 gem "aws-sdk-s3", "~> 1.143"
 gem "bento_search", "~> 2.0.0.rc2"
 gem "blacklight", "< 9.0"
@@ -14,46 +14,37 @@ gem "blacklight-marc", "~> 9.0"
 gem "blacklight_range_limit", "~> 8.5.0"
 gem "bootstrap", "~> 5.3"
 gem "coffee-rails", "~> 4.0"
-gem "concurrent-ruby", require: "concurrent"
-gem 'devise', '>= 4.7.0'
-gem 'devise-guests', '~> 0.3'
-gem "dotenv-rails", "2.8.1" # NOTE: unpinning this and letting it drift to latest (v3.x) breaks SAML login!
+gem "devise"
+gem "devise-guests", "~> 0.3"
+gem "dotenv-rails"
 gem "ebsco-eds"
-gem "ffi"
 gem "font-awesome-rails"
 gem "exception_notification"
-gem "haml" 
-gem "haml-rails"
-gem "htmlentities", "~> 4.3.4"
-gem "httpclient", "~> 2.9.0"
+gem "htmlentities" # TODO: No longer updated: https://culibrary.atlassian.net/browse/DACCESS-1044
+gem "httpclient"
 gem "jquery-rails"
 gem "jquery-ui-rails", "8.0.0"
-gem "kaminari", ">= 0.15"
-gem "libv8-node"
+gem "kaminari"
 gem "marc"
-gem "mini_racer", "0.6.2", platforms: :ruby
-gem "net-smtp"
+gem "mini_racer", platforms: :ruby
 gem "nokogiri", "~> 1.19.5"
 gem "omniauth", "~> 2.2"
 gem "omniauth-saml", "~> 2.2"
 gem "omniauth-rails_csrf_protection"
 gem "piwik_analytics", "~> 1.0.1"
-gem "puma", "~> 7.2"
+gem "puma", "~> 8.1"
 gem "rack-cors", require: "rack/cors"
-gem "rb-readline", "~> 0.5.x"
-gem "redis-session-store"
-gem "repost", "~> 0.4.2"
+gem "redis-session-store" # TODO: No longer updated and pins redis to < 6.0: https://culibrary.atlassian.net/browse/DACCESS-1050
+gem "repost"
 gem "rexml"
 gem "rsolr"
-gem "ruby-saml", "~>1.18"
+gem "ruby-saml"
 gem "rufus-scheduler"
 gem "sassc-rails" # TODO: This has reached end of life, will need to replace when we remove sprockets
 gem "savon" # TODO: We might not need this - see https://culibrary.atlassian.net/browse/DACCESS-605 (SerialsSolutions?)
-gem "sprockets", "< 4.0" # Sprockets 4+ doesn't accept regexp in precompile directives
-gem "json", "< 3.0" # json 3 removed `create_additions:`, which sprockets 3.x passes when loading the asset manifest (breaks production boot)
+gem "sprockets", "~> 4.2"
 gem "status-page"
 gem "terser", "~> 1.1"
-gem "ultraviolet"
 gem "utf8-cleaner"
 gem "whenever", require: false
 gem "yaml_db"
@@ -79,7 +70,6 @@ end
 
 group :development, :test, :integration do
   gem "brakeman"
-  gem "rspec_junit_formatter"
   gem "spreewald", :git => "https://github.com/makandra/spreewald.git"
   gem "sqlite3"
 end
@@ -91,10 +81,6 @@ end
 group :test do
   gem "capybara"
   gem "capybara-email"
-  # Following two gems are following the setup proposed in the RoR tutorial
-  # at http://ruby.railstutorial.org/chapters/static-pages#sec-advanced_setup
-  gem "libnotify", :require => false
-  gem "rb-inotify", :require => false
   gem "parallel_tests"
   gem "rails-controller-testing"
   gem "simplecov", :require => false
