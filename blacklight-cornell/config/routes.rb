@@ -103,7 +103,6 @@ BlacklightCornell::Application.routes.draw do
   get "/catalog/tou/:id/:providercode/:dbcode" => "catalog#tou", :as => "catalog_tou"
   get "/catalog/new_tou/:title_id/:id" => "catalog#new_tou", :as => "catalog_new_tou"
 
-  get "/databases/erm_update" => "databases#erm_update", :as => "erm_update"
   get "/search", :to => "search#index", :as => "search_index"
   get "/digitalcollections" => "digitalcollections#index", :as => "digitalcollections_index"
   get "/digitalcollections/searchdigreg/" => "digitalcollections#searchdigreg", :as => "digitalcollections_searchdigreg"
