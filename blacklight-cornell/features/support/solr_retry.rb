@@ -11,6 +11,11 @@ module SolrTestRetry
   MAX_RETRIES = Integer(ENV.fetch('SOLR_TEST_RETRIES', 2))
   BASE_DELAY = Float(ENV.fetch('SOLR_TEST_RETRY_DELAY', 1))
   RETRY_STATUSES = [502, 503, 504].freeze
+  PROCESS = ENV['TEST_ENV_NUMBER'].to_s.empty? ? '1' : ENV['TEST_ENV_NUMBER']
+  TAG = '[solr-retry]'
+  # ANSI colors. The tag itself stays plain so searching the log for
+  # "[solr-retry]" still works.
+  COLORS = { red: 31, green: 32, cyan: 36 }.freeze
 
   @mutex = Mutex.new
   @events = []
@@ -65,7 +70,11 @@ module SolrTestRetry
       "#{event[:request]}: #{event[:failures].join(', ')} -> #{event[:outcome]}"
     end
 
-    private
+    # Printed as it happens (from the app server thread for @javascript scenarios).
+    def say(message, color)
+      $stdout.puts("#{TAG} [process #{PROCESS}] \e[1;#{COLORS[color]}m#{message}\e[0m")
+      $stdout.flush
+    end
 
     # Never log the URI: it carries the Solr basic-auth credentials.
     def describe_request(request_context)
@@ -80,16 +89,26 @@ module SolrTestRetry
       failures = []
       begin
         result = super
-        SolrTestRetry.record(request_context, failures, 'recovered') if failures.any?
+        if failures.any?
+          SolrTestRetry.record(request_context, failures, 'recovered')
+          SolrTestRetry.say("SUCCEEDED on retry #{failures.size}: #{SolrTestRetry.describe_request(request_context)}", :green)
+        end
         result
-      rescue RSolr::Error::Http, RSolr::Error::ConnectionRefused => e
+      rescue RSolr::Error::Http, RSolr::Error::ConnectionRefused, RSolr::Error::Timeout => e
+        request = SolrTestRetry.describe_request(request_context)
+        error = SolrTestRetry.describe_error(e)
         if SolrTestRetry.retryable?(e) && failures.size < MAX_RETRIES
-          failures << SolrTestRetry.describe_error(e)
-          sleep BASE_DELAY * (2**(failures.size - 1))
+          failures << error
+          delay = BASE_DELAY * (2**(failures.size - 1))
+          SolrTestRetry.say("FAILED (#{error}): #{request} - retry #{failures.size} of #{MAX_RETRIES} in #{delay}s", :red)
+          sleep delay
           retry
         end
         if failures.any?
-          SolrTestRetry.record(request_context, failures + [SolrTestRetry.describe_error(e)], 'still failed')
+          SolrTestRetry.record(request_context, failures + [error], 'still failed')
+          SolrTestRetry.say("FAILED after #{failures.size} retries (#{error}): #{request}", :red)
+        else
+          SolrTestRetry.say("FAILED (#{error}, not retried): #{request}", :red)
         end
         raise
       end
@@ -97,7 +116,8 @@ module SolrTestRetry
   end
 end
 
-RSolr::Client.prepend(SolrTestRetry::ClientPatch) if SolrTestRetry::MAX_RETRIES.positive?
+# Always installed so failures are reported; SOLR_TEST_RETRIES=0 only stops the retries.
+RSolr::Client.prepend(SolrTestRetry::ClientPatch)
 
 Before do |scenario|
   SolrTestRetry.start_scenario("#{scenario.location} # #{scenario.name}")
@@ -119,14 +139,19 @@ AfterAll do
 
   process = ENV['TEST_ENV_NUMBER'].to_s.empty? ? '' : " (process #{ENV['TEST_ENV_NUMBER']})"
   recovered = events.count { |event| event[:outcome] == 'recovered' }
-  lines = ["", "=" * 80,
-           "Solr retry summary#{process}: #{events.size} request(s) needed retries, " \
-           "#{recovered} recovered, #{events.size - recovered} still failed",
-           "Errors from the shared Jenkins Solr (DACCESS-913); 'recovered' passes depended on a retry.", "-" * 80]
+  color = ->(text, code) { "\e[1;#{SolrTestRetry::COLORS[code]}m#{text}\e[0m" }
+  lines = ["", color.("=" * 80, :cyan),
+           color.("Solr retry summary#{process}: #{events.size} request(s) needed retries, ", :cyan) +
+             color.("#{recovered} recovered", :green) + color.(", ", :cyan) +
+             color.("#{events.size - recovered} still failed", :red),
+           "Errors from the shared Jenkins Solr (DACCESS-913); 'recovered' passes depended on a retry.",
+           color.("-" * 80, :cyan)]
   events.group_by { |event| event[:scenario] }.each do |scenario, scenario_events|
     lines << scenario
-    scenario_events.each { |event| lines << "    #{SolrTestRetry.format(event)}" }
+    scenario_events.each do |event|
+      lines << color.("    #{SolrTestRetry.format(event)}", event[:outcome] == 'recovered' ? :green : :red)
+    end
   end
-  lines << ("=" * 80)
+  lines << color.("=" * 80, :cyan)
   puts lines.join("\n")
 end
