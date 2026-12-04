@@ -51,11 +51,13 @@
 		  <% if @document['url_findingaid_display'].present? %>
 			<% url_findingaid_displays = render_display_link :document => @document, :field => 'url_findingaid_display', :format => 'default' %>
 		    
-			<% # if item is in Aspace, then hide the static finding aids %>
-			<% # this logic can be removed once the data is cleaned up %>
+			<%# If item is in Aspace, then hide the static finding aid resolver links
+				The 856 field may have aspace urls - remove them as finding aid links because they will be rendered as a Request button
+			%>
 			<% pui_url = aspace_pui_url(@document) %>
 		    <% if pui_url.present? %>
 			  <% url_findingaid_displays = url_findingaid_displays.reject { |link| link.include?('resolver.library.cornell.edu/cgi-bin/EADresolver') } %>
+			  <% url_findingaid_displays = url_findingaid_displays.reject { |link| link.include?('archives.library.cornell.edu/repositories/') } %>
 		    <% end %>
 
 			<% if url_findingaid_displays.present? %>
