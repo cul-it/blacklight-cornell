@@ -127,7 +127,7 @@ After do
   run_id = SolrTestRetry.current_id
   retried = SolrTestRetry.events.select { |event| event[:run_id] == run_id }
   if retried.any?
-    log "Solr retries in this scenario (shared Jenkins Solr, DACCESS-913):\n" +
+    log "Retry Solr:\n" +
         retried.map { |event| "  #{SolrTestRetry.format(event)}" }.join("\n")
   end
   SolrTestRetry.finish_scenario
@@ -144,7 +144,7 @@ AfterAll do
            color.("Solr retry summary#{process}: #{events.size} request(s) needed retries, ", :cyan) +
              color.("#{recovered} recovered", :green) + color.(", ", :cyan) +
              color.("#{events.size - recovered} still failed", :red),
-           "Errors from the shared Jenkins Solr (DACCESS-913); 'recovered' passes depended on a retry.",
+           "Errors from the shared Jenkins Solr; 'recovered' passes depended on a retry.",
            color.("-" * 80, :cyan)]
   events.group_by { |event| event[:scenario] }.each do |scenario, scenario_events|
     lines << scenario
