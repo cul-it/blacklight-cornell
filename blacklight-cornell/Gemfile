@@ -70,6 +70,7 @@ end
 
 group :development, :test, :integration do
   gem "brakeman"
+  # TODO: spreewald is no longer maintained: https://culibrary.atlassian.net/browse/DACCESS-1073
   gem "spreewald", :git => "https://github.com/makandra/spreewald.git"
   gem "sqlite3"
 end
