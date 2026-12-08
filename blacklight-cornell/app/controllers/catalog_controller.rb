@@ -781,7 +781,7 @@ class CatalogController < ApplicationController
         rescue
           captcha_ok = true
           url_gen_params = {:host => request.host_with_port, :protocol => request.protocol, :params => params}
-          email ||= RecordMailer.email_record(@documents, {:to => params[:to], :message => params[:message], :callnumber => params[:callnumber], :status => params[:itemStatus],}, url_gen_params, params)
+          email ||= RecordMailer.email_record(@documents, {:to => params[:to], :message => params[:message], :callnumber => params[:callnumber], :status => params[:itemStatus],}, url_gen_params)
         end
 
       end
@@ -801,7 +801,7 @@ class CatalogController < ApplicationController
                 result = @@mollom.check_content(:author_mail => params[:to], :post_body => params[:message])
                 if result.ham?
                     # Content is okay, we can proceed with the email
-                    email ||= RecordMailer.email_record(@documents, {:to => params[:to], :message => params[:message], :callnumber => params[:callnumber], :status => params[:itemStatus],}, url_gen_params, params)
+                    email ||= RecordMailer.email_record(@documents, {:to => params[:to], :message => params[:message], :callnumber => params[:callnumber], :status => params[:itemStatus],}, url_gen_params)
                 elsif result.unsure? || result.spam? #spam?
                     # This is definite spam (according to Mollom)
                   #  captcha_ok = false
@@ -811,7 +811,7 @@ class CatalogController < ApplicationController
             rescue
                 # Mollom isn't working, so we'll have to just go ahead and mail the item
                 captcha_ok = true
-                email ||= RecordMailer.email_record(@documents, {:to => params[:to], :message => params[:message], :callnumber => params[:callnumber], :status => params[:itemStatus],}, url_gen_params, params)
+                email ||= RecordMailer.email_record(@documents, {:to => params[:to], :message => params[:message], :callnumber => params[:callnumber], :status => params[:itemStatus],}, url_gen_params)
             end
           end
         else
@@ -830,7 +830,7 @@ class CatalogController < ApplicationController
       elsif !flash[:error]
         # Don't have to show a CAPTCHA and there are no errors, so we can send the email
         email ||= RecordMailer.email_record(@documents, {:to => params[:to], :message => params[:message], :location => params[:location], :callnumber => params[:callnumber],
-                                                         :templocation => params[:templocation], :status => params[:itemStatus], :params => params}, url_gen_params, params)
+                                                         :templocation => params[:templocation], :status => params[:itemStatus], :params => params}, url_gen_params)
         email.deliver_now
         flash[:success] = "Email sent"
 
