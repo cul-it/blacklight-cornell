@@ -239,6 +239,13 @@ RSpec.describe CatalogController, type: :controller do
       end
     end
 
+    context 'without a valid to: email address' do
+      it "gives an error" do
+        post :email, params: { id: '1001', to: 'test_bad_email' }
+        expect(request.flash[:error]).to eq "You must enter a valid email address."
+      end
+    end
+
     context 'without a session-authenticated user' do
       it 'renders the cuwebauth prompt instead of the email form' do
         session[:cu_authenticated_user] = nil
