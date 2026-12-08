@@ -148,9 +148,10 @@ Feature: Item view
 
   # Availability for an item with no holdings 
   @availability
-  Scenario: If an item record is has no holdings, it shows an appropriate message
+  Scenario: If an item record has no holdings, it shows an appropriate message
     Given I request the item view for 17633919
-    Then I should see the label 'We have encountered an error.'
+    Then I should see the label 'We have encountered an error. Please contact us for access to this resource.'
+    And it should have link "contact us" with value "https://cornell.libwizard.com/f/feedback"
 
   # Availability for a Missing item Municipal innovations
   @all_item_view
@@ -460,15 +461,21 @@ Feature: Item view
     Then I should see the text 'Part 1. How chicken became essential'
     And I should not see the text 'Part 1. How chicken became essential,'
 
-  #Kramer family papers
+  # Adeline Cleveland Hosner papers
   #1939-2009
-  @all_item_view
+  @availability
   @DACCESS-1011
-  Scenario: Show link to ASpace when present
-    Given I request the item view for 2070362
-    And I should see the label 'Request from Archives at Cornell'
+  Scenario: As a user I can see a button to ASpace, but not a Finding aid link
+    Given I request the item view for 2098347
+    Then I should see the label 'Request from Archives at Cornell'
     And I should not see the label 'Finding aid'
 
+  # Guido Kisch Collection finding aid 
+  @availability
+  Scenario: As a user I can see a link to an external finding aid, and also button to Aspace
+    Given I request the item view for 3272126
+    Then I should see the label 'Request from Archives at Cornell'
+    And it should have link 'Finding aid for the Guido Kisch Collection at the Leo Baeck Institute, Center for Jewish History, New York' with value 'http://digifindingaids.cjh.org/?pID=229838'
 
   @all_item_view
   @DISCOVERYACCESS-2881
@@ -498,31 +505,32 @@ Feature: Item view
   # bibid 9203210
   @all_item_view
   @availability
-  @javascript
-  @bibid/9203210
   @DISCOVERYACCESS-3413
   Scenario: As a user I can see the availability for an item
     Given I request the item view for 9203210
-    # Temporary change for Covid-19: added 'not' to the following line.
     Then I should see the label 'On-site use'
-    # Hiding request buttons for Folio migration so need to comment out this next line.
-    # And I should see the label 'Request item'
+    And I should see the label 'Request item'
     And it should have link "Hours" with value "https://cornellspif.com/contact-spif/"
-
-
 
   # The New York times
   # bibid 1545844
   @all_item_view
   @availability
-  @javascript
-  @bibid1545844
   @DISCOVERYACCESS-1380
   Scenario: As a user I can see the availability for an item
     Given I request the item view for 1545844
     Then I should see the label 'On-site use'
-    # Commenting out for Folio migration
-    #Then I should see the label 'Request item'
+    Then I should see the label 'Request item'
+    And I should see the label 'Request item for Reading Room Delivery'
+    And I should see the label 'Request item for scanning'
+
+  # Paidikion - restrictions test
+  @availability
+  Scenario: As a user I can see the restrictions message for an non-circulating item
+    Given I request the item view for 6150089
+    Then I should see the label 'Restrictions apply. Request item at least one week in advance. Library staff will contact you about next steps.'
+    And I should see the label 'Request item for Reading Room Delivery'
+    And I should see the label 'Request item for scanning'
 
   # Commenting these tests out for now because RMC hours are not actually displaying on prod
   # We'll also want to change the link to "rare" instead of "rmc" for these items
