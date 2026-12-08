@@ -148,7 +148,8 @@ Feature: Item view
 
   # Availability for an item with no holdings 
   @availability
-  Scenario: If an item record has no holdings, it shows an appropriate message
+  @DACCESS-1013
+  Scenario: As a user, I can see an appropriate message if the item has no holdings
     Given I request the item view for 17633919
     Then I should see the label 'We have encountered an error. Please contact us for access to this resource.'
     And it should have link "contact us" with value "https://cornell.libwizard.com/f/feedback"
