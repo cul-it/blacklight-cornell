@@ -20,7 +20,7 @@
   %>
 
   <% # bookmark/folder functions -%>
-  <div class="document-header">
+  <div class="document-header" <%= render_language_code(@document["language_iana_data"]) %>>
   <%
     @title = the_vernaculator(title_display, title_vern_display)
     @subtitle = the_vernaculator(subtitle_display, subtitle_vern_display)

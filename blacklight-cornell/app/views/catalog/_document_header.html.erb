@@ -1,5 +1,5 @@
 <%# main title container for doc partial view -%>
-<h2 class="blacklight-title_display">
+<h2 class="blacklight-title_display" <%= render_language_code(document["language_iana_data"]) %>>
   <%= t('blacklight.search.documents.counter', counter: counter) %>
   <% label = _cornell_render_document_index_label document %>
   <%= link_to_document document, label, counter: counter %>

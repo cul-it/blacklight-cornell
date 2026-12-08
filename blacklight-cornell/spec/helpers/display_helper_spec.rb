@@ -66,4 +66,38 @@ RSpec.describe DisplayHelper, type: :helper do
       end
     end
   end
+
+  describe '#render_language_code' do
+    context 'when inputting a single language code string' do
+      let(:lanuage_code) { 'fr' }
+
+      it 'returns the language code' do
+        expect(helper.render_language_code(lanuage_code)).to eq('lang=fr')
+      end
+    end
+
+    context 'when a document is provided with language codes' do
+      let(:document) { { 'language_iana_data' => ['fr', 'es'] } }
+
+      it 'returns the first language code' do
+        expect(helper.render_language_code(document['language_iana_data'])).to eq('lang=fr')
+      end
+    end
+
+    context 'when a document is provided with an English language code' do
+      let(:document) { { 'language_iana_data' => ['en'] } }
+
+      it 'returns nil' do
+        expect(helper.render_language_code(document['language_iana_data'])).to be_nil
+      end
+    end
+
+    context 'when the document does not have a language code' do
+      let(:document) { {} }
+
+      it 'returns nil' do
+        expect(helper.render_language_code(document['language_iana_data'])).to be_nil
+      end
+    end
+  end
 end

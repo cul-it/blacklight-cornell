@@ -707,6 +707,16 @@ module DisplayHelper
   end
 
   # ============================================================================
+  # Returns a language code attribute for non-English documents
+  # ----------------------------------------------------------------------------
+
+  def render_language_code(language)
+    return if language.blank? || language.include?("en")
+    code = language.is_a?(Array) ? language.first : language
+    "lang=#{code}"
+  end
+
+  # ============================================================================
   # Helper method to replace render_document_show_field_value with something that's
   # a little easier to call from a view. Requires a field name from the solr doc
   # ----------------------------------------------------------------------------
