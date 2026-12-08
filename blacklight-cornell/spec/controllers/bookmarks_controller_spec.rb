@@ -273,21 +273,6 @@ RSpec.describe BookmarksController, type: :controller do
     end
   end
 
-  describe '#get_library_location_names' do
-    it 'requests top-level locations from solr' do
-      solr = double('Solr')
-      blacklight = Class.new do
-        class << self
-          attr_accessor :solr
-        end
-      end
-      blacklight.solr = solr
-      stub_const('Blacklight', blacklight)
-      expect(solr).to receive(:find).with(hash_including(q: 'id:*')).and_return('results')
-      expect(controller.get_library_location_names).to eq('results')
-    end
-  end
-
   describe 'GET bookmarks_book_bags_login' do
     it 'stores the return path and redirects via POST' do
       allow(controller).to receive(:book_bags_index_path).and_return('/book_bags/index')

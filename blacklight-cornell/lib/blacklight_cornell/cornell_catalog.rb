@@ -332,14 +332,6 @@ protected
     flash[:notice] = I18n.t("blacklight.search.errors.publication_year_range.#{error}")
   end
 
-  def blacklight_solr
-    @solr ||=  RSolr.connect(blacklight_solr_config)
-  end
-
-  def blacklight_solr_config
-    Blacklight.solr_config
-  end
-
   def credits
     respond_to do |format|
       format.html
