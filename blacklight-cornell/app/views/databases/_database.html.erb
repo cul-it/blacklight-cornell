@@ -5,7 +5,7 @@
     <% dbid = data["id"] %>
     <div class="document blacklight-database-name clearfix">
       <div class="document-data">
-        <h3 class="blacklight-title_display">
+        <h3 class="blacklight-title_display" <%= render_language_code(data["language_iana_data"]) %>>
           <% if access_url_is_list?(data) %>
             <% dbid = data["id"] %>
             <%= link_to "/catalog/#{dbid}" do %>

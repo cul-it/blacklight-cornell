@@ -155,6 +155,7 @@ class SearchController < ApplicationController
         item.custom_data = {
           "url_online_access" => helpers.access_url_single(d),
           "availability_json" => d["availability_json"],
+          "language_iana_data" => d["language_iana_data"]
         }
 
         item.format = d["format"]
