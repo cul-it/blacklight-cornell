@@ -21,7 +21,7 @@ class BookBagsController < CatalogController
   blacklight_config.search_builder_class = Blacklight::BookmarksSearchBuilder
 
   def action_success_redirect_path
-    book_bags_index
+    book_bags_index_path
   end
 
   def authenticate

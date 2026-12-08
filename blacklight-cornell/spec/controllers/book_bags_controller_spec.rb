@@ -46,7 +46,6 @@ RSpec.describe BookBagsController, type: :controller do
 
   describe '#action_success_redirect_path' do
     it 'returns the book bags index path' do
-      controller.singleton_class.define_method(:book_bags_index) { '/book_bags/index' }
       expect(controller.action_success_redirect_path).to eq('/book_bags/index')
     end
   end
