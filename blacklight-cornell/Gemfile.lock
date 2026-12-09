@@ -39,17 +39,6 @@ GIT
       sprockets-rails
       xml-simple
 
-GIT
-  remote: https://github.com/makandra/spreewald.git
-  revision: 714e76957cff65718c128a9c39977faae165f618
-  specs:
-    spreewald (4.6.7)
-      capybara
-      cucumber
-      cucumber_priority (>= 0.3.0)
-      rspec (>= 2.13.0)
-      xpath
-
 GEM
   remote: https://rubygems.org/
   specs:
@@ -288,8 +277,6 @@ GEM
       cucumber (>= 7, < 12)
       railties (>= 6.1, < 9)
     cucumber-tag-expressions (8.1.0)
-    cucumber_priority (1.1.0)
-      cucumber
     database_cleaner (2.1.0)
       database_cleaner-active_record (>= 2, < 3)
     database_cleaner-active_record (2.2.2)
@@ -915,7 +902,6 @@ DEPENDENCIES
   selenium-webdriver
   simplecov
   simplecov-rcov
-  spreewald!
   sprockets (~> 4.2)
   sqlite3
   status-page
