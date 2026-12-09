@@ -39,9 +39,7 @@ gem "repost"
 gem "rexml"
 gem "rsolr"
 gem "ruby-saml"
-gem "rufus-scheduler"
 gem "sassc-rails" # TODO: This has reached end of life, will need to replace when we remove sprockets
-gem "savon" # TODO: We might not need this - see https://culibrary.atlassian.net/browse/DACCESS-605 (SerialsSolutions?)
 gem "sprockets", "~> 4.2"
 gem "status-page"
 gem "terser", "~> 1.1"
