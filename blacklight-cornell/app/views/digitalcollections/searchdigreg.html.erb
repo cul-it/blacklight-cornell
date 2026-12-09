@@ -16,7 +16,7 @@
     <% @digregResponse.each do |data| %>
       <div class="document blacklight-digitalcollections-name clearfix">
         <div class="document-data">
-          <h4 class="blacklight-title_display">
+          <h4 class="blacklight-title_display" <%= render_language_code(data['language_iana_data']) %>>
             <% access_urls = access_url_all(data) %>
             <% if access_urls.present? && data["fulltitle_display"].present? %>
               <% access_urls.each do |link| %>
