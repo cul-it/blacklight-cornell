@@ -44,7 +44,7 @@ module Blacklight::Marc::DocumentExport
     unless format.nil?
       format.is_a?(Array) ? format = format[0].downcase.strip : format = format.downcase.strip
     end
-      export_text = ""
+      export_text = +""
       if format == 'book'
         export_text << "ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rfr_id=info%3Asid%2Fblacklight.rubyforge.org%3Agenerator&amp;rft.genre=book&amp;"
         export_text << "rft.btitle=#{(title.nil? or title['a'].nil?) ? "" : CGI::escape(title['a'])}+#{(title.nil? or title['b'].nil?) ? "" : CGI::escape(title['b'])}&amp;"
@@ -150,8 +150,7 @@ module Blacklight::Marc::DocumentExport
 
   # This is a replacement method for the get_author_list method.  This new method will break authors out into primary authors, translators, editors, and compilers
   def get_all_authors(record)
-    translator_code = "trl"; editor_code = "edt"; compiler_code = "com"; author_code = "aut"
-    translator_code << "translator"; editor_code << "editor"; compiler_code << "compiler"; author_code << "author"
+    translator_code = "trltranslator"; editor_code = "edteditor"; compiler_code = "comcompiler"; author_code = "autauthor"
     primary_authors = []; translators = []; editors = []; compilers = []
     meeting_authors = []; secondary_authors = []
     primary_corporate_authors = []; secondary_corporate_authors = [];

@@ -69,7 +69,6 @@ require 'cucumber/rails'
 # Make sure this require is after you require cucumber/rails/world.???
 # `
 require 'cucumber/rails/world'
-require 'capybara/email'
 require 'capybara/rails'
 require 'capybara/cucumber'
 require 'capybara/session'

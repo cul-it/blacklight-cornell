@@ -40,7 +40,7 @@ class SolrDocument
   def setup_abst_info(record)
     text = []
     record.find_all{|f| f.tag === "520" }.each do |field|
-      textstr = ''
+      textstr = +''
       field.each do  |sf|
         textstr << sf.value + ' ' unless ["c", "2","3","6"].include?(sf.code)
       end
@@ -53,14 +53,14 @@ class SolrDocument
   def setup_kw_info(record)
     text = []
     record.find_all{|f| f.tag === "650" }.each do |field|
-      textstr = ''
+      textstr = +''
       field.each do  |sf|
         textstr << sf.value + ' ' unless ["0","2","6"].include?(sf.code)
        end unless field.indicator2 == '7'
        text << textstr
     end
     record.find_all{|f| f.tag === "600" }.each do |field|
-      textstr = ''
+      textstr = +''
       field.each do  |sf|
         textstr << sf.value + ' ' unless ["0","2","6"].include?(sf.code)
        end if  (field.indicator2 == '0' or field.indicator2 == '1')
@@ -72,7 +72,7 @@ class SolrDocument
   def setup_notes_info(record)
     text = []
     record.find_all{|f| f.tag === "500" }.each do |field|
-      textstr = ''
+      textstr = +''
       field.each do  |sf|
         textstr << sf.value + ' ' unless ["0","2","6"].include?(sf.code)
       end
@@ -87,7 +87,7 @@ class SolrDocument
   def setup_isbn_info(record)
     text = []
     record.find_all{|f| f.tag === "020" }.each do |field|
-      textstr = ''
+      textstr = +''
       field.each do  |sf|
         textstr << clean_end_punctuation(sf.value) + ' ' if ["a"].include?(sf.code)
       end

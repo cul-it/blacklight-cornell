@@ -39,9 +39,7 @@ gem "repost"
 gem "rexml"
 gem "rsolr"
 gem "ruby-saml"
-gem "rufus-scheduler"
 gem "sassc-rails" # TODO: This has reached end of life, will need to replace when we remove sprockets
-gem "savon" # TODO: We might not need this - see https://culibrary.atlassian.net/browse/DACCESS-605 (SerialsSolutions?)
 gem "sprockets", "~> 4.2"
 gem "status-page"
 gem "terser", "~> 1.1"
@@ -70,6 +68,7 @@ end
 
 group :development, :test, :integration do
   gem "brakeman"
+  # TODO: spreewald is no longer maintained: https://culibrary.atlassian.net/browse/DACCESS-1073
   gem "spreewald", :git => "https://github.com/makandra/spreewald.git"
   gem "sqlite3"
 end
@@ -80,7 +79,6 @@ end
 
 group :test do
   gem "capybara"
-  gem "capybara-email"
   gem "parallel_tests"
   gem "rails-controller-testing"
   gem "simplecov", :require => false
