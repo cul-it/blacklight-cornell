@@ -20,16 +20,16 @@
   %>
 
   <% # bookmark/folder functions -%>
-  <div class="document-header" <%= render_language_code(@document["language_iana_data"]) %>>
+  <div class="document-header">
   <%
     @title = the_vernaculator(title_display, title_vern_display)
     @subtitle = the_vernaculator(subtitle_display, subtitle_vern_display)
   %>
   <% if @title.present? %>
-    <h2><%= @title %></h2>
+    <h2 <%= render_language_code(@document["language_iana_data"]) %>><%= @title %></h2>
   <% end %>
   <% if @subtitle.present? %>
-    <div class="subtitle"><%= @subtitle %></div>
+    <div class="subtitle" <%= render_language_code(@document["language_iana_data"]) %>><%= @subtitle %></div>
   <% end %>
   <% if responsibility.present? %>
     <div class="responsibility"><%= responsibility.join('; ') %></div>
