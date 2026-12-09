@@ -1,4 +1,4 @@
-        <div class="control-group" >
+        <div class="control-group aeon" >
                 <% holdings = JSON.parse(@document['holdings_json']) %>
                 <% bounds_with = holdings.any? { |_, holding| holding.key?('boundWith') && holding['boundWith'].any? } %>
                 <% unless bounds_with %>
