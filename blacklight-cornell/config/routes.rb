@@ -67,11 +67,6 @@ BlacklightCornell::Application.routes.draw do
   #  Instead of: match "controller#action"
   #  Do: get "controller#action"
 
-  #ArgumentError: Invalid route name, already in use: 'catalog_email'
-  #You may have defined two routes with the same name using the `:as` option, or you may be overriding a route already defined by a resource with the same naming. For the latter, you can restrict the routes created with `resources` as explained here:
-  #post 'catalog/sms' => 'catalog#sms', :as => 'catalog_sms' # :via => :post
-  get "catalog/check_captcha" => "catalog#check_captcha", :as => "check_captcha"
-
   get "catalog/email" => "catalog#email", :as => "catalog_email", :via => :post
   get "catalog/afemail/:id" => "catalog#afemail", :as => "catalog_afemail"
   # get 'logins' => 'catalog#logins', :as => 'catalog_logins'
