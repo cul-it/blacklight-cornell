@@ -209,7 +209,7 @@ class SearchBuilder < Blacklight::SearchBuilder
     if ['phrase', 'begins_with'].include?(op) || search_whole_query(search_field)
       # Don't break up queries if no quoted field exists for search_field
       # Remove quotation marks from query and handle as normal
-      query.gsub!('"', '')
+      query = query.delete('"')
       q_to_solr(query, op, search_field, search_field_config)
     else
       # Parse quotes from query
@@ -272,19 +272,19 @@ class SearchBuilder < Blacklight::SearchBuilder
 
   # Handle special characters and unpaired quotation marks in query
   def clean_q(query)
-    query.strip!
+    query = query.strip
 
     # Replace left and right quotation marks with regular quotes
-    query.gsub!(/[”“]/, '"')
+    query = query.gsub(/[”“]/, '"')
 
     # Replace double-encoded space
-    query.gsub!('%2520',' ')
+    query = query.gsub('%2520',' ')
 
     # Handle unpaired quotes
     # If the first character is an unpaired quotation mark, close quotation
     query = query + '"' if query.count('"') == 1 && query[0] == '"'        
     # Remove unpaired quotes
-    query.gsub!('"', '') if query.count('"') % 2 == 1
+    query = query.delete('"') if query.count('"') % 2 == 1
     
     # Remove: parentheses, brackets, slashes (both encoded and unencoded), trailing backslashes. Escape: colons, plus signs, minus signs/dashes
     # From: https://solr.apache.org/guide/8_8/the-dismax-query-parser.html
