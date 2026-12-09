@@ -1,5 +1,5 @@
 # Make sure it matches the Ruby version in .ruby-version and Gemfile
-ARG RUBY_VERSION=3.4.10
+ARG RUBY_VERSION=3.4.13
 ARG GIT_COMMIT=0.0
 
 
@@ -9,10 +9,13 @@ ARG GIT_COMMIT=0.0
 
 FROM ruby:${RUBY_VERSION}-slim-trixie AS ruby_base
 
+# git and libvips are left out of the final image to avoid unfixed High CVEs (libvips is unused;
+#   git is only needed by bundler, so it's installed in the bundler stages and development images below).
+# login.defs and passwd are listed to upgrade the base image's shadow package to the patched security release.
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y build-essential=12.* \
-    cron=3.* default-libmysqlclient-dev=1.1.* git=1:2.47.* \
-    libvips42t64=8.16.* pkg-config=1.8.* libyaml-dev=0.2.* && \
+    cron=3.* default-libmysqlclient-dev=1.1.* \
+    pkg-config=1.8.* libyaml-dev=0.2.* login.defs=1:4.17.* passwd=1:4.17.* && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* /usr/share/doc /usr/share/man
 
@@ -31,7 +34,9 @@ ENV RAILS_LOG_TO_STDOUT="1" \
 
 WORKDIR ${APP_PATH}
 COPY ./blacklight-cornell/Gemfile ./blacklight-cornell/Gemfile.lock ./
-RUN bundle install
+# git is needed to install git-sourced gems
+RUN apt-get update -qq && apt-get install --no-install-recommends -y git=1:2.47.* && \
+    bundle install
 
 # Copy blacklight-cornell app
 COPY ./blacklight-cornell ${APP_PATH}
@@ -57,7 +62,9 @@ ENV RAILS_LOG_TO_STDOUT="1" \
 WORKDIR ${APP_PATH}
 COPY ./blacklight-cornell/Gemfile ./blacklight-cornell/Gemfile.lock ./
 COPY ./mount /app
-RUN bundle config set --local with "${RAILS_ENV}" && \
+# git is needed to install git-sourced gems
+RUN apt-get update -qq && apt-get install --no-install-recommends -y git=1:2.47.* && \
+    bundle config set --local with "${RAILS_ENV}" && \
     bundle config set --local without "${BUNDLE_WITHOUT}" && \
     bundle install && \
     gem install aws-sdk-s3 -v '~> 1.199' && \
@@ -134,6 +141,15 @@ RUN groupadd -r ${GROUP} && useradd -r -g ${GROUP} ${USER} && \
     chown -R ${USER}:${GROUP} /home/crunner && \
     chmod gu+rw /var/run && chmod gu+s /usr/sbin/cron && \
     touch /var/log/cron.log
+
+# git is only installed in development images so git-sourced gems can be updated inside a running container;
+# (my-account, requests, etc); It's kept out of other images to avoid unfixed High CVEs.
+RUN if [ "${RAILS_ENV}" = "development" ]; then \
+      apt-get update -qq && \
+      apt-get install --no-install-recommends -y git=1:2.47.* && \
+      apt-get clean && \
+      rm -rf /var/lib/apt/lists/*; \
+    fi
 
 # Copy application code from builder
 COPY --from=web_app_bundler --chown=${USER}:${GROUP} ${BUNDLE_PATH} ${BUNDLE_PATH}
