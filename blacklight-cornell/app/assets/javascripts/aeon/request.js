@@ -4,9 +4,9 @@
   if (!aeonForm) return;
 
   /**
-  * Clears the form by resetting the form fields and removing the selected items.
-  * @param {Event} event - The event object.
-  */
+   * Clears the form by resetting the form fields and removing the selected items.
+   * @param {Event} event - The event object.
+   */
   function clearForm(event) {
     document.getElementById("RequestForm").reset();
     itemCount = document.querySelectorAll('.ItemNo').length;
@@ -21,11 +21,11 @@
   }
 
   /**
-  * Builds the request for the selected item and appends the necessary hidden input fields to the form.
-  * @param {number} _ - The index of the element in the jQuery collection.
-  * @param {HTMLElement} element - The DOM element.
-  * @param {boolean} multipleFlag - Whether multiple items will be submitted in the request.
-  */
+   * Builds the request for the selected item and appends the necessary hidden input fields to the form.
+   * @param {number} _ - The index of the element in the jQuery collection.
+   * @param {HTMLElement} element - The DOM element.
+   * @param {boolean} multipleFlag - Whether multiple items will be submitted in the request.
+   */
   function buildRequestForItem(_, element, multipleFlag) {
     let req = $(element).attr('name');  
     // if the itemdata key doesn't exist, use "iid-" prefix for items without a barcode
@@ -65,10 +65,10 @@
   }
 
   /**
-  * Submits the form after performing necessary validations and appending hidden input fields based on the document type.
-  * @param {Event} _ - The event object.
-  * @returns {boolean} - Returns true if the form is successfully submitted, false otherwise.
-  */
+   * Submits the form after performing necessary validations and appending hidden input fields based on the document type.
+   * @param {Event} _ - The event object.
+   * @returns {boolean} - Returns true if the form is successfully submitted, false otherwise.
+   */
   function doSubmit(_) {
     const numSelected = $("#num-selections").text();
 
@@ -92,11 +92,11 @@
   }
 
   /**
-  * Cleans the location fields for all items by removing duplicate words
-  * may have duplicates due to the variety of ways location is stored for different items
-  * @param  {string} location - original string cslocation + ' ' + location + ' ' + loc_code 
-  * @returns {string} - cleaned location string
-  */
+   * Cleans the location fields for all items by removing duplicate words
+   * may have duplicates due to the variety of ways location is stored for different items
+   * @param  {string} location - original string cslocation + ' ' + location + ' ' + loc_code 
+   * @returns {string} - cleaned location string
+   */
   function cleanLocation(location) {
     const parts = location.split(' ');
     const newLocation = [...new Set(parts)];
@@ -111,11 +111,11 @@
   }
 
   /**
-  * Handles the click event on a checkbox.
-  * Moves the item to the selected items box when a checkbox is checked or unchecked.
-  * This function is bound to the checkbox click event only if there are more than 1 items that can be selected.
-  * @param {Event} event - The event object.
-  */
+   * Handles the click event on a checkbox.
+   * Moves the item to the selected items box when a checkbox is checked or unchecked.
+   * This function is bound to the checkbox click event only if there are more than 1 items that can be selected.
+   * @param {Event} event - The event object.
+   */
   function doClick(event) {
     const id = $(this).val();
     const {
@@ -162,11 +162,11 @@
   }
 
   /**
-  * Appends the selected item to the selected items box.
-  * 
-  * @param {number} id - The item id.
-  * @param {boolean} removable - Whether the item can be removed from the selected items box.
-  */
+   * Appends the selected item to the selected items box.
+   * 
+   * @param {number} id - The item id.
+   * @param {boolean} removable - Whether the item can be removed from the selected items box.
+   */
   const appendItemToSelection = (id, removable) => {
     const {
       callnumber,
@@ -189,9 +189,9 @@
   }
 
   /**
-  * Sets up the click event handlers for the page 
-  * and selects the item by default if there is only 1 item to select
-  */
+   * Sets up the click event handlers for the page 
+   * and selects the item by default if there is only 1 item to select
+   */
   $(document).ready(function () {
     document.querySelectorAll(".dynamic-input").forEach((el) => el.remove());
     document.getElementById("num-selections").textContent = '0';
@@ -224,10 +224,11 @@
     }
   });
 
-  /* for the scan request form, monitor the char limit on textarea fields
-  * when the character max limit is reached, show (and announce to screen readers) 
-  * a warning message
-  */
+  /** 
+   * for the scan request form, monitor the char limit on textarea fields
+   * when the character max limit is reached, show (and announce to screen readers) 
+   * a warning message
+   */
   function checkLength(textareaId, warningId) {
     const textarea = document.getElementById(textareaId);
     const warning = document.getElementById(warningId);
