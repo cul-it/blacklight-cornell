@@ -1,9 +1,7 @@
 # encoding: utf-8
 Given /^I request the item view for (.*?)$/ do |bibid|
-  patiently do
-    visit "/catalog/#{bibid}"
-    page.find("#doc_#{bibid}", visible: :all)
-  end
+  visit "/catalog/#{bibid}"
+  expect(page).to have_css("#doc_#{bibid}", visible: :all)
 end
 
 Given /^I attempt the item view for (.*?)$/ do |bibid|
@@ -87,10 +85,7 @@ Then /^it should have a "(.*?)" that looks sort of like "(.*?)"/ do |field, auth
 end
 
 Then /^results should have a "(.*?)" that looks sort of like "(.*?)"/ do |field, author|
-  patiently do
-    expect(page.first(field_result_to(field))).to have_content(author)
-    # page.should have_selector(field_result_to(field), :text => author,:exact =>false)
-  end
+  expect(page.first(field_result_to(field))).to have_content(author)
 end
 
 Then(/^I (should|should not) see the label '(.*?)'$/) do |yesno, expected|
