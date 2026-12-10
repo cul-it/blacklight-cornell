@@ -105,7 +105,10 @@ dd.blacklight-notes_display {
   	// display: table; - remove this because it causes IE 9 and 10 to have a smaller width for metadata display for this field. Wasted space.
 }
 
-.active-hierarchy {
+// Hovering part of a hierarchical value (e.g. "19th century" in
+// "English poetry > 19th century") highlights the parts before it.
+// .hierarchical-value wraps each value (see render_clickable_item in display_helper.rb).
+.hierarchical-value .hierarchical:has(~ .hierarchical:hover) {
 	color: $dark-gray;
 	text-decoration: underline;
 }

@@ -73,7 +73,6 @@ Feature: Book Bags for logged in users
         Then I should get results
         And I should see 'A constitution for the socialist commonwealth of Great Britain'
         And I select the first 3 catalog results
-        And I sleep 5 seconds
         When I go to BookBag
         Then there should be 3 items in the BookBag
         And I should see 'A constitution for the socialist commonwealth of Great Britain'
@@ -113,7 +112,6 @@ Feature: Book Bags for logged in users
 		And I press 'search'
 		Then I should get results
         Then I select the first 1 catalog results
-        And I sleep 2 seconds
         When I view my selected items
         Then I should be on 'BookBags'
         And there should be 1 item in the BookBag
@@ -132,7 +130,6 @@ Feature: Book Bags for logged in users
 		Then I should get results
         Then I select the first 3 catalog results
         And I clear transactions
-        And I sleep 3 seconds
         Then navigation should show Book Bag contains 3
         When I go to BookBag
         And there should be 3 items in the BookBag
@@ -150,7 +147,6 @@ Feature: Book Bags for logged in users
 		And I press 'search'
 		Then I should get results
         Then I select the first 3 catalog results
-        And I sleep 2 seconds
         When I view my selected items
         Then I should be on 'BookBags'
         And there should be 3 items in the BookBag
@@ -171,7 +167,6 @@ Feature: Book Bags for logged in users
 		And I press 'search'
 		Then I should get results
         Then I select the first 3 catalog results
-        And I sleep 3 seconds
         When I view my selected items
         Then I should be on 'the bookmarks page'
         And there should be 3 items selected
@@ -198,7 +193,6 @@ Feature: Book Bags for logged in users
 		And I press 'search'
 		Then I should get results
         Then I select the first 3 catalog results
-        And I sleep 5 seconds
         And I am on the home page
         And navigation should show 3 items in the BookBag
 
@@ -214,7 +208,6 @@ Feature: Book Bags for logged in users
 		And I press 'search'
 		Then I should get results
         Then I select the first 3 catalog results
-        And I sleep 5 seconds
         Then navigation should show 3 items in the BookBag
         And I sleep 2 seconds
         And I sign out
@@ -238,7 +231,6 @@ Feature: Book Bags for logged in users
 		Then I should get results
         Then I select the first 3 catalog results
         And I clear transactions
-        And I sleep 5 seconds
         Then navigation should show 3 items in the BookBag
         And navigation should not show '%'
 
