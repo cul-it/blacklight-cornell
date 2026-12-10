@@ -53,10 +53,10 @@
 			<input type="hidden" id="SpecialRequest" name="SpecialRequest" value=""/>
 			<input type="hidden" id="ItemTitle" name="ItemTitle" value="<%= @title %>">
 			<input type="hidden" id="ItemAuthor" name="ItemAuthor" value="<%= @author  %>">
-			<div class="control-group">
-					<br/>
-					<h3>Schedule or Save</h3>
-					<p>Before scheduling, you will be prompted to login. After logging in, you can schedule an appointment or save your request for later.</p>
+		
+			<div class="highlight-box highlight-box-tan col-md-9 col-lg-12 mt-3">
+				<div class="heads-up"><i class="fa fa-info-circle" aria-hidden="true"></i>Schedule or Save</div>
+				Before scheduling, you will be prompted to login. After logging in, you can schedule an appointment or save your request for later
 			</div>
 			<%= render :partial => 'aeon/clearer' %>
 		</form>

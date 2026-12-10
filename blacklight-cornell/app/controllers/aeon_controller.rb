@@ -2,6 +2,9 @@
 
 class AeonController < ApplicationController
   include Blacklight::Catalog
+  # the search_fields are configured in blacklight-cornell CatalogController
+  # use that configuration so that search fields drop down can be populated
+  copy_blacklight_config_from(CatalogController)
 
   def reading_room; end
 

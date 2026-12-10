@@ -7,12 +7,6 @@
 		<i class="fa fa-arrow-circle-left"></i> Back to item
 	</a>
 	<h2>Scanning Request</h2>
-		
-	<div class="disclaimer">
-		<i class="fa fa-info-circle" aria-hidden="true"></i>
-		<%= @disclaimer %>
-	</div>
-
 	<div>
 		<h3><%= @title %></h3>
 		<div class="info-wrapper">
@@ -77,6 +71,11 @@
 			<input type="hidden" id="ItemAuthor" name="ItemAuthor" value="<%= @author %>">				
 			<%= render :partial => 'aeon/holdings' %>
 			<%= render :partial => 'aeon/aeon_scan_body', locals: { show_rmc_options: rmc_site } %>
+			
+			<div class="highlight-box highlight-box-tan col-md-9 col-lg-12 mt-3">
+				<div class="heads-up"><i class="fa fa-info-circle" aria-hidden="true"></i>Payment</div>
+				<%= @disclaimer %>
+			</div>
 			<%= render :partial => 'aeon/clearer' %>
 		</form>
 	</div>
