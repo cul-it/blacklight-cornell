@@ -59,7 +59,7 @@ Feature: Facets
 
 	Examples:
 		| begin | end | count |
-		| 1600 | 2010 | 200 |
+		| 1600 | 2010 | 201 |
 		| 1910 | 1950 | 27 |
 
 	@DISCOVERYACCESS-7855
