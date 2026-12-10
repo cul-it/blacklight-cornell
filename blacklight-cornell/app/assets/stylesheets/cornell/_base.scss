@@ -10,6 +10,7 @@ body {
 }
 .main-content {
 	flex: 1;
+	padding: 0.5rem 0 2rem 0;
 }
 
 // Typography
@@ -63,6 +64,25 @@ h3 {
 	border-color: $cornell-primary-hover;
 }
 
+// Override btn-secondary color
+// ------------------------------
+
+.btn-secondary {
+	background: $concrete;
+}
+.btn-secondary:hover {
+	background: $concrete-hover;
+}
+.btn-outline-secondary {
+	border-color: $concrete;
+	color: $dark-gray;
+}
+.btn-outline-secondary:hover {
+	border-color: $concrete-hover;
+	color: white;
+	background: $concrete-hover;
+}
+
 // info button see also _item-record.scss
 .btn-xs {
   padding: .25rem .4rem;
@@ -103,7 +123,6 @@ dialog.modal[open] {
 // ----------------------
 
 // Used in Best Bet, search_help partial at bottom of results, databases streaming video subject page
-// Currently we are only using the bg style; border style may no longer be needed, 12.10.26
 .highlight-box {
 	padding: 1rem 1rem 1.5rem 1rem;
 	margin-bottom: 2rem;
@@ -119,10 +138,10 @@ dialog.modal[open] {
 	  margin-right: .25rem;
 	}
 }
+// add a light background color to .highlight-box
 .highlight-box.highlight-box-bg {
 	background: $light-tan;
 	border: none;
-	border-left: 5px solid $cornell-primary;
 }
 .databases-subject {
 	.highlight-box {
