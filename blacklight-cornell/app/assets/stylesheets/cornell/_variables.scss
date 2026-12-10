@@ -35,6 +35,9 @@ $link-color: #005FBD; // not sure where link-color is referenced but this sets t
 // Boostrap overrides
 // -------------------
 
+// Fonts
+// -------------------
+
 // Monospace font for facet counts
 $monospace-font-family: Droid Sans Mono;
 
@@ -44,15 +47,16 @@ $font-family-cul: 'freight-sans-pro', 'Helvetica', 'Arial', sans-serif;
 // Monospace for call numbers
 $font-family-call-number: 'Courier', monospace;
 
+
 // Navbar - not sure if this is used or where it is referenced
 // -------------------------
 $navbarCollapseWidth:             767px !default;
 $navbarCollapseDesktopWidth:      $navbarCollapseWidth + 1;
 
-
 // BS5 variables
 // -----------------
 $danger: $cornell-primary;
+$secondary: $concrete;
 
 // TODO: BS5
 // temp for bootstrap 4 transition

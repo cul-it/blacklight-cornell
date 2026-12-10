@@ -65,6 +65,7 @@ div.view-all {
   a {
     color: $dark-gray;
     border: none;
+    text-decoration: none;
   }
   a:hover {
     text-decoration: none;
@@ -209,21 +210,32 @@ div.view-all {
   }
 }
 
-// Search options - customized from the same markup as catalog home page
+// Search options as listed on the home page, but with some tweaks
 // -----------------------------------------------------------------------//
 .search-index,
 .blacklight-search-index {
   .other-resources {
     border-top: 1px solid $tan;
-    padding-top: 1em;
-    margin-top: 1.5em;
     h2 {
-      font-size: 14px;
+      @include font-size(.9rem);
       text-transform: uppercase;
     }
-    .blacklight-nav {
-      float: none;
-      padding-left: 1rem;
+    // Add link dividers
+    @include media-breakpoint-up(md) {
+		ul {
+        li {
+          margin: 0;
+          padding: 0 .5rem;
+          border-left: 1px solid #ccc;
+        }
+        li:first-child {
+          padding-left: 0;
+          border-left: none;
+        }
+        li:last-child {
+          padding-right: 0;
+        }
+      }
     }
   }
 }
@@ -429,13 +441,6 @@ div.view-all {
   .web-count {
     text-align: right;
     margin-top: 20px;
-  }
-  .search-index {
-    .other-resources {
-      .blacklight-nav {
-        padding-left: 0;
-      }
-    }
   }
 }
 
