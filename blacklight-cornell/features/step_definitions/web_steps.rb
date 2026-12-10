@@ -148,6 +148,7 @@ Then("I select the first {int} catalog results") do |int|
     i += 1
   end
   # wait for the ajax processing until the item shows up checked
+  i = 0
   while i < int
     page.find(:xpath, @confirm[i].path).should have_content("Selected")
     i += 1
@@ -156,6 +157,20 @@ end
 
 Then /^there should be ([0-9]+) items selected$/ do |int|
   expect(page.find(:xpath, '//span[@data-role="bookmark-counter"]')).to have_content(int)
+end
+
+# "Select all" (SelectAllComponent, select_all.js)
+# Blacklight disables each bookmark checkbox while its save request is in progress,
+# so waiting for none to be disabled means every save has finished.
+Then("every catalog result on the page should be selected") do
+  expect(page).to have_css('input.toggle-bookmark', visible: :all)
+  expect(page).to have_no_css('input.toggle-bookmark[disabled]', visible: :all)
+  expect(page).to have_no_css('input.toggle-bookmark:not(:checked)', visible: :all)
+  expect(find('#select_all_input')).to be_checked
+end
+
+Then("select all should not be checked") do
+  expect(find('#select_all_input')).not_to be_checked
 end
 
 Then("navigation should show Book Bag contains {int}") do |int|
