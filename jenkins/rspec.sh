@@ -5,7 +5,7 @@ echo "Running RSpec tests in container"
 echo "*********************************************************************************"
 source jenkins/environment.sh
 
-cp /cul/data/jenkins/environments/blacklight-cornell-b3.env container_env_test.env
+fetch_env_file container_env_test.env
 
 export COVERAGE=on
 export RAILS_ENV_FILE=./container_env_test.env

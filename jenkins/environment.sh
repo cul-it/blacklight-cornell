@@ -12,6 +12,7 @@ export GEM_HOME="/usr/local/rvm/gems/$RUBYVERSION"
 export GEM_PATH="/usr/local/rvm/gems/$RUBYVERSION:/usr/local/rvm/gems/$RUBYVERSION@global"
 export RAILS_ENV=test
 export WD_CHROME_PATH='/usr/bin/chromium'
+export ENV_FILE_S3="${ENV_FILE_S3:-s3://container-discovery/container_env_latest_test}"
 
 # Update PATH
 #PATH="/opt/rh/devtoolset-10/root/usr/bin:$PATH"
@@ -26,8 +27,13 @@ source /etc/profile.d/rvm.sh
 # Use specific Ruby version
 rvm use "$RUBYVERSION"
 
+# Download a copy of the test env file from S3 to the given path, or stop the build
+fetch_env_file() {
+  aws s3 cp "${ENV_FILE_S3}" "$1" || { echo "Could not download ${ENV_FILE_S3}"; exit 1; }
+}
+
 # Copy environment file
-cp /cul/data/jenkins/environments/blacklight-cornell-b3.env .env
+fetch_env_file .env
 
 # Add DEBUG_USER to environment file
 echo "DEBUG_USER=${DEBUG_USER}" >>.env
