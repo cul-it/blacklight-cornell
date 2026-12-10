@@ -1,5 +1,5 @@
-# Make sure it matches the Ruby version in .ruby-version and Gemfile
-ARG RUBY_VERSION=3.4.13
+# Make sure it matches the Ruby version in Gemfile
+ARG RUBY_VERSION=4.0.10
 ARG GIT_COMMIT=0.0
 
 
@@ -9,8 +9,8 @@ ARG GIT_COMMIT=0.0
 
 FROM ruby:${RUBY_VERSION}-slim-trixie AS ruby_base
 
-# git and libvips are left out of the final image to avoid unfixed High CVEs (libvips is unused;
-#   git is only needed by bundler, so it's installed in the bundler stages and development images below).
+# git is left out of the final image to avoid unfixed High CVEs (git is only needed by bundler,
+#   so it's installed in the bundler stages and development images below).
 # login.defs and passwd are listed to upgrade the base image's shadow package to the patched security release.
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y build-essential=12.* \
@@ -91,8 +91,6 @@ ARG GIT_COMMIT
 ENV DEBIAN_FRONTEND=noninteractive
 # It was reported that features/catalog_search/advanced_search.feature fails
 #   with libfontconfig.so.1 missing.
-#   Does prod code use this library or is it OK to only put it in test image?
-# How do we pin versions for build-essential & libvips?
 RUN apt-get update -qq && \
     apt-get install -y --no-install-recommends vim=2:9.1.* \
     chromium chromium-driver chromium-common \
