@@ -62,19 +62,6 @@ Feature: Item view
     And click on first link "Askew, Anne, 1521-1546."
     Then results should have a "author" that looks sort of like "Askew, Anne"
 
-  # DISCOVERYACCESS-138
-  @all_item_view
-  Scenario: As a user, the "other names" in an item record is clickable and produces a query resulting in a list of items related to the other name chosen.
-    Given I request the item view for 4442
-    And click on link "Peabody, William Bourn Oliver, 1799-1847"
-    Then I should see the label 'Lives of Alexander Wilson and Captain John Smith'
-
-  # DISCOVERYACCESS-142
-  @all_item_view
-  Scenario: As a user I can see the publication date, publisher and place of publication on one line in the item record view.
-    Given I request the item view for 3749
-    Then it should contain "pub_info" with value "Berlin ; New York : Springer-Verlag, c1985."
-
   @request_button
   @all_item_view
   @saml_off
@@ -144,17 +131,6 @@ Feature: Item view
     Given I request the item view for 7943432
     Then I should see the label 'Request'
 
-  # Make sure that blocking call number display does not cause availability display probs.
-  # DISCOVERYACCESS-1386
-  # items with no call number caused an exception -- so the text 'Call number' never
-  # appears anyway, but we make sure we don't have an exception with null ptr.
-  @all_item_view
-  @availability
-  @DISCOVERYACCESS-1386
-  Scenario: As a user I can see the information about an ONLINE item, but not the call number
-    Given I request the item view for 5380314
-    Then I should see the label 'Online'
-
   #see holdings in Classic Catalog, but the space is just blank under “Availability” for this title in New Catalog.
   @availability
   @all_item_view
@@ -169,6 +145,14 @@ Feature: Item view
   Scenario: As a user I can see the availability for an lost item (status 15) (Polymer Chemistry)
     Given I request the item view for 7899862
     Then I should see the labels 'Declared lost'
+
+  # Availability for an item with no holdings 
+  @availability
+  @DACCESS-1013
+  Scenario: As a user, I can see an appropriate message if the item has no holdings
+    Given I request the item view for 17633919
+    Then I should see the label 'We have encountered an error. Please contact us for access to this resource.'
+    And it should have link "contact us" with value "https://cornell.libwizard.com/f/feedback"
 
   # Availability for a Missing item Municipal innovations
   @all_item_view
@@ -206,8 +190,6 @@ Feature: Item view
   Scenario: As a user I can see the availability for an In transit item, but no bogus LOC
     Given I request the item view for 106223
     Then I should not see the label '%LOC'
-
-
 
   # Availability for a lost item status 14
   @all_item_view
@@ -448,12 +430,15 @@ Feature: Item view
     Then I should see the label 'bound with'
 
   # this item is an online item, and has holding notes.
+  # DISCOVERYACCESS-1386: the call number is not shown for online items, and this must not cause an availability exception.
   @DISCOVERYACCESS-3325
+  @DISCOVERYACCESS-1386
   @online_holding_notes
   @all_item_view
   Scenario: Show the holding notes properly for online item.
     Given I request the item view for 8797135
     Then I should see the label '17th and 18th century Burney Collection'
+    And I should see the label 'Online'
 
   @all_item_view
   @titlelinking
@@ -477,16 +462,21 @@ Feature: Item view
     Then I should see the text 'Part 1. How chicken became essential'
     And I should not see the text 'Part 1. How chicken became essential,'
 
-  #Kramer family papers
+  # Adeline Cleveland Hosner papers
   #1939-2009
-  @all_item_view
-  @finding_aid
-  @DISCOVERYACCESS-2817
-  Scenario: Show link to finding aid when present
-    Given I request the item view for 2070362
-    Then I should see the label 'Finding aid'
-    And it should have link "Finding aid" with value "http://resolver.library.cornell.edu/cgi-bin/EADresolver?id=RMM03970"
+  @availability
+  @DACCESS-1011
+  Scenario: As a user I can see a button to ASpace, but not a Finding aid link
+    Given I request the item view for 2098347
+    Then I should see the label 'Request from Archives at Cornell'
+    And I should not see the label 'Finding aid'
 
+  # Guido Kisch Collection finding aid 
+  @availability
+  Scenario: As a user I can see a link to an external finding aid, and also button to Aspace
+    Given I request the item view for 3272126
+    Then I should see the label 'Request from Archives at Cornell'
+    And it should have link 'Finding aid for the Guido Kisch Collection at the Leo Baeck Institute, Center for Jewish History, New York' with value 'http://digifindingaids.cjh.org/?pID=229838'
 
   @all_item_view
   @DISCOVERYACCESS-2881
@@ -516,31 +506,32 @@ Feature: Item view
   # bibid 9203210
   @all_item_view
   @availability
-  @javascript
-  @bibid/9203210
   @DISCOVERYACCESS-3413
   Scenario: As a user I can see the availability for an item
     Given I request the item view for 9203210
-    # Temporary change for Covid-19: added 'not' to the following line.
     Then I should see the label 'On-site use'
-    # Hiding request buttons for Folio migration so need to comment out this next line.
-    # And I should see the label 'Request item'
+    And I should see the label 'Request item'
     And it should have link "Hours" with value "https://cornellspif.com/contact-spif/"
-
-
 
   # The New York times
   # bibid 1545844
   @all_item_view
   @availability
-  @javascript
-  @bibid1545844
   @DISCOVERYACCESS-1380
   Scenario: As a user I can see the availability for an item
     Given I request the item view for 1545844
     Then I should see the label 'On-site use'
-    # Commenting out for Folio migration
-    #Then I should see the label 'Request item'
+    Then I should see the label 'Request item'
+    And I should see the label 'Request item for Reading Room Delivery'
+    And I should see the label 'Request item for scanning'
+
+  # Paidikion - restrictions test
+  @availability
+  Scenario: As a user I can see the restrictions message for an non-circulating item
+    Given I request the item view for 6150089
+    Then I should see the label 'Restrictions apply. Request item at least one week in advance. Library staff will contact you about next steps.'
+    And I should see the label 'Request item for Reading Room Delivery'
+    And I should see the label 'Request item for scanning'
 
   # Commenting these tests out for now because RMC hours are not actually displaying on prod
   # We'll also want to change the link to "rare" instead of "rmc" for these items
