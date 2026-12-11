@@ -1,0 +1,48 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=CONCRETIONS+AS+SOURCES+OF+EXCEPTIONAL+PRESERVATION&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "may890604",
+          "title_tesim": [
+            "Report of the proceedings of the second annual meeting of the Pacific Coast Branch of the American Historical Association"
+          ],
+          "collection_tesim": [
+            "Samuel J. May Anti-Slavery Pamphlet Collection"
+          ],
+          "date_tesim": [
+            "1906"
+          ]
+        },
+        {
+          "id": "hearth4732639_155_006",
+          "title_tesim": [
+            "Volume 7, Number 4: The Child"
+          ],
+          "collection_tesim": [
+            "Home Economics Archive: Research, Tradition and History"
+          ],
+          "date_tesim": [
+            "1942"
+          ]
+        },
+        {
+          "id": "hearth4284492",
+          "title_tesim": [
+            "Wage-earners' budgets: a study of standards and cost of living in New York city"
+          ],
+          "creator_facet_tesim": [
+            "More, Louise Bolard. "
+          ],
+          "collection_tesim": [
+            "Home Economics Archive: Research, Tradition and History"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 4518
+      }
+    }
+  }
+}

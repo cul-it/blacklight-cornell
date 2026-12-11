@@ -1,0 +1,48 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=100%25+Beef&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "hearth4387520",
+          "title_tesim": [
+            "The economy of food: a popular treatise on nutrition, food and diet"
+          ],
+          "creator_facet_tesim": [
+            "Murray, J. Alan b. 1867."
+          ],
+          "collection_tesim": [
+            "Home Economics Archive: Research, Tradition and History"
+          ]
+        },
+        {
+          "id": "may923717",
+          "title_tesim": [
+            "Monthly bulletin of the operations of the Cincinnati Branch, United States Sanitary Commission, for July, 1863."
+          ],
+          "collection_tesim": [
+            "Samuel J. May Anti-Slavery Pamphlet Collection"
+          ],
+          "date_tesim": [
+            "1863"
+          ]
+        },
+        {
+          "id": "hearth4388708",
+          "title_tesim": [
+            "Lectures on dietetics"
+          ],
+          "creator_facet_tesim": [
+            "Einhorn, Max, 1862-1953."
+          ],
+          "collection_tesim": [
+            "Home Economics Archive: Research, Tradition and History"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 3525
+      }
+    }
+  }
+}

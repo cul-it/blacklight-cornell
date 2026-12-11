@@ -1,0 +1,54 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=system+bowen+firm+performance+linkage+2004&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "chla2757954",
+          "title_tesim": [
+            "Poultry breeding applied"
+          ],
+          "creator_facet_tesim": [
+            "Hays, F. A. 1888-"
+          ],
+          "collection_tesim": [
+            "Core Historical Literature of Agriculture"
+          ],
+          "date_tesim": [
+            "1943"
+          ]
+        },
+        {
+          "id": "may922204",
+          "title_tesim": [
+            "Vindication of Brig. Gen. J. McKinstry, formerly Quarter-Master Western Department."
+          ],
+          "collection_tesim": [
+            "Samuel J. May Anti-Slavery Pamphlet Collection"
+          ],
+          "date_tesim": [
+            "1862"
+          ]
+        },
+        {
+          "id": "chla2930509",
+          "title_tesim": [
+            "Servicing and maintaining farm tractors"
+          ],
+          "creator_facet_tesim": [
+            "Johnson, Elmer John, 1896-"
+          ],
+          "collection_tesim": [
+            "Core Historical Literature of Agriculture"
+          ],
+          "date_tesim": [
+            "1950"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 363
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=Lessons+from+Guangdong+Province&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "may838112",
+          "title_tesim": [
+            "Bible politics."
+          ],
+          "collection_tesim": [
+            "Samuel J. May Anti-Slavery Pamphlet Collection"
+          ],
+          "date_tesim": [
+            "1840"
+          ]
+        },
+        {
+          "id": "may921804",
+          "title_tesim": [
+            "Our solace and our duty in this crisis : a sermon for the last night of Mr. Buchanan's presidential administration : preached in the First Congregational Church, Poughkeepsie, N.Y., on Sabbath evening, March 3d, 1861"
+          ],
+          "collection_tesim": [
+            "Samuel J. May Anti-Slavery Pamphlet Collection"
+          ],
+          "date_tesim": [
+            "1861"
+          ]
+        },
+        {
+          "id": "sea181",
+          "title_tesim": [
+            "The Philippine experiences of an American teacher; a narrative of work and travel in the Philippine Islands"
+          ],
+          "creator_facet_tesim": [
+            "Freer, William Bowen"
+          ],
+          "collection_tesim": [
+            "Southeast Asia Visions"
+          ],
+          "date_tesim": [
+            "1906"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 1434
+      }
+    }
+  }
+}

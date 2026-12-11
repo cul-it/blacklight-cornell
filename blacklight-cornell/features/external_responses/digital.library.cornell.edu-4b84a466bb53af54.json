@@ -1,0 +1,60 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=coffee&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "ss:12929902",
+          "title_tesim": [
+            "Coffee planter's bungalow"
+          ],
+          "collection_tesim": [
+            "Depicting the Sri Lankan Vernacular"
+          ],
+          "description_tesim": [
+            "Coffee planter's bungalow on Knuckles Coffee Plantation."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/a72f403c-46e4-411e-877e-66bf3841cf85_size0"
+          ],
+          "date_tesim": [
+            "1868"
+          ]
+        },
+        {
+          "id": "may926319",
+          "title_tesim": [
+            "Menu : the national memorial reunion, October 16th, 17th, 18th and 19th 1917 : Vicksburg National Military Park, Vicksburg Mississippi."
+          ],
+          "collection_tesim": [
+            "Samuel J. May Anti-Slavery Pamphlet Collection"
+          ],
+          "date_tesim": [
+            "1917"
+          ]
+        },
+        {
+          "id": "ss:16882643",
+          "title_tesim": [
+            "Ceylon coffee/tea districts 1880-1881 including Nitre Cave District"
+          ],
+          "collection_tesim": [
+            "Depicting the Sri Lankan Vernacular"
+          ],
+          "description_tesim": [
+            "Partial list of some Ceylon coffee/tea plantation districts including \"Nitre Cave\" operating in the Mimure valley circa 1881 during the British colonial period. Shows lessees/ownership, acreage, main plantation crops and other details."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/b9eef1dc-28ae-456e-936c-a964dba4f2ff_size0"
+          ],
+          "date_tesim": [
+            "1881"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 5236
+      }
+    }
+  }
+}
