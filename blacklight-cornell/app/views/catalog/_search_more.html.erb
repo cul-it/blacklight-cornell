@@ -1,6 +1,6 @@
 <% unless @response.total_count < 1 || @expanded_results.nil? %>
-    <div class="highlight-box search-more">
-        <div class="heads-up">Not finding what you want?</div> 
+    <div class="highlight-box search-more my-5">
+        <div class="heads-up"><i class="fa fa-info-circle" aria-hidden="true"></i>Not finding what you want?</div> 
         <p class="mb-0">
             Try <a href="/advanced" onclick="javascript:_paq.push(['trackEvent', 'search_results', 'search_more_advanced_link']);">Advanced Search</a> or 
             <% if params[:q_row].nil? && params[:click_to_search].nil? && params[:f].nil? %>
