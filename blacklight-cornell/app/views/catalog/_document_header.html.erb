@@ -1,7 +1,7 @@
 <%# main title container for doc partial view -%>
-<h2 class="blacklight-title_display" <%= render_language_code(document["language_iana_data"]) %>>
+<h2 class="blacklight-title_display">
   <%= t('blacklight.search.documents.counter', counter: counter) %>
-  <% label = _cornell_render_document_index_label document %>
+  <% label = render_document_label_fulltitle(document) %>
   <%= link_to_document document, label, counter: counter %>
   <% unless document['pub_date_display'].nil? %>
   	<span class="blacklight-pub_date_display"><%= simple_render_index_field_value :document => document, :field => 'pub_date_display' %></span>
