@@ -655,28 +655,27 @@ module DisplayHelper
   end
 
   # ============================================================================
-  # Overrides original method from blacklight_helper_behavior.rb
-  # Renders label for link to document using 'title : subtitle' if subtitle exists
-  # Also handle non-Roman script alternatives (vernacular) for title and subtitle
+  # Renders label for link to document in index view, using fulltitle_display if available
   # ----------------------------------------------------------------------------
-  def _cornell_render_document_index_label doc
-    # Rewriting because we can't get the above to work properly....
-    label = doc["title_display"]
-    title = doc['fulltitle_display']
-    vern  = doc['fulltitle_vern_display']
+  def render_document_label_fulltitle(document)
+    title = document['fulltitle_display'] || document['title_display']
+    vern  = document['fulltitle_vern_display'] || document['title_vern_display']
+    label = field_plus_vern(title, vern) || document['id']
+    render_language_code(label, document['language_iana_data']) if label.present?
+  end
 
-    if title.present?
-      label = title
-    end
+  def render_document_show_title(document)
+    label = field_plus_vern(document['title_display'], document['title_vern_display']) || ""
+    render_language_code(label, document['language_iana_data']) if label.present?
+  end
 
-    if vern.present? && !title.nil?
-      label = vern + ' / ' + label
-    else
-      if vern.present?
-        label = vern
-      end
+  def render_document_show_subtitle(document)
+    label = field_plus_vern(document['subtitle_display'], document['subtitle_vern_display']) || ""
+    if label.present?
+      fulltitle = document['fulltitle_display'] || document['fulltitle_vern_display'] || ""
+      return label if fulltitle.include?("=") && !label.include?("=")
+      render_language_code(label, document['language_iana_data']) 
     end
-    label ||= doc['id']
   end
 
   # ============================================================================
@@ -695,25 +694,22 @@ module DisplayHelper
   end
 
   # ============================================================================
-  # To vernaculate or not...that is the question
-  # tlw72: modified this method for Blacklight 7. Now the values are passed in rather
-  # than the field names.
+  # Determines whether to display the vernacular field alongside the main field in the Latin alphabet, and formats them accordingly
+  # Only used for fulltitle, title, and subtitle fields; otherwise handled in Solr indexing
   # ----------------------------------------------------------------------------
-  def the_vernaculator(engl, vern)
-    display    = engl
-    vernacular = vern
-    display    = vernacular + ' / ' + display unless vernacular.blank?
-    display
+  def field_plus_vern(field = "", vern = "")
+    return field if vern.blank?
+    field.present? ? "#{vern} / #{field}" : vern
   end
 
-  # ============================================================================
-  # Returns a language code attribute for non-English documents
-  # ----------------------------------------------------------------------------
-
-  def render_language_code(language)
-    return if language.blank? || language.include?("en")
-    code = language.is_a?(Array) ? language.first : language
-    "lang=#{code}"
+  def render_language_code(field, lang = "")
+    return field if lang.blank? || lang.include?("en")
+    lang = lang.is_a?(Array) ? lang.first : lang
+    parellel_title = "" 
+    if field.include?("=")
+      field, parellel_title = field.split(/(?=\=)/, 2)
+    end
+    tag.span(field, lang: lang) + parellel_title
   end
 
   # ============================================================================
