@@ -17,15 +17,14 @@
       <div class="document blacklight-digitalcollections-name clearfix">
         <div class="document-data">
           <h4 class="blacklight-title_display">
+            <% label = render_document_label_fulltitle(data) %>
             <% access_urls = access_url_all(data) %>
             <% if access_urls.present? && data["fulltitle_display"].present? %>
               <% access_urls.each do |link| %>
-                <%= link_to link do %>
-                  <%= data["fulltitle_display"] %>
-                <% end %>
+                <%= link_to label, link %>
               <% end %>
             <% else %>
-              <%= data["fulltitle_display"] %>
+              <%= label %>
             <% end %>
           </h4>
           <div class="description">

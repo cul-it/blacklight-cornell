@@ -129,11 +129,7 @@ class SearchController < ApplicationController
       # Iterate through each book search result and create a ResultItem for it.
       docs.each do |d|
         item = BentoSearch::ResultItem.new
-        if d["fulltitle_vern_display"].present?
-          item.title = d["fulltitle_vern_display"] + " / " + d["fulltitle_display"]
-        else
-          item.title = d["fulltitle_display"]
-        end
+        item.title = helpers.render_document_label_fulltitle(d)
         [d["author_display"]].each do |a|
           next if a.nil?
           # author_display comes in as a combined name and date with a pipe-delimited display name.
@@ -155,6 +151,7 @@ class SearchController < ApplicationController
         item.custom_data = {
           "url_online_access" => helpers.access_url_single(d),
           "availability_json" => d["availability_json"],
+          "language_iana_data" => d["language_iana_data"]
         }
 
         item.format = d["format"]
