@@ -21,10 +21,8 @@ end
 
 Then("call number {string} should be available in {string}") do |title, location|
   # check that both are in the same table row
-  sleep 2
-  patiently do
-    expect(find(:xpath, "//tr", :text => title, :visible => :all).first(:xpath, "//td" , :text => location, :visible => :all)).to have_content(location)
-  end
+  row = find('tr', text: title, visible: :all)
+  expect(row).to have_css('td', text: location, visible: :all)
 end
 
 Given /^I click '(.*?)' in the first page navigator$/ do |text|

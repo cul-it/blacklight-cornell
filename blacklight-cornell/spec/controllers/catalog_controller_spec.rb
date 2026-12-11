@@ -220,7 +220,7 @@ RSpec.describe CatalogController, type: :controller do
     end
   end
 
-  describe 'GET email' do
+  describe 'email' do
     before do
       session[:cu_authenticated_user] = true
     end
@@ -230,6 +230,19 @@ RSpec.describe CatalogController, type: :controller do
         get :email, xhr: true, params: { id: '1001' }
         expect(response).to be_successful
         expect(assigns(:documents).map(&:id)).to eq(['1001'])
+      end
+
+      it "renders email_success when a valid request is sent" do
+        post :email, xhr: true, params: { id: '1001', to: 'example@example.com' }
+        expect(request).to render_template 'email_success'
+        expect(request.flash[:success]).to eq "Email Sent"
+      end
+    end
+
+    context 'without a valid to: email address' do
+      it "gives an error" do
+        post :email, params: { id: '1001', to: 'test_bad_email' }
+        expect(request.flash[:error]).to eq "You must enter a valid email address."
       end
     end
 

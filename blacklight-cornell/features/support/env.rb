@@ -69,7 +69,6 @@ require 'cucumber/rails'
 # Make sure this require is after you require cucumber/rails/world.???
 # `
 require 'cucumber/rails/world'
-require 'capybara/email'
 require 'capybara/rails'
 require 'capybara/cucumber'
 require 'capybara/session'
@@ -82,7 +81,6 @@ Capybara.default_selector = :css
 Capybara.default_max_wait_time = 10
 #options = {js_errors: false, timeout: 2.minute}
 #Capybara.javascript_driver = :selenium_chrome_headless
-#Capybara.server = :webrick
 # By default, any exception happening in your Rails application will bubble up
 # to Cucumber so that your scenario will fail. This is a different from how
 # your application behaves in the production environment, where an error page will

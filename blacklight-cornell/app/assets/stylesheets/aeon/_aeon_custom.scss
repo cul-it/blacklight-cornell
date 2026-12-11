@@ -3,11 +3,9 @@
     Any aeon specific CSS customization should be added to this file.
 */
 @import url("https://use.typekit.net/wiq6yer.css");
-@import url("https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap");
 @import 'cornell/variables';
 
 body {
-    font-family: "Source Sans Pro", "Helvetica", "Arial", sans-serif;
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.5;
@@ -65,11 +63,6 @@ body {
 	font-size: 14px;
 }
 
-/*These are CSS classes for the headers*/
-h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6 {
-    font-family: "Source Sans Pro", "Helvetica", "Arial", sans-serif;
-}
-
 h1 {
     margin: .25rem 0 .5rem 0;
     display: inline-block;
@@ -82,9 +75,9 @@ h1 {
 }
 
 h2 {
-    font-size: 26px;
+    font-size: 1.6rem;
     padding: 10px 0 8px;
-
+    font-weight: 400;
 }
 
 .h2title {
@@ -92,7 +85,8 @@ h2 {
 }
 
 h3 { 
-    font-size: 20px;
+    font-size: 1.3rem;
+    font-weight: 400;
 }
 
 .h1div {

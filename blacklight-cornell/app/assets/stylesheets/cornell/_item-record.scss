@@ -56,8 +56,10 @@
 			overflow: visible;
 			text-overflow: inherit;
 			white-space: normal;
-			}
+			font-size: .9rem;
+		}
 		dd {
+			font-size: .9rem;
 			// Fix to keep dd aligned with long dt that wraps
 			// -- can't use .clearfix because we only want to clear left
 			&:after {
@@ -125,7 +127,8 @@ dd.blacklight-notes_display {
 	li:last-child {
 		margin-right: 0;
 	}
-	label { font-size: 1em; }
+	label {
+		font-size: .9rem; }
 	form { margin: 0; }
 	.form-inline .checkbox,
 	.form-inline input { vertical-align: bottom; } // Override core style so bookmark link lines up with the rest of the tool links
@@ -206,13 +209,6 @@ dd.blacklight-notes_display {
 padding-left: 6em;
 }
 
-// Captcha
-// -------------------------
-
-#captcha_form {
-	#request-submit { display: block; }
-}
-
 // TODO: this can probably be removed - confirm we no longer use popovers for info buttons - mhk33
 // Authorities info popup
 // ----------------------------- //
@@ -255,7 +251,7 @@ padding-left: 6em;
 	font-size: .8rem;
 }
 .info-button.btn-xs {
-	padding: .4rem .3rem .5rem .3rem;
+	padding: .4rem .3rem;
 }
 
 // DACCESS-84: spacing for crowded Work info values + buttons

@@ -40,11 +40,6 @@ form.advanced {
   display: inline-block;
 }
 
-// tlw72: fix spacing caused by BL7 and BS4
-.adv-search-control{
-  margin: 0 0.15em;
-}
-
 // Add a row link
 // -------------------------
 .add-row {
@@ -106,7 +101,7 @@ form.advanced {
 // -------------------------
 
 .as-tips {
-  padding-left: 1rem;
+  padding-left: 1.1rem;
 }
 
 // Search Validation
