@@ -1,3 +1,4 @@
+
 // AVAILABILITY
 .availability {
 	.worldcat-search {
@@ -44,7 +45,8 @@
 		font-family: $font-family-call-number;
 	}
 	.status {
-		margin: 0 0 .5em 0;
+		margin: .5rem 0;
+		@include font-size(.9rem);
 	}
 	.card-block {
 		padding: .5em;
@@ -67,10 +69,7 @@ h3.rare {
 }
 .holdings-online {
 	.online-label {
-		font-size: 16px;
-	}
-	.message {
-		font-size: 14px;
+		@include font-size(.9rem);
 	}
 }
 .holding:first-child {
@@ -96,15 +95,14 @@ h3.rare {
 }
 .share-options { min-width: auto; }
 .message {
-	// margin: 0 0 .5em 0;
-	// line-height: 1.4em;
 	word-wrap: break-word;
+	@include font-size(.9rem);
 }
 .online-link {
 	margin-bottom: .75rem;
 	padding-bottom: .75rem;
 	line-height: 1.2em;
-	font-size: 16px;
+	@include font-size(.9rem);
 	border-bottom: 2px solid $light-tan;
 }
 .online-access {
@@ -115,6 +113,7 @@ h3.rare {
 	display: block;
 	line-height: 1.2em;
 	margin-top: .25em;
+	@include font-size(.9rem);
 	// DISCOVERYACCESS-6779 - style header h3, keep h4 in case
 	h3, h4 { 
 		font-weight: 700;
