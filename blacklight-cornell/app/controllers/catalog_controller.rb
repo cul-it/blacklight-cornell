@@ -9,10 +9,8 @@ class CatalogController < ApplicationController
   require 'rest-client'
   require 'cul/folio/edge'
 
-  if   ENV['SAML_IDP_TARGET_URL']
-    before_action :authenticate_user!, only: [  :email ]
-    #prepend_before_action :set_return_path
-  end
+  # Checked per request (not at class load) so specs can choose the SAML or non-SAML path.
+  before_action :authenticate_user!, only: :email, if: -> { ENV['SAML_IDP_TARGET_URL'].present? }
 
 
   # ============================================================================
@@ -49,9 +47,7 @@ class CatalogController < ApplicationController
   def repository_class
     Blacklight::Solr::Repository
   end
-  unless  ENV['SAML_IDP_TARGET_URL']
-    before_action :authorize_email_use!, only: :email
-  end
+  before_action :authorize_email_use!, only: :email, unless: -> { ENV['SAML_IDP_TARGET_URL'].present? }
 
   # This is used to protect the email function by limiting it to only Cornell
   # users. If not signed in, the user is prompted to click a link that redirects
