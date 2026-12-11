@@ -1,11 +1,18 @@
-require 'spreewald/web_steps'
-
 Given /^(?:|I )am on (.+)$/ do |page_name|
 	visit path_to(page_name)
 end
 
-When /^(?:|I )fill in "([^"]*)" with ['"]([^'"]*)['"]$/ do |field, value|
-  fill_in(field, :with => value)
+When /^(?:|I )fill in "([^"]*)" with (?:'(.*)'|"([^"]*)")$/ do |field, single_quoted, double_quoted|
+  fill_in(field, with: single_quoted || double_quoted)
+end
+
+Then /^(?:|I )should( not)? see (?:"([^"]*)"|'([^']*)')$/ do |negate, double_quoted, single_quoted|
+  text = double_quoted || single_quoted
+  if negate
+    expect(page).to have_no_content(text)
+  else
+    expect(page).to have_content(text)
+  end
 end
 
 When /^(?:|I )fill in "([^"]*)" with quoted ['"]([^'"]*)['"]$/ do |field, value|
@@ -151,8 +158,11 @@ Then("navigation should show Book Bag contains {int}") do |int|
 end
 
 Then /^navigation should( not)? show '([^']*)'$/ do |negation, string|
-  patiently do
-    negation ? page.first('ul.blacklight-nav').should_not(have_content(string)) : page.first('ul.blacklight-nav').should(have_content(string))
+  nav = page.first('ul.blacklight-nav')
+  if negation
+    expect(nav).to have_no_content(string)
+  else
+    expect(nav).to have_content(string)
   end
 end
 
@@ -179,11 +189,7 @@ Then /^navigation should show ([0-9]+) items? in the BookBag$/ do |int|
 end
 
 Then("navigation should show the BookBag with no item count") do
-  patiently do
-    within page.find('#book_bags_nav') do
-      find('span', text: "Book Bag")
-     end
-  end
+  expect(page).to have_css('#book_bags_nav span', text: 'Book Bag')
 end
 
 Given("I empty the BookBag") do
