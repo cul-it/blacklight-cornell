@@ -222,6 +222,9 @@ RSpec.describe CatalogController, type: :controller do
 
   describe 'email' do
     before do
+      # Jenkins' env sets SAML_IDP_TARGET_URL; force the non-SAML (session-auth) path.
+      allow(ENV).to receive(:[]).and_call_original
+      allow(ENV).to receive(:[]).with('SAML_IDP_TARGET_URL').and_return(nil)
       session[:cu_authenticated_user] = true
     end
 
