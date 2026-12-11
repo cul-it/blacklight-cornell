@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 class AeonController < ApplicationController
-  # NOTE: This layout is redundant at this point. But a layout must be specified, and using the standard Blacklight
-  # layout adds a header and footer that are not present in the current production version.
-  layout 'aeon'
   include Blacklight::Catalog
+  # the search_fields are configured in blacklight-cornell CatalogController
+  # use that configuration so that search fields drop down can be populated
+  copy_blacklight_config_from(CatalogController)
 
   def reading_room; end
 

@@ -2,32 +2,7 @@
     aeon_custom.css
     Any aeon specific CSS customization should be added to this file.
 */
-@import url("https://use.typekit.net/wiq6yer.css");
 @import 'cornell/variables';
-
-body {
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.5;
-    color: #212529;
-    text-align: left;
-}
-
-/* class to hide the skip for screen readers */
-.offscreen {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0,0,0,0);
-    border: 0;
-}
-
-#noshow {
-    display: none;
-}
 /* used to make checkboxes behave disabled but focusable for screen readers */
 .aria-disabled {
     opacity: 0.5;
@@ -56,63 +31,6 @@ body {
     padding: 5px;
 }
 
-/* used for the back to catalog item link */
-.return-link {
-	display: inline-block;
-	margin-bottom: .6em;
-	font-size: 14px;
-}
-
-h1 {
-    margin: .25rem 0 .5rem 0;
-    display: inline-block;
-    line-height: 1.5em;
-    font-weight: 500;
-    font-family: "freight-sans-pro", "Helvetica", "Arial", sans-serif;
-    font-size: 32px;
-    color: $dark-gray;
-    text-align: left !important;
-}
-
-h2 {
-    font-size: 1.6rem;
-    padding: 10px 0 8px;
-    font-weight: 400;
-}
-
-.h2title {
-    font-size: 24px;
-}
-
-h3 { 
-    font-size: 1.3rem;
-    font-weight: 400;
-}
-
-.h1div {
-    text-align: left !important;
-}
-
-label {
-    font: bold 16px;
-}
-
-a {
-    text-decoration: underline;
-    color: $link-color;
-    cursor: pointer;
-}
-
-/* the reset button on the forms will render as a link, not a button */
-input[type="button"]#clear {
-    background: none;
-    border: none;
-    padding: 0;
-    font: inherit;
-    text-decoration: underline;
-    color: $link-color;
-    cursor: pointer;
-}
 .req {
     color: #a80000;
     font-size: 1em;
@@ -120,37 +38,29 @@ input[type="button"]#clear {
     text-align: right;
 }
 
-.form-horizontal .control-group { 
-    margin: 0px;
-    padding:10px 0px 0px 0px;
-}
-
-.col-form-label select {
-    width: auto !important;
-}
-
 /* button style for the aeon request forms */
-.btn, .btn:hover, .btn:active, .btn:focus {
-    background: $cornell-primary;
-    color: $white;
+div.aeon {
+    .btn, .btn:hover, .btn:active, .btn:focus {
+        background: $cornell-primary;
+        color: $white;
+    }
+    .btn:hover
+    {
+        background-color: $cornell-primary-hover;
+    }
+    /* the reset button on the forms will render as a link, not a button */
+    input[type="button"]#clear {
+        background: none;
+        border: none;
+        padding: 0;
+        font: inherit;
+        text-decoration: underline;
+        color: $link-color;
+        cursor: pointer;
+    }
 }
 
-.btn:hover
-{
-    background-color: $cornell-primary-hover;
-}
-
-.btn-primary:hover {
-    background-color: #52b3d9;
-    color: #05171f;
-    text-decoration: underline;
-}
-
-.head {
-    background-color: $white;
-    height: auto;
-    padding: 10px;
-    text-align: center;
+textarea.aeon {
     width: 100%;
 }
 
@@ -185,12 +95,6 @@ input[type="button"]#clear {
     font-size: 16px;
 }
 
-.aeoncard
-{
-    padding: 10px 20px 10px 20px;
-    border: 1px solid rgba(0, 0, 0, 0.125);
-    border-radius: 0.25rem;
-}
 .fa-check {
     color: $green;
 } 
@@ -212,24 +116,4 @@ input[type="button"]#clear {
 .info-wrapper
 {
     padding-left: 10px;
-}
-
-// Print styles
-
-@media print {
-
-	body {
-		font-family: -apple-system, BlinkMacSystemFont, “Segoe UI”, Roboto, Helvetica, Arial, sans-serif;
-		margin: 0;
-		color: #000;
-		background-color: #fff;
-		min-width: 0 !important;
-	}
-
-	.container, .container-fluid {
-		width: 100% !important;
-		max-width: 100% !important;
-		padding: 0 !important;
-		margin: 0 !important;
-	}
 }
