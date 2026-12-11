@@ -655,7 +655,8 @@ module DisplayHelper
   end
 
   # ============================================================================
-  # Renders label for link to document in index view, using fulltitle_display if available
+  # Renders label for link to document, primarily for the document index page,
+  # using fulltitle_display if available
   # ----------------------------------------------------------------------------
   def render_document_label_fulltitle(document)
     title = document['fulltitle_display'] || document['title_display']
@@ -664,15 +665,25 @@ module DisplayHelper
     render_language_code(label, document['language_iana_data']) if label.present?
   end
 
+  # ============================================================================
+  # Renders the title for the document show page
+  # ----------------------------------------------------------------------------
+
   def render_document_show_title(document)
     label = field_plus_vern(document['title_display'], document['title_vern_display']) || ""
     render_language_code(label, document['language_iana_data']) if label.present?
   end
 
+  # ============================================================================
+  # Renders the subtitle for the document show page
+  # ----------------------------------------------------------------------------
+
   def render_document_show_subtitle(document)
     label = field_plus_vern(document['subtitle_display'], document['subtitle_vern_display']) || ""
     if label.present?
       fulltitle = document['fulltitle_display'] || document['fulltitle_vern_display'] || ""
+      # Exclude the language code rendering from the subtitle, if the full title includes parallel title punctuation ("=") and the subtitle does not
+      # This is to avoid cases where parallel title punctuation has been stripped from the subtitle field in Solr
       return label if fulltitle.include?("=") && !label.include?("=")
       render_language_code(label, document['language_iana_data']) 
     end
@@ -702,13 +713,22 @@ module DisplayHelper
     field.present? ? "#{vern} / #{field}" : vern
   end
 
+  # ============================================================================
+  # Returns a language code span for title fields of non-English work (limited to title, subtitle, and fulltitle)
+  # ----------------------------------------------------------------------------
+
   def render_language_code(field, lang = "")
+    # Return the field as-is if the language is blank or English
     return field if lang.blank? || lang.include?("en")
-    lang = lang.is_a?(Array) ? lang.first : lang
+
+    # Exclude the parallel title (i.e., translation of the main title) from the language code span, using the parallel title punctuation "="
     parellel_title = "" 
     if field.include?("=")
       field, parellel_title = field.split(/(?=\=)/, 2)
     end
+
+    # Render the main field with the language code span and append the parallel title, if applicable
+    lang = lang.is_a?(Array) ? lang.first : lang
     tag.span(field, lang: lang) + parellel_title
   end
 

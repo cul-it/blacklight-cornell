@@ -90,7 +90,7 @@ RSpec.describe DisplayHelper, type: :helper do
       expect(helper.render_document_show_subtitle(document)).to eq("<span lang=\"fr\">Vernacular Subtitle / Subtitle</span>")
     end
 
-    context 'with a subtitle that includes a parallel title indicator' do
+    context 'with a subtitle that includes parallel title punctuation' do
       let(:document) { { 'subtitle_display' => 'Subtitle = Parallel Title', 'language_iana_data' => 'fr' } }
 
       it 'returns the subtitle with the language code, excluding the parallel title' do
@@ -98,7 +98,7 @@ RSpec.describe DisplayHelper, type: :helper do
       end
     end
 
-    context 'when the full title includes a parallel title indicator, but the subtitle does not' do
+    context 'when the full title includes parallel title punctuation, but the subtitle does not' do
       let(:document) { { 'fulltitle_display' => 'Title = Parallel Title', 'subtitle_display' => 'Parallel Title', 'language_iana_data' => 'fr' } }
 
       it 'returns the full title with the language code, excluding the parallel title' do
@@ -171,7 +171,7 @@ RSpec.describe DisplayHelper, type: :helper do
       end
     end
 
-    context 'with a title that includes a parallel title indicator' do
+    context 'with a title that includes parallel title punctuation' do
       let(:title) { 'Title = Parallel Title' }
       let(:language_code) { ['fr'] }
 
