@@ -9,7 +9,6 @@ Feature: Results list
  Scenario: Empty search
    Given I literally go to search
    And I press 'Search'
-   And I sleep 8 seconds
    Then I should be on 'the single search results page'
    And I should get bento results
 
@@ -206,7 +205,6 @@ Feature: Results list
     Given I literally go to search
     When I fill in "q" with '<query>'
     And I press 'Search'
-    And I sleep 2 seconds
     Then I should get Digital Collections results
     Then Digital Collections should list "<item>"
 
@@ -225,7 +223,6 @@ Scenario Outline: Search within institutional repository results for each IR
   And I press 'Search'
   Then I should get Institutional Repository results
   And when I view all Repositories Items
-  And I sleep 2 seconds
   Then I should see the text "<title>"
 
 Examples:

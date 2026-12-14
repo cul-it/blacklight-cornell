@@ -55,12 +55,9 @@ When /^(?:|I )literally go to (.+)$/ do |page_name|
 end
 
 Then /^(?:|I )should be on (.+)$/ do |page_name|
-  current_path = URI.parse(current_url).path
-  if current_path.respond_to? :should
-    current_path.should == path_to(page_name)
-  else
-    assert_equal path_to(page_name), current_path
-  end
+  # have_current_path retries until the path matches (up to default_max_wait_time),
+  # so callers don't need a sleep before this step.
+  expect(page).to have_current_path(path_to(page_name), ignore_query: true)
 end
 
 Then /^show me the page$/ do
