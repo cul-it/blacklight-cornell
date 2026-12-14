@@ -346,19 +346,21 @@ module DisplayHelper
           end
         elsif clickable_setting[:hierarchical]
           hierarchical_value = '' # fields such as subject are hierarchical
-          value_array.map do |v|
+          links = value_array.map do |v|
             if !hierarchical_value.empty?
               hierarchical_value += sep_index + v
             else
               hierarchical_value += v
             end
             link_to(v, add_search_params(args[:field], '"' + hierarchical_value + '"'), class: "hierarchical")
-          end.join(sep_display).html_safe
+          end
+          # Wrapper scopes the hover styling in _item-record.scss to this one value
+          content_tag(:span, links.join(sep_display).html_safe, class: 'hierarchical-value')
 
         elsif clickable_setting[:json]
           json_value = ''
           subject = JSON.parse(value)
-          subject.map do |sub|
+          links = subject.map do |sub|
             v = sub["subject"]
             if !json_value.empty?
               json_value += sep_index + v
@@ -366,7 +368,9 @@ module DisplayHelper
               json_value += v
             end
             link_to(v, add_search_params(args[:field], '"' + json_value + '"'), class: "hierarchical")
-          end.join(sep_display).html_safe
+          end
+          # Wrapper scopes the hover styling in _item-record.scss to this one value
+          content_tag(:span, links.join(sep_display).html_safe, class: 'hierarchical-value')
 
         elsif clickable_setting[:pair_list]
           ## fields such as title are hierarchical

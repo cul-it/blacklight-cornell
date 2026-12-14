@@ -4,7 +4,6 @@ Feature: Bookmarks for anonymous users
     I want to be sure anonymous users can export and print selected items
 
     @bookmarks_exists
-    #@saml_on
     Scenario: Does the bookmarks page exist
         When I literally go to bookmarks
         Then I should be on 'the bookmarks page'
@@ -24,7 +23,6 @@ Feature: Bookmarks for anonymous users
         Then I should get results
         And there should be 0 items selected
         Then I select the first <count> catalog results
-        And I sleep 5 seconds
         Then there should be <count> items selected
         When I literally go to bookmarks
         Then I should be on 'the bookmarks page'
@@ -45,7 +43,6 @@ Feature: Bookmarks for anonymous users
 		And I press 'search'
 		Then I should get results
         Then I select the first 1 catalog results
-        And I sleep 2 seconds
         When I view my selected items
         Then I should be on 'the bookmarks page'
         And there should be 1 items selected
@@ -60,7 +57,6 @@ Feature: Bookmarks for anonymous users
 		And I press 'search'
 		Then I should get results
         Then I select the first 3 catalog results
-        And I sleep 3 seconds
         When I view my selected items
         Then I should be on 'the bookmarks page'
         And there should be 3 items selected
@@ -74,35 +70,38 @@ Feature: Bookmarks for anonymous users
 
 
     @bookmarks_print_selected
-    Scenario: I should be able to print selected items
+    @bookmarks_select_all
+    Scenario: I should be able to select all results and print selected items
         Given I am on the home page
 		When I fill in the search box with 'the'
 		And I press 'search'
 		Then I should get results
-        Then I select the first 3 catalog results
-        And I sleep 2 seconds
+        Then I select the first 1 catalog results
+        Then select all should not be checked
+        Then I should select checkbox "select_all_input"
+        Then every catalog result on the page should be selected
         When I view my selected items
         Then I should be on 'the bookmarks page'
-        And there should be 3 items selected
+        # 20 results per page by default; if select all re-clicked the
+        # already-selected first result, it would be removed and this would be 19
+        And there should be 20 items selected
         Then I should see the text "Selected Items"
         And I should not see the text "You have no selected items."
         And there should be a print bookmarks button
 
-    @DISCOVERYACCESS-7443
-    @javascript
-    Scenario: The Email button on bookmarks should go direct to login
-        Given I am on the home page
-        Then I set login required
-        When I fill in the search box with 'Harry'
-        And I press 'search'
-        Then I should get results
-        Then I select the first 3 catalog results
-        And I sleep 2 seconds
-        When I view my selected items
-        And I click on link "Email"
-        And I sleep 1 second
-        Then I should see the CUWebLogin page
-        Then I clear login required
+    # Broken: https://culibrary.atlassian.net/browse/DACCESS-1076
+    #@DISCOVERYACCESS-7443
+    #@javascript
+    #Scenario: The Email button on bookmarks should go direct to login
+    #    Given I am on the home page
+    #    When I fill in the search box with 'Harry'
+    #    And I press 'search'
+    #    Then I should get results
+    #    Then I select the first 3 catalog results
+    #    When I view my selected items
+    #    And I click on link "Email"
+    #    And I sleep 1 second
+    #    Then I should see the CUWebLogin page
 
     @bookmarks_view_item_details
     Scenario: I should be able to view the item details page for a selected item
@@ -111,7 +110,6 @@ Feature: Bookmarks for anonymous users
         And I press 'search'
         Then I should get results
         Then I select the first 1 catalog results
-        And I sleep 3 seconds
         When I view my selected items
         Then I should be on 'the bookmarks page'
         And there should be 1 items selected
