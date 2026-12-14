@@ -100,7 +100,6 @@ Feature: Bookmarks for anonymous users
     #    Then I select the first 3 catalog results
     #    When I view my selected items
     #    And I click on link "Email"
-    #    And I sleep 1 second
     #    Then I should see the CUWebLogin page
 
     @bookmarks_view_item_details

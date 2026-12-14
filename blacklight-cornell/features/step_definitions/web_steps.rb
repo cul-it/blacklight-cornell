@@ -80,8 +80,12 @@ Then /^I should see an error$/ do
   (400 .. 599).should include(page.status_code)
 end
 
-Then(/^I sleep (\d+) seconds?$/) do |wait_seconds|
-  sleep wait_seconds.to_i
+# Blacklight's bookmark toggle saves with fetch(), which wait_for_ajax can't see.
+# It disables the checkbox while saving and flips the label to "Selected" when done,
+# so wait for both before navigating away (or the bookmark may never be saved).
+Then("the item should be saved to my selected items") do
+  expect(page).to have_css('label.toggle-bookmark', text: 'Selected')
+  expect(page).to have_no_css('input.toggle-bookmark[disabled]', visible: :all)
 end
 
 When /^I accept popup$/ do

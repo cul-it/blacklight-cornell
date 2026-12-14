@@ -182,8 +182,7 @@ Feature: Search
     And I fill in the search box with 'Plan of Franklinville'
     And I press 'search'
     Then I should get results
-    And I sleep 15 seconds
-    And I should see the "fa-check" class
+    And I should see the "fa-check" class within 30 seconds
     And I should see the label 'Olin Library Maps'
 
   # bibid 846380 Tolkien, new critical perspectives
@@ -198,10 +197,8 @@ Feature: Search
     And I select 'Title' from the 'search_field' drop-down
     And I fill in the search box with 'A constitution for the socialist commonwealth of Great Britain'
     And I press 'search'
-    And I sleep 1 seconds
     Then I should get results
-    And I sleep 8 seconds
-    And I should see the "fa-clock-o" class
+    And I should see the "fa-clock-o" class within 30 seconds
     And I should see the label 'Catherwood Library'
 
   @all_search
