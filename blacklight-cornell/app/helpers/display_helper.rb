@@ -674,7 +674,7 @@ module DisplayHelper
   # ----------------------------------------------------------------------------
 
   def render_document_show_title(document)
-    label = field_plus_vern(document['title_display'], document['title_vern_display']) || ""
+    label = field_plus_vern(document['title_display'], document['title_vern_display'])
     render_language_code(label, document['language_iana_data']) if label.present?
   end
 
@@ -683,7 +683,7 @@ module DisplayHelper
   # ----------------------------------------------------------------------------
 
   def render_document_show_subtitle(document)
-    label = field_plus_vern(document['subtitle_display'], document['subtitle_vern_display']) || ""
+    label = field_plus_vern(document['subtitle_display'], document['subtitle_vern_display'])
     if label.present?
       fulltitle = document['fulltitle_display'] || document['fulltitle_vern_display'] || ""
       # Exclude the language code rendering from the subtitle, if the full title includes parallel title punctuation ("=") and the subtitle does not
@@ -726,14 +726,14 @@ module DisplayHelper
     return field if lang.blank? || lang.include?("en")
 
     # Exclude the parallel title (i.e., translation of the main title) from the language code span, using the parallel title punctuation "="
-    parellel_title = "" 
+    parallel_title = "" 
     if field.include?("=")
-      field, parellel_title = field.split(/(?=\=)/, 2)
+      field, parallel_title = field.split(/(?=\=)/, 2)
     end
 
     # Render the main field with the language code span and append the parallel title, if applicable
     lang = lang.is_a?(Array) ? lang.first : lang
-    tag.span(field, lang: lang) + parellel_title
+    tag.span(field, lang: lang) + parallel_title
   end
 
   # ============================================================================
