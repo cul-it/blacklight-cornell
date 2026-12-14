@@ -1074,7 +1074,11 @@ module DisplayHelper
               bs_html: "true", 
               bs_title: tooltip_text
             } do
-      content_tag(:i, '', class: 'fa fa-info-circle', aria: { hidden: true }) + ((" #{link_name}") if link_name.present?)
+      safe_join([
+        content_tag(:i, '', class: 'fa fa-info-circle', aria: { hidden: true }),
+        content_tag(:span, 'Search Logic', class: 'visually-hidden'),
+        (" #{link_name}" if link_name.present?)
+      ])
     end
   end
 end
