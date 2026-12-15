@@ -744,9 +744,9 @@ class CatalogController < ApplicationController
 
   #TODO: Cleanout all the unused logins logic: https://culibrary.atlassian.net/browse/DACCESS-765
   def logins
-    # :nocov:
+    # simplecov:disable
       Rails.logger.info("es287_debug #{__FILE__}:#{__LINE__} params = #{params.inspect}")
-    # :nocov:
+    # simplecov:enable
   end
 
   # ============================================================================

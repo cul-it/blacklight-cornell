@@ -206,9 +206,9 @@ module Blacklight::Document::Export::EndnoteXml
   def generate_enx_contributors(bld,ty)
     authors = export_contributors || {}
     relators = export_relators
-    # :nocov:
+    # simplecov:disable
       Rails.logger.debug "********es287_dev #{__FILE__} #{__LINE__} #{__method__} relators = #{relators.inspect}"
-    # :nocov:
+    # simplecov:enable
     primary_authors = authors[:primary_authors]
     if primary_authors.blank? and !authors[:primary_corporate_authors].blank?
       primary_authors = authors[:primary_corporate_authors]
