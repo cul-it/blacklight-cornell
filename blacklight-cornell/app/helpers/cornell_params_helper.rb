@@ -8,6 +8,9 @@ module CornellParamsHelper
   # Convert simple and browse search params to params suitable for prefilling advanced search form
   def convert_to_advanced_params(params)
     relevant_params = params.slice(:f, :range, :f_inclusive, :q, :search_field, :authq, :browse_type)
+    if relevant_params.is_a?(ActionController::Parameters)
+      relevant_params = relevant_params.permit(:q, :search_field, :authq, :browse_type, f: {}, range: {}, f_inclusive: {}).to_h
+    end
     return {} if relevant_params.blank?
 
     advanced_params = relevant_params.slice(:f, :range, :f_inclusive).merge(q_row: [params[:q] || params[:authq] || ''])

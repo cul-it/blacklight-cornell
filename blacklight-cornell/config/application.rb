@@ -29,9 +29,5 @@ module BlacklightCornell
 
     # Custom error pages
     config.exceptions_app = self.routes
-
-    # Sets all the parameters for mass assignment to be permitted by default.
-    # TODO: This is potentially unsafe and would be better handled by explicitly permitting parameters when relevant.
-    config.action_controller.permit_all_parameters = true
   end
 end

@@ -25,7 +25,7 @@ class ConstraintsComponent < Blacklight::ConstraintsComponent
     return ''.html_safe if advanced_query_params.blank?
 
     # Create deep copy of params to not alter original search params hash
-    my_params = params.deep_dup
+    my_params = @search_state.to_h
     my_params = helpers.remove_blank_rows(my_params)
 
     content = []
