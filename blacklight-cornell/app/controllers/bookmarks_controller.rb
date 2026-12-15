@@ -24,11 +24,6 @@ class BookmarksController < CatalogController
     render :partial=>"bookmarks/selected_item_limit"
   end
 
-  # return an array of the top level location names from location facet
-  def get_library_location_names
-    results = Blacklight.solr.find( { :q => "id:*", })
-  end
-
   # save bookmarks and log in to book bags
   def bookmarks_book_bags_login
     #binding.pry
