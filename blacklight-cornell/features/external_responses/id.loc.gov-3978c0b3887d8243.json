@@ -1,0 +1,15 @@
+{
+  "key": "GET https://id.loc.gov/authorities/names/suggest?q=Prince.%20Purple%20rain&rdftype=NameTitle&count=1",
+  "response": [
+    "Prince. Purple rain",
+    [
+      "Prince. Purple rain"
+    ],
+    [
+      "1 result"
+    ],
+    [
+      "http://id.loc.gov/authorities/names/n2014039332"
+    ]
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=america+%26+nepal&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "flow2623343",
+          "title_tesim": [
+            "The moral of flowers : or, thoughts gathered from the field and the garden / by Mrs. Hey"
+          ],
+          "creator_facet_tesim": [
+            "Hey, Mrs."
+          ],
+          "collection_tesim": [
+            "Language of Flowers"
+          ],
+          "date_tesim": [
+            "1849"
+          ]
+        },
+        {
+          "id": "chla2318193",
+          "title_tesim": [
+            "The Literature of soil science"
+          ],
+          "creator_facet_tesim": [
+            "McDonald, Peter"
+          ],
+          "collection_tesim": [
+            "Core Historical Literature of Agriculture"
+          ],
+          "date_tesim": [
+            "1994"
+          ]
+        },
+        {
+          "id": "chla2022510",
+          "title_tesim": [
+            "Agricultural economics and rural sociology : the contemporary core literature / with contributions by Margot A. Bellamy and Bernard F. Stanton."
+          ],
+          "creator_facet_tesim": [
+            "Olsen, Wallace C."
+          ],
+          "collection_tesim": [
+            "Core Historical Literature of Agriculture"
+          ],
+          "date_tesim": [
+            "1991"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 106
+      }
+    }
+  }
+}

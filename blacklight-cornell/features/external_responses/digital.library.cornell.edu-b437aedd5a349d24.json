@@ -1,0 +1,51 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=nature&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "chla6068908",
+          "title_tesim": [
+            "The nature-study idea: being an interpretation of the new school-movement to put the young into relation and sympathy with nature"
+          ],
+          "creator_facet_tesim": [
+            "Bailey, L. H. 1858-1954."
+          ],
+          "collection_tesim": [
+            "Core Historical Literature of Agriculture"
+          ],
+          "date_tesim": [
+            "1909"
+          ]
+        },
+        {
+          "id": "chla7134056_8379_001",
+          "title_tesim": [
+            "Series New, Volume 2, Number 1 - Nature Study on the Farm: Home nature-study course"
+          ],
+          "collection_tesim": [
+            "Core Historical Literature of Agriculture"
+          ],
+          "date_tesim": [
+            "1905"
+          ]
+        },
+        {
+          "id": "may843514",
+          "title_tesim": [
+            "Review of Professor Norton's Views of Calvinism."
+          ],
+          "collection_tesim": [
+            "Samuel J. May Anti-Slavery Pamphlet Collection"
+          ],
+          "date_tesim": [
+            "1823"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 13813
+      }
+    }
+  }
+}
