@@ -19,11 +19,7 @@
     <div class="document blacklight-database-name clearfix">
       <div class="document-data">
         <h2 class="blacklight-title_display">
-          <% if data["fulltitle_vern_display"].present? %>
-            <%= data["fulltitle_vern_display"] %>
-          <% else %>
-            <%= data["fulltitle_display"] %>
-          <% end %>
+          <%= render_document_label_fulltitle(data) %>
         </h2>
         <div class="description">
           <p>
