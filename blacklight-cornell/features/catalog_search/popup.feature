@@ -15,14 +15,12 @@ Feature: Select and export items from the result set
   Scenario: User select an item for list, and then see item in list.
     Given I request the item view for 595322
     And I view my selected items
-    And I sleep 5 seconds
     Then I should be on 'the bookmarks page'
     Then I should see the label 'You have no selected items'
     Given I request the item view for 595322
     Then I should select checkbox "toggle-bookmark"
-    And I sleep 5 seconds
+    And the item should be saved to my selected items
     And I view my selected items
-    And I sleep 5 seconds
     Then I should be on 'the bookmarks page'
     Then I should see the label 'Aesthetic experience and literary hermeneutics'
 
@@ -33,13 +31,11 @@ Feature: Select and export items from the result set
   Scenario: User select an item for list, and then clears list.
     Given I request the item view for 595322
     And I view my selected items
-    And I sleep 5 seconds
     Then I should be on 'the bookmarks page'
     Given I request the item view for 595322
     Then I should select checkbox "toggle-bookmark"
-    And I sleep 5 seconds
+    And the item should be saved to my selected items
     And I view my selected items
-    And I sleep 5 seconds
     Then I should be on 'the bookmarks page'
     Then I should see the label 'Aesthetic experience and literary hermeneutics'
     And I click and confirm "Clear all items"
@@ -51,13 +47,11 @@ Feature: Select and export items from the result set
   Scenario: User select an item for list, and then clicks clear list but then cancels..
     Given I request the item view for 595322
     And I view my selected items
-    And I sleep 5 seconds
     Then I should be on 'the bookmarks page'
     Given I request the item view for 595322
     Then I should select checkbox "toggle-bookmark"
-    And I sleep 5 seconds
+    And the item should be saved to my selected items
     And I view my selected items
-    And I sleep 5 seconds
     Then I should be on 'the bookmarks page'
     Then I should see the label 'Aesthetic experience and literary hermeneutics'
     And I click and cancel "Clear all items"

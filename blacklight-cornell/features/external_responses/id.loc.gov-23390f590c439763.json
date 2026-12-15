@@ -1,0 +1,9 @@
+{
+  "key": "GET https://id.loc.gov/authorities/names/suggest?q=British%20School%20at%20Athens.%20annual%20of%20the%20British%20school%20at%20Athens&rdftype=NameTitle&count=1",
+  "response": [
+    "British School at Athens. annual of the British school at Athens",
+    [],
+    [],
+    []
+  ]
+}

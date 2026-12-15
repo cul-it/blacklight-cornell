@@ -1,46 +1,16 @@
 // Layout
 // ------------------------
 
+// ensure that body is as tall as the viewport so that the BS5 body bg color (white) doesn't display under the footer tan
+// need both the body and .main-content rules
 body {
-	min-height: 100vh; // ensure that body is as tall as the viewport so that the BS5 body bg color (white) doesn't display under the footer tan
+	min-height: 100vh; 
 	display: flex;
 	flex-direction: column;
 }
-
 .main-content {
 	flex: 1;
-	padding: 0.5em 0 30px 0;
-	background: white;
-}
-
-// Links
-// ------------------------
-
-// TODO: BS5 underlines links by default?
-// Add underlines to most links
-.main-content,
-.blacklight-nav,
-footer,
-.search-bar .nav,
-.popover {
-	a {
-		text-decoration: underline;
-	}
-}
-
-// Remove in some cases
-.main-content,
-footer {
-	.btn {
-		text-decoration: none;
-	}
-}
-.main-content {
-	.search-source {
-		a {
-			text-decoration: none;
-		}
-	}
+	padding: 0.5rem 0 2rem 0;
 }
 
 // Typography
@@ -56,24 +26,46 @@ h2 {
 }
 h3 {
 	@include font-size(1.3rem);
-	line-height: 1.5em;
 }
 
-// Home page text
+// Home page
 // ------------------------
 
+// Other resources list - on the catalog and bento home pages, see singlesearch.scss
 .other-resources {
-	margin-top: 30px;
-	margin-bottom: 2em;
 	h3 {
-		font-size: 14px;
+		@include font-size(.9rem);
 		text-transform: uppercase;
-		line-height: normal;
 	}
 }
 
-// Override BS4 btn-secondary
-// ---------------------------
+.home-message {
+	@include media-breakpoint-up(md) {
+		margin-top: 1.75rem;
+	}
+}
+
+// Buttons
+// ------------------------------
+
+// TODO: this is basically the same as BS .btn-danger, which is used in the Availability box
+// Consider removing this custom style and using .btn-danger instead
+.btn-cul {
+	color: white;
+	background-color: $cornell-primary;
+	border-color: $cornell-primary;
+	background-image: none;
+}
+.btn-cul:hover,
+.btn-cul:active,
+.btn-cul:focus {
+	background-color: $cornell-primary-hover;
+	color: white;
+	border-color: $cornell-primary-hover;
+}
+
+// Override btn-secondary color
+// ------------------------------
 
 .btn-secondary {
 	background: $concrete;
@@ -91,28 +83,8 @@ h3 {
 	background: $concrete-hover;
 }
 
-// CUL button
-// ------------------------------
-
-.btn-cul {
-	color: white;
-	background-color: $cornell-primary;
-	border-color: $cornell-primary;
-	background-image: none;
-}
-.btn-cul:hover,
-.btn-cul:active,
-.btn-cul:focus {
-	background-color: $cornell-primary-hover;
-	color: white;
-	border-color: $cornell-primary-hover;
-}
-.main-content {
-	.btn-cul {
-		border-bottom: 1px solid $dark-green;
-	}
-}
-.btn-group-xs > .btn, .btn-xs {
+// info button see also _item-record.scss
+.btn-xs {
   padding: .25rem .4rem;
   font-size: .875rem;
   line-height: .5;
@@ -121,47 +93,21 @@ h3 {
 
 // Card customization
 // ------------------------
-// Add old well background color to some cards
-.card-well {
-	background: $light-tan;
-}
 
-// Img overrides
-// ------------------------
-.img-thumbnail {
-	border-radius: 0;
-	background: white;
+// add background color to some cards
+.card-bg {
+	background: $light-tan;
 }
 
 // Modal overrides
 // ----------------------
-.btn-close {
-	color: $medium-gray;
-	opacity: 1;
-}
 
-.modal {
-	padding: 0; 
-	
-	h1 {
-		font-weight: 700;
-		margin: 0;
-	}
-	.form-control {
-		width: 100%;
-	}
-}
-.modal-title {
-	font-size: 24px;
-	float: left;
+h1.modal-title {
+	@include font-size(1.6rem);
 }
 .modal-body {
 	h2 {
-		font-size: 20px;
-		margin-top: 1rem;
-	}
-	h2:first-child {
-		margin-top: 0;
+		@include font-size(1.2rem);
 	}
 }
 
@@ -169,39 +115,33 @@ dialog.modal[open] {
 	overflow-y: auto;
 }
 
+// ----------------------
 // Miscellaneous
 // ----------------------
-.toplink {
-	margin: 1em 0;
-	font-size: .9rem !important;
-	text-align: right;
-}
 
-// Used in Best Bet and search_help partial at bottom of results
+// Highlight box
+// ----------------------
+
+// Used in Best Bet, search_help partial at bottom of results, databases streaming video subject page
 .highlight-box {
-	padding: 1em 1em 1.5em 1em;
-	margin-bottom: 2em;
+	padding: 1rem 1rem 1.5rem 1rem;
+	margin-bottom: 2rem;
 	border: 5px solid $light-tan;
-	h2 {
-	  line-height: 1.2em;
-	  margin-bottom: 0.2em;
-	  padding-bottom: 0;
-	  margin-top: -.15em;
-	  font-size: 20px;
-	}
 	.heads-up {
-	  font-size: 1.1rem;
-	  margin-bottom:.5em;
+	  @include font-size(1.1rem);
+	  margin-bottom:.5rem;
 	  font-weight: bold;
-	  padding:0;
+	  padding: 0;
 	}
 	i {
 	  color: $cornell-primary;
 	  margin-right: .25rem;
 	}
 }
-.highlight-box.highlight-box-tan {
+// add a light background color to .highlight-box
+.highlight-box.highlight-box-bg {
 	background: $light-tan;
+	border: none;
 }
 .databases-subject {
 	.highlight-box {
@@ -211,38 +151,5 @@ dialog.modal[open] {
 	}
 }
 .highlight-box.search-more {
-	margin: 2em auto;
 	width: 80%;
 }
-
-// Override alert-warning yellow
-// Accessibility checked
-// ------------------------------
-.alert-warning {
-	color: #8a6d3b;
-	background-color: #fcf8e3;
-	border-color: #faebcc;
-}
-
-// MEDIA QUERIES
-// -------------------------
-
-// Extra small devices (portrait phones, less than 576px)
-// No media query for `xs` since this is the default in Bootstrap
-
-// Small devices (landscape phones, 576px and up)
-// @include media-breakpoint-up(sm) {
-// }
-
-// Medium devices (tablets, 768px and up)
-@include media-breakpoint-up(md) {
-	.home-message {
-		margin-top: 2.2rem;
- 	}
-}
-
-// Large devices (desktops, 992px and up)
-// @include media-breakpoint-up(lg) { ... }
-
-// Extra large devices (large desktops, 1200px and up)
-// @include media-breakpoint-up(xl) { ... }

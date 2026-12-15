@@ -155,4 +155,11 @@ pipeline {
             }
         }
     }
+    post {
+        always {
+            // Each build tags its test image with TEST_ID; remove it so images
+            // don't pile up. Shared layers stay cached for other builds.
+            sh "docker image rm container-discovery-test:${env.TEST_ID} 2>/dev/null || true"
+        }
+    }
 }
