@@ -104,7 +104,7 @@ class SearchBuilder < Blacklight::SearchBuilder
         :'group.field' => 'format_main_facet',
         :'group.limit' => 3,
         :'group.ngroups' => 'true',
-        :fl => 'id,pub_date_display,format,fulltitle_display,fulltitle_vern_display,author_display,score,pub_info_display,availability_json',
+        :fl => 'id,pub_date_display,format,fulltitle_display,fulltitle_vern_display,author_display,score,pub_info_display,availability_json,language_iana_data',
         :facet => false,
         :stats => false
       })
