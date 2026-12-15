@@ -26,6 +26,7 @@ if ( ENV['COVERAGE'] == 'on' )
   end
 end
 require 'webmock/rspec'
+WebMock.allow_net_connect! # only stubbed requests are faked; the rest (e.g. Solr) go through
 
 RSpec.configure do |config|
   # rspec-expectations config goes here. You can use an alternate
