@@ -1,0 +1,66 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "ss:3213516",
+          "title_tesim": [
+            "Flake Axe"
+          ],
+          "collection_tesim": [
+            "Selections from the Cornell Anthropology Collections"
+          ],
+          "description_tesim": [
+            "Flaked stone axe, possibly a tranchet axe. Mottled medium-grey flint. Lightly flaked (and battered at the sides) on a truncated flake, with the bit appearing to have been formed by a tranchet (a single flake driven across the face to form the cutting edge). Probably Maglemose or Ertebølle culture in origin."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/41df7c13-e836-4721-a563-ebcaf1d1ae6d_size0"
+          ],
+          "date_tesim": [
+            "ca. 9000-4000 BCE"
+          ]
+        },
+        {
+          "id": "ss:3232813",
+          "title_tesim": [
+            "Flake Axe"
+          ],
+          "collection_tesim": [
+            "Selections from the Cornell Anthropology Collections"
+          ],
+          "description_tesim": [
+            "Probably Maglemose or Ertebølle culture in origin."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/682b08c8-c2b2-4ecf-8ad9-479ec61f59fb_size0"
+          ],
+          "date_tesim": [
+            "ca. 9000-4000 BCE"
+          ]
+        },
+        {
+          "id": "ss:3232823",
+          "title_tesim": [
+            "Flake Axe"
+          ],
+          "collection_tesim": [
+            "Selections from the Cornell Anthropology Collections"
+          ],
+          "description_tesim": [
+            "Probably Maglemose or Ertebølle culture in origin."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/e53f9ff1-59c3-4f1f-a1f3-bb094bb0ce51_size0"
+          ],
+          "date_tesim": [
+            "ca. 9000-4000 BCE"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 130717
+      }
+    }
+  }
+}

@@ -19,7 +19,6 @@ Feature: Browse info
     Given I request the author title item view for Rowling, J. K. | Harry Potter and the goblet of fire
     Then I should see the text 'Works:'
 
-  # TODO: fix flakey test: https://culibrarty.atlassian.net/browse/DACCESS-913
   @browse @javascript
   Scenario: View an author title authority record for a work enhanced by Wikidata
     Given I request the author title item view for Beethoven, Ludwig van, 1770-1827. | Septet, clarinet, bassoon, horn, violin, viola, cello, double bass, op. 20, E♭ major

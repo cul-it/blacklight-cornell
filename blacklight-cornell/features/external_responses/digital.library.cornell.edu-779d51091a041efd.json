@@ -1,0 +1,66 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=iceland+highest+trees&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "ss:269142",
+          "title_tesim": [
+            "The highest trees in Iceland. Birch 29 feet high "
+          ],
+          "collection_tesim": [
+            "Icelandic and Faroese Photographs of Frederick W.W. Howell"
+          ],
+          "description_tesim": [
+            "The highest trees in Iceland. Birch 29 feet high. Hallormsstaðarskógur, E. Iceland."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/2c8c6ba6-6c3f-4387-b532-fe1b295b349a_size0"
+          ],
+          "date_tesim": [
+            "ca. 1900"
+          ]
+        },
+        {
+          "id": "ss:269355",
+          "title_tesim": [
+            "Jökulsá above Valþjófsstaður, Lagarfljót"
+          ],
+          "collection_tesim": [
+            "Icelandic and Faroese Photographs of Frederick W.W. Howell"
+          ],
+          "description_tesim": [
+            "Gorge, overgrown with grass and trees."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/4cf213d7-1769-4030-890f-58b32c34781d_size0"
+          ],
+          "date_tesim": [
+            "ca. 1900"
+          ]
+        },
+        {
+          "id": "ss:269361",
+          "title_tesim": [
+            "West of Öræfajökull, near Svínafell"
+          ],
+          "collection_tesim": [
+            "Icelandic and Faroese Photographs of Frederick W.W. Howell"
+          ],
+          "description_tesim": [
+            "Small stream flowing through rocks, trees, bare roots."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/4d8f05ae-e65a-44ac-802a-3a4760b2d129_size0"
+          ],
+          "date_tesim": [
+            "ca. 1900"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 5246
+      }
+    }
+  }
+}
