@@ -4,7 +4,7 @@ describe BrowseController do
   describe 'GET #index' do
     let(:callnum_locations) {
       ['All', 'Online', 'Asia Collections', 'Bailey Hortorium', 'Catherwood Library',
-      'Fine Arts Library', 'Lab of Ornithology', 'Law Library', 'Library Annex',
+      'Fine Arts Library', 'Kheel Center', 'Lab of Ornithology', 'Law Library', 'Library Annex',
       'Mann Library', 'Mathematics Library', 'Music Library', 'Olin Library',
       'Rare & Manuscript', 'Spacecraft Planetary Imaging', 'Uris Library', 'Veterinary Library']
     }
@@ -20,7 +20,7 @@ describe BrowseController do
         it 'renders index and assigns @headingsResponse' do
           get :index, params: { authq: 'English Chamber Orchestra', browse_type: 'Author', order: 'reverse', start: '0' }
           expect(response).to render_template(:index)
-          expect(assigns(:headingsResponse)[0]['heading']).to eq('El-Basha, Hassan')
+          expect(assigns(:headingsResponse)[0]['heading']).to eq('Emerson, Peter Henry, 1856-1936')
         end
       end
 
@@ -28,7 +28,7 @@ describe BrowseController do
         it 'renders index and assigns @headingsResponse' do
           get :index, params: { authq: 'English Chamber Orchestra', browse_type: 'Author', order: 'forward', start: '20' }
           expect(response).to render_template(:index)
-          expect(assigns(:headingsResponse)[0]['heading']).to eq('Forster, E. M. (Edward Morgan), 1879-1970.')
+          expect(assigns(:headingsResponse)[0]['heading']).to eq('Fligner, Michael A.')
         end
       end
     end
