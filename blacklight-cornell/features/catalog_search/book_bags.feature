@@ -246,6 +246,8 @@ Feature: Book Bags for logged in users
         And there should be 1 item in the BookBag
         Then I click on link "Encyclopedia of pain"
         Then I should see "9783540439578"
+        And the virtual shelf should be initialized
+        And the item page should have a catalog URL
         Then I click on link "Back to Book Bag"
         And navigation should show 'Book Bag'
 

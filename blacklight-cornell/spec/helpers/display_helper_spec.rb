@@ -1,6 +1,22 @@
 require 'rails_helper'
 
 RSpec.describe DisplayHelper, type: :helper do
+  describe '#link_to_document' do
+    let(:document) { SolrDocument.new(id: '16696445') }
+
+    %w[bookmarks book_bags].each do |controller_name|
+      it "links to the catalog item page from #{controller_name}" do
+        allow(helper).to receive(:params).and_return({ controller: controller_name })
+
+        link = Capybara.string(helper.link_to_document(document, 'A title', counter: 1))
+
+        expect(link).to have_link('A title', href: '/catalog/16696445')
+        # No click tracking: next/previous would otherwise run against the whole catalog
+        expect(link).to have_no_css('a[data-context-href]')
+      end
+    end
+  end
+
   describe '#render_display_link' do
     before do
       without_partial_double_verification do

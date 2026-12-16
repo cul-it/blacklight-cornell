@@ -114,6 +114,8 @@ Feature: Bookmarks for anonymous users
         And there should be 1 items selected
         Then I click on link "Encyclopedia of pain"
         Then I should see "Encyclopedia of pain"
+        And the virtual shelf should be initialized
+        And the item page should have a catalog URL
         Then I click on link "Back to selected items"
         Then I should be on 'the bookmarks page'
         And there should be 1 items selected
