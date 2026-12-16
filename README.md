@@ -31,6 +31,9 @@ Refer to [UI Development](https://github.com/cul-it/blacklight-cornell/wiki/UI-D
     - cucumber: `./jenkins-opts.sh features/assumptions/assume.feature`
     - rspec: `bundle exec rspec spec/helpers/advanced_helper_spec.rb`
 
+⚠️ Tip: you can speed up local tests by using parralel processing based on the number of available CPU cores your computer has.
+* Example: `NUM_PROCESSES=10 ./jenkins-opts.sh` (This runs 10 parallel processes; 7 minutes Vs. 20+ minutes)
+
 ### Saved external responses (Wikidata, LOC, DBpedia, Digital Collections)
 
 Cucumber doesn't call Wikidata, id.loc.gov or DBpedia (from the browser) or Digital Collections (from the Rails server, for bento search) live. 

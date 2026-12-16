@@ -1,4 +1,4 @@
-# :nocov:
+# simplecov:disable
 module ConsoleColors
   ##########################################
   ## DEFINED COLORS TO USE ON CONSOLE LOG ##
@@ -207,4 +207,4 @@ module ConsoleColors
     end
   end
 end
-# :nocov:
+# simplecov:enable

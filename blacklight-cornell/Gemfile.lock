@@ -756,7 +756,6 @@ GEM
     utf8-cleaner (2.0.1)
       activesupport
       rack (~> 3.0)
-    vcr (6.4.1)
     view_component (3.27.0)
       activesupport (>= 5.2.0, < 8.2)
       concurrent-ruby (~> 1)
@@ -867,7 +866,6 @@ DEPENDENCIES
   status-page
   terser (~> 1.1)
   utf8-cleaner
-  vcr
   webmock
   whenever
   yaml_db
