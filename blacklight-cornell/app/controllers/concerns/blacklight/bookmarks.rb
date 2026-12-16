@@ -85,7 +85,7 @@ module Blacklight::Bookmarks
       current_count = current_or_guest_user.bookmarks.count
       new_count = @bookmarks.count
 
-      # :nocov:
+      # simplecov:disable
         #TODO: investigate and clean up - Jira Ticket: https://culibrary.atlassian.net/browse/DACCESS-767
         save_level = Rails.logger.level; Rails.logger.level = Logger::WARN
         if (current_count + new_count) > BookBagsController::MAX_BOOKBAGS_COUNT
@@ -93,7 +93,7 @@ module Blacklight::Bookmarks
           raise RangeError, "Too many bookmarks"
         end
         Rails.logger.level = save_level
-      # :nocov:
+      # simplecov:enable
 
       success = @bookmarks.all? do |bookmark|
         current_or_guest_user.bookmarks.where(bookmark).exists? || current_or_guest_user.bookmarks.create(bookmark)
@@ -155,7 +155,7 @@ module Blacklight::Bookmarks
   end
 
   def export
-    # :nocov:
+    # simplecov:disable
       save_level = Rails.logger.level; Rails.logger.level = Logger::WARN
       Rails.logger.warn "jgr25_log #{__FILE__} #{__LINE__} #{__method__}: in bookmaks#export"
       puts "export".to_yaml
@@ -173,7 +173,7 @@ module Blacklight::Bookmarks
         puts "No session\n"
       end
       Rails.logger.level = save_level
-    # :nocov:
+    # simplecov:enable
     redirect_to action: "index"
   end
 

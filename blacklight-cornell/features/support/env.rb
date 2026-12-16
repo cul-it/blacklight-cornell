@@ -3,7 +3,7 @@ if ENV['COVERAGE'] == 'on'
   require 'simplecov-rcov'
   SimpleCov.formatter = SimpleCov::Formatter::MultiFormatter.new([ SimpleCov::Formatter::HTMLFormatter, SimpleCov::Formatter::RcovFormatter ])
   SimpleCov.start 'rails' do
-    add_filter '/vendor/'
+    skip '/vendor/'
   end
 end
 
