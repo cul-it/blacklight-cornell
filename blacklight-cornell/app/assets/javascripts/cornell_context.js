@@ -27,5 +27,12 @@
 Blacklight.onLoad(function() {
   Blacklight.cornell_do_search_context_behavior();  
 });
+
+// Opening a result in a new tab skips Blacklight's click tracking, so pass its position in the
+// search results to the item page (CornellCatalog#use_search_position_cookie) for Previous/Next.
+$(document).on('pointerdown contextmenu', 'a[data-context-href]', function() {
+  document.cookie = 'search_position=' + encodeURIComponent(this.dataset.contextHref.split('?')[1]) +
+    '; path=/; max-age=60; SameSite=Lax';
+});
 })(jQuery);
 

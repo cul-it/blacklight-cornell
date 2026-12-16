@@ -258,6 +258,30 @@ RSpec.describe CatalogController, type: :controller do
     end
   end
 
+  describe '#use_search_position_cookie' do
+    before do
+      session[:search] = {}
+      controller.params[:id] = '5820954'
+    end
+
+    it "saves the item's position in the search results to the session" do
+      controller.send(:cookies)[:search_position] = 'counter=2&document_id=5820954&per_page=50&search_id=99'
+      controller.send(:use_search_position_cookie)
+      expect(session[:search]).to eq('counter' => '2', 'id' => '99', 'per_page' => '50', 'document_id' => '5820954')
+    end
+
+    it 'ignores the position of a different item' do
+      controller.send(:cookies)[:search_position] = 'counter=3&document_id=1001&search_id=99'
+      controller.send(:use_search_position_cookie)
+      expect(session[:search]).to eq({})
+    end
+
+    it 'leaves the session alone without the cookie' do
+      controller.send(:use_search_position_cookie)
+      expect(session[:search]).to eq({})
+    end
+  end
+
   describe "Ensure no duplicate saved searches to search history" do
     it "does not create a duplicate for equivalent BASIC search params" do
       params = { "q" => "cat", "search_field" => "all_fields" }
