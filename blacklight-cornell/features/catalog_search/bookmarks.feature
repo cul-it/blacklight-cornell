@@ -10,11 +10,6 @@ Feature: Bookmarks for anonymous users
         Then I should see a button "Sign in to email items or save them to Book Bag"
         And I should see a link "Selected Items"
 
-    @bookmarks_sign_in
-    Scenario: If I try to sign in from bookmarks, I have to log in via book bags
-        When I literally go to bookmarks
-        Then I should see a button "Sign in to email items or save them to Book Bag"
-
     @bookmarks_select_items
     Scenario Outline: I can see the count of my selected items
         Given I am on the home page
@@ -89,18 +84,18 @@ Feature: Bookmarks for anonymous users
         And I should not see the text "You have no selected items."
         And there should be a print bookmarks button
 
-    # Broken: https://culibrary.atlassian.net/browse/DACCESS-1076
-    #@DISCOVERYACCESS-7443
-    #@javascript
-    #Scenario: The Email button on bookmarks should go direct to login
-    #    Given I am on the home page
-    #    When I fill in the search box with 'Harry'
-    #    And I press 'search'
-    #    Then I should get results
-    #    Then I select the first 3 catalog results
-    #    When I view my selected items
-    #    And I click on link "Email"
-    #    Then I should see the CUWebLogin page
+    @bookmarks_email_require_login
+    Scenario: Check bookmarks email button
+    Given I am on the home page
+        When I fill in the search box with 'Harry'
+        And I press 'search'
+        Then I should get results
+        Then I select the first 3 catalog results
+        When I view my selected items
+        And I click on link "Email"
+        Then I should see the text "Email this"
+        Then I click on link "Sign in to email items or save them to Book Bag"
+        Then I should see the CUWebLogin page
 
     @bookmarks_view_item_details
     Scenario: I should be able to view the item details page for a selected item

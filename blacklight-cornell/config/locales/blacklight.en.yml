@@ -75,8 +75,7 @@ en:
         warning: 'Email is limited to Cornell only.'
         action:
           item_view:
-            text: 'Please sign in with your NetID, then click the Email button again.'
-          bookmarks_view: 'Add items to Book Bag for email and saving options'
+            text: 'Sign in with your NetID, then click the Email button again.'
       list_title: 'Your selected items'
       delete: 'Remove'
 
