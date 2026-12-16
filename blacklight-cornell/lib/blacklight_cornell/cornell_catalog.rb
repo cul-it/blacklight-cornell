@@ -94,8 +94,8 @@ module BlacklightCornell::CornellCatalog extend Blacklight::Catalog
       session["search_limit_exceeded"] = true
     end
     # @bookmarks = current_or_guest_user.bookmarks
-    extra_head_content << view_context.auto_discovery_link_tag(:rss, url_for(params.to_unsafe_h.merge(:format => 'rss')), :title => t('blacklight.search.rss_feed') )
-    extra_head_content << view_context.auto_discovery_link_tag(:atom, url_for(params.to_unsafe_h.merge(:format => 'atom')), :title => t('blacklight.search.atom_feed') )
+    extra_head_content << view_context.auto_discovery_link_tag(:rss, url_for(search_state.to_h.merge(:format => 'rss')), :title => t('blacklight.search.rss_feed') )
+    extra_head_content << view_context.auto_discovery_link_tag(:atom, url_for(search_state.to_h.merge(:format => 'atom')), :title => t('blacklight.search.atom_feed') )
 
     search_session[:per_page] = params[:per_page]
 
@@ -345,7 +345,7 @@ protected
   # remove the range params and redirect to a new query with an appropriate flash message
   def range_limit_error
     error = check_dates(params) || "general"
-    redirect_to params.except(:range)
+    redirect_to search_state.to_h.except(:range)
     flash[:notice] = I18n.t("blacklight.search.errors.publication_year_range.#{error}")
   end
 
