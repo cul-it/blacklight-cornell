@@ -94,7 +94,7 @@ Feature: Bookmarks for anonymous users
         When I view my selected items
         And I click on link "Email"
         Then I should see the text "Email this"
-        Then I click on link "Sign in to email items or save them to Book Bag"
+        When I click the login link inside the bookmark email modal
         Then I should see the CUWebLogin page
 
     @bookmarks_view_item_details
