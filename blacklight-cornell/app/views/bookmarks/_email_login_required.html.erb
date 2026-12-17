@@ -1,13 +1,12 @@
     <div data-blacklight-modal="container">
       <div class="modal-header clearfix">
         <h1 class="modal-title"><%= t('blacklight.bookmarks.email.title') %></h1>
-        <button type="button" class="blacklight-modal-close btn-close close" data-bl-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true" class="visually-hidden">×</span>
+        <button type="button" class="blacklight-modal-close btn-close" data-bl-dismiss="modal" aria-label="<%= t('blacklight.modal.close') %>">
         </button>
       </div>
 
       <div class="modal-body">
-        <h2><%= t('blacklight.bookmarks.email.warning') %></h2>
+        <p><%= t('blacklight.bookmarks.email.warning') %></p>
         <div class="bookmarks-email-require-login">
           <!-- ################### -->
           <!-- ##  DEVELOPMENT  ## -->
@@ -21,9 +20,5 @@
             <%= link_to t('blacklight.bookmarks.find_book_bag'), bookmarks_book_bags_login_path, class: "btn btn-cul" %>
           <% end %>
         </div>
-      </div>
-
-      <div class="modal-footer">
-        <%= link_to "Cancel", 'bookmarks', :class => "submit button dialog-close", :data => {:bl_dismiss => "modal"} %>
       </div>
     </div>
