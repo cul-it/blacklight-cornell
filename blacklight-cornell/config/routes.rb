@@ -34,10 +34,9 @@ BlacklightCornell::Application.routes.draw do
     concerns [:exportable, :marc_viewable]
   end
 
-  #get 'bookmarks/email_login_required' => 'bookmarks#email_login_required'
   get "bookmarks/index" => "bookmarks#index"
-  get "bookmarks/show_email_login_required_bookmarks" => "bookmarks#show_email_login_required_bookmarks"
-  get "bookmarks/show_email_login_required_item/:id" => "bookmarks#show_email_login_required_item", :as => "email_require_login"
+  get "bookmarks/show_email_login_required_bookmarks" => "bookmarks#show_email_login_required_bookmarks", :as => "bookmarks_email_require_login" 
+  get "bookmarks/show_email_login_required_item/:id" => "bookmarks#show_email_login_required_item", :as => "email_require_login" #To-do: Update to catalog#show_email_login_required_item
   get "bookmarks/show_selected_item_limit_bookmarks" => "bookmarks#show_selected_item_limit_bookmarks"
   get "bookmarks/export" => "bookmarks#export"
   get "bookmarks/book_bags_login" => "bookmarks#bookmarks_book_bags_login", :as => "bookmarks_book_bags_login"
