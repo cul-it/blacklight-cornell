@@ -7,13 +7,16 @@ module CornellParamsHelper
 
   # Convert simple and browse search params to params suitable for prefilling advanced search form
   def convert_to_advanced_params(params)
-    relevant_params = params.slice(:f, :range, :f_inclusive, :q, :search_field, :authq, :browse_type)
+    simple_search_param_keys = [:authq, :browse_type, :q, :search_field]
+    # Hash-valued params (facets, ranges). f_inclusive can come from a record reached via advanced search results
+    facet_param_keys = [:f, :range, :f_inclusive]
+    relevant_params = params.slice(*simple_search_param_keys, *facet_param_keys)
     if relevant_params.is_a?(ActionController::Parameters)
-      relevant_params = relevant_params.permit(:q, :search_field, :authq, :browse_type, f: {}, range: {}, f_inclusive: {}).to_h
+      relevant_params = relevant_params.permit(*simple_search_param_keys, **facet_param_keys.index_with({})).to_h
     end
     return {} if relevant_params.blank?
 
-    advanced_params = relevant_params.slice(:f, :range, :f_inclusive).merge(q_row: [params[:q] || params[:authq] || ''])
+    advanced_params = relevant_params.slice(*facet_param_keys).merge(q_row: [relevant_params[:q] || relevant_params[:authq] || ''])
     if relevant_params[:search_field] == 'title_starts'
       # Set op_row and search_field_row
       advanced_params.merge(
