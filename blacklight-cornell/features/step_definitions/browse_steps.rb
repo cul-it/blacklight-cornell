@@ -51,3 +51,13 @@ end
 Then("the virtual shelf should be initialized") do
   expect(page).to have_css('#classification:not([data-prev-count="0"]):not([data-next-count="0"])')
 end
+
+Then('I should see {string} in the primary virtual shelf slide') do |string|
+  within(".slides > .inner-container-primary") do
+    expect(page).to have_content(string)
+  end
+end
+
+When('I select {string} from the call number selector') do |option|
+  find("select#call-number-sel").find(:option, option).select_option
+end

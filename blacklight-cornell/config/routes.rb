@@ -104,9 +104,8 @@ BlacklightCornell::Application.routes.draw do
   get "/advanced", :to => "advanced_search#index", :as => "advanced_search_index"
   get "/edit", :to => "advanced_search#edit", :as => "advanced_search_edit"
 
-  # Virtual callnumber browse
-  # first three are for ajax calls from the item view page
-  # added xhr constraint to return 404 if X-Requested-With header isn't present for some strange reason
+  # Virtual callnumber browse (ajax calls from the item view page)
+  # These include a xhr constraint to return 404 if X-Requested-With header isn't present, preventing basic bots from crawling
   get "/get_previous" => "catalog#previous_callnumber", as: "get_previous", constraints: lambda { |req| req.xhr? && req.format == :js }
   get "/get_next" => "catalog#next_callnumber", as: "get_next", constraints: lambda { |req| req.xhr? && req.format == :js }
   get "/get_carousel" => "catalog#build_carousel", as: "get_carousel", constraints: lambda { |req| req.xhr? && req.format == :js }

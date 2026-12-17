@@ -117,9 +117,10 @@ RSpec.describe CatalogController, type: :controller do
 
   describe 'GET build_carousel' do
     context 'when request is valid' do
-      it 'returns a 200' do
+      it 'returns a 200 with the correct content type' do
         get :build_carousel, xhr: true, params: { callnum: callnum }
         expect(response).to have_http_status(:ok)
+        expect(response.content_type).to include('text/javascript')
       end
     end
 
