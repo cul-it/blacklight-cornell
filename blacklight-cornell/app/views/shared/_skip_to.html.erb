@@ -1,4 +1,4 @@
-<%# if search results, skip to the results (not the facets) %>
+<%# change the skip destination depending on the page %>
 <% target = "#maincontent" %>
 <% if params[:controller]=='catalog' %>
   <% if params[:action] == 'index' %>
@@ -6,16 +6,16 @@
       <% target = "#documents" %>
     <% end %>
   <% elsif params[:action] == 'show' %>
-      <% target = "#document" %>
+    <% target = "#document" %>
   <% end %>
 <% elsif params[:controller]=='search' %>
   <% if params[:q].present? %>
-      <% target = "#top" %>
+    <% target = "#top" %>
   <% else %>
     <% target = "#search" %>
   <% end %>
 <% end %>
 
-<div id="skip-link" aria-label="Skip link" role="complementary">
-  <a href="<%=target%>">skip to main content</a>
+<div aria-label="Skip link" role="complementary">
+  <a class="visually-hidden-focusable" href="<%=target%>">Skip to main content</a>
 </div>
