@@ -308,7 +308,7 @@ protected
 
   # Saves the item's position in the search results to the session, as Blacklight's #track does,
   # when the item was opened without going through #track (e.g. in a new tab).
-  # The cookie is set in cornell_context.js.
+  # The cookie is set in search_position.js.
   def use_search_position_cookie
     return if cookies[:search_position].blank?
 
