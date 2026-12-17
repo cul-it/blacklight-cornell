@@ -57,6 +57,7 @@ module BlacklightCornell::CornellCatalog extend Blacklight::Catalog
     helper_method :search_action_url, :search_action_path, :search_facet_url, :display_helper
     before_action :search_session, :history_session
     before_action :delete_or_assign_search_session_params, :only => :index
+    before_action :use_search_position_cookie, only: :show
     # before_action :add_cjk_params_logic
     after_action :set_additional_search_session_values, :only=>:index
     rescue_from Blacklight::Exceptions::RecordNotFound, :with => :record_not_found_error
@@ -303,6 +304,22 @@ protected
           value.blank?
       end
     end
+  end
+
+  # Saves the item's position in the search results to the session, as Blacklight's #track does,
+  # when the item was opened without going through #track (e.g. in a new tab).
+  # The cookie is set in search_position.js.
+  def use_search_position_cookie
+    return if cookies[:search_position].blank?
+
+    position = Rack::Utils.parse_query(cookies[:search_position])
+    return unless position['document_id'] == params[:id]
+
+    search_session['counter'] = position['counter']
+    search_session['id'] = position['search_id']
+    search_session['per_page'] = position['per_page']
+    search_session['document_id'] = position['document_id']
+    cookies.delete(:search_position)
   end
 
   # sets some additional search metadata so that the show view can display it.
