@@ -42,3 +42,12 @@ Then("the first browse heading {string} should show {string} titles") do |string
     expect(first(:xpath, "//tr", :text => string, :visible => :all).first(:xpath, "//td", :visible => :all)).to have_content(string2)
   end
 end
+
+Then("the item page should have a catalog URL") do
+  expect(page).to have_current_path(%r{\A/catalog/\d+\z}, ignore_query: true)
+end
+
+# virtual-browse.js increments these counters when it loads the neighboring items
+Then("the virtual shelf should be initialized") do
+  expect(page).to have_css('#classification:not([data-prev-count="0"]):not([data-next-count="0"])')
+end

@@ -579,12 +579,12 @@ module DisplayHelper
 
   # ============================================================================
   # Overrides original method from blacklight_helper_behavior.rb
+  # Selected Items and Book Bag link to the regular catalog item page, without
+  # the click tracking that drives next/previous links in catalog search results.
   # ----------------------------------------------------------------------------
   def link_to_document(doc, field_or_opts = nil, opts = { :label => nil, :counter => nil, :results_view => true })
     if ['bookmarks', 'book_bags'].include?(params[:controller])
-      label = field_or_opts
-      docID = doc.id
-      link_to label, '/' + params[:controller] + '/' + docID
+      link_to field_or_opts, solr_document_path(doc)
     else
       super
     end
