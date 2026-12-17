@@ -68,7 +68,7 @@ en:
         failure: 'Sorry, there was a problem adding your selected items.'
       need_login: 'Please log in to manage and view your selected items.'
       limit:
-        title: 'Selected Items Maximum'
+        title: 'Maximum Selected Items'
         info: 'You may save up to %{max_count} selected items.'
         warning: "The Select All option will remain disabled until you remove some selected items from your list."
       email:
