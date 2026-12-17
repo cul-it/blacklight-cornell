@@ -143,9 +143,9 @@ class SolrDocument
     if marc_record? || folio_record?
       true
     else
-      # :nocov
+      # simplecov:disable
         Rails.logger.warn("exportable_record? => FALSE for doc id=#{self['id']} source=#{self['source']}")
-      # :nocov
+      # simplecov:enable
       false
     end
   end

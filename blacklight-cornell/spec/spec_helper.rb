@@ -22,7 +22,7 @@ if ( ENV['COVERAGE'] == 'on' )
     SimpleCov::Formatter::RcovFormatter
   ])
   SimpleCov.start 'rails' do
-    add_filter '/vendor/'
+    skip '/vendor/'
   end
 end
 require 'webmock/rspec'

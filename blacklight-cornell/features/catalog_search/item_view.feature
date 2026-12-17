@@ -559,3 +559,13 @@ Feature: Item view
   Then I should be on the browse info page
   And it should have the heading "Beethoven, Ludwig van, 1770-1827. | Septet, clarinet, bassoon, horn, violin, viola, cello, double bass, op. 20, E♭ major"
   And it should have link "Back to item" with value "/catalog/8297109"
+
+  @all_item_view
+  @virtual_browse_carousel
+  @javascript
+  Scenario: As a user, I can see the virtual shelf and be able to select different call number options.
+  Given I request the item view for 1976578
+  Then the virtual shelf should be initialized
+  Then I should see "Oversize DS557.A6 W88 +" in the primary virtual shelf slide
+  When I select "KF5060 .W92" from the call number selector
+  Then I should see "KF5060 .W92" in the primary virtual shelf slide

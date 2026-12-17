@@ -57,6 +57,7 @@ module BlacklightCornell::CornellCatalog extend Blacklight::Catalog
     helper_method :search_action_url, :search_action_path, :search_facet_url, :display_helper
     before_action :search_session, :history_session
     before_action :delete_or_assign_search_session_params, :only => :index
+    before_action :use_search_position_cookie, only: :show
     # before_action :add_cjk_params_logic
     after_action :set_additional_search_session_values, :only=>:index
     rescue_from Blacklight::Exceptions::RecordNotFound, :with => :record_not_found_error
@@ -93,8 +94,8 @@ module BlacklightCornell::CornellCatalog extend Blacklight::Catalog
       session["search_limit_exceeded"] = true
     end
     # @bookmarks = current_or_guest_user.bookmarks
-    extra_head_content << view_context.auto_discovery_link_tag(:rss, url_for(params.to_unsafe_h.merge(:format => 'rss')), :title => t('blacklight.search.rss_feed') )
-    extra_head_content << view_context.auto_discovery_link_tag(:atom, url_for(params.to_unsafe_h.merge(:format => 'atom')), :title => t('blacklight.search.atom_feed') )
+    extra_head_content << view_context.auto_discovery_link_tag(:rss, url_for(search_state.to_h.merge(:format => 'rss')), :title => t('blacklight.search.rss_feed') )
+    extra_head_content << view_context.auto_discovery_link_tag(:atom, url_for(search_state.to_h.merge(:format => 'atom')), :title => t('blacklight.search.atom_feed') )
 
     search_session[:per_page] = params[:per_page]
 
@@ -305,6 +306,22 @@ protected
     end
   end
 
+  # Saves the item's position in the search results to the session, as Blacklight's #track does,
+  # when the item was opened without going through #track (e.g. in a new tab).
+  # The cookie is set in search_position.js.
+  def use_search_position_cookie
+    return if cookies[:search_position].blank?
+
+    position = Rack::Utils.parse_query(cookies[:search_position])
+    return unless position['document_id'] == params[:id]
+
+    search_session['counter'] = position['counter']
+    search_session['id'] = position['search_id']
+    search_session['per_page'] = position['per_page']
+    search_session['document_id'] = position['document_id']
+    cookies.delete(:search_position)
+  end
+
   # sets some additional search metadata so that the show view can display it.
   def set_additional_search_session_values
     unless @response.nil?
@@ -328,7 +345,7 @@ protected
   # remove the range params and redirect to a new query with an appropriate flash message
   def range_limit_error
     error = check_dates(params) || "general"
-    redirect_to params.except(:range)
+    redirect_to search_state.to_h.except(:range)
     flash[:notice] = I18n.t("blacklight.search.errors.publication_year_range.#{error}")
   end
 

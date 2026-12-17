@@ -195,23 +195,23 @@ def make_discogs_call(path, params={})
   result = JSON.parse(data)
   return result if resp.kind_of? Net::HTTPSuccess
 
-  # :nocov:
+  # simplecov:disable
     log_debug_info("#{__FILE__}:#{__LINE__}",
                   "case: Not Net::HTTPSuccess",
                   ["path:", path],
                   ["params:", params],
                   ["result:", result])
-  # :nocov:
+  # simplecov:enable
 
   return {} if resp.kind_of? Net::HTTPError
 rescue StandardError
-  # :nocov:
+  # simplecov:disable
     log_debug_info("#{__FILE__}:#{__LINE__}",
                   "case: StandardError",
                   ["path:", path],
                   ["params:", params],
                   ["result:", result])
-  # :nocov:
+  # simplecov:enable
 
     return {}
 end
