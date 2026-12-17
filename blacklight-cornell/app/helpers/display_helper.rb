@@ -346,19 +346,21 @@ module DisplayHelper
           end
         elsif clickable_setting[:hierarchical]
           hierarchical_value = '' # fields such as subject are hierarchical
-          value_array.map do |v|
+          links = value_array.map do |v|
             if !hierarchical_value.empty?
               hierarchical_value += sep_index + v
             else
               hierarchical_value += v
             end
             link_to(v, add_search_params(args[:field], '"' + hierarchical_value + '"'), class: "hierarchical")
-          end.join(sep_display).html_safe
+          end
+          # Wrapper scopes the hover styling in _item-record.scss to this one value
+          content_tag(:span, links.join(sep_display).html_safe, class: 'hierarchical-value')
 
         elsif clickable_setting[:json]
           json_value = ''
           subject = JSON.parse(value)
-          subject.map do |sub|
+          links = subject.map do |sub|
             v = sub["subject"]
             if !json_value.empty?
               json_value += sep_index + v
@@ -366,7 +368,9 @@ module DisplayHelper
               json_value += v
             end
             link_to(v, add_search_params(args[:field], '"' + json_value + '"'), class: "hierarchical")
-          end.join(sep_display).html_safe
+          end
+          # Wrapper scopes the hover styling in _item-record.scss to this one value
+          content_tag(:span, links.join(sep_display).html_safe, class: 'hierarchical-value')
 
         elsif clickable_setting[:pair_list]
           ## fields such as title are hierarchical
@@ -575,12 +579,12 @@ module DisplayHelper
 
   # ============================================================================
   # Overrides original method from blacklight_helper_behavior.rb
+  # Selected Items and Book Bag link to the regular catalog item page, without
+  # the click tracking that drives next/previous links in catalog search results.
   # ----------------------------------------------------------------------------
   def link_to_document(doc, field_or_opts = nil, opts = { :label => nil, :counter => nil, :results_view => true })
     if ['bookmarks', 'book_bags'].include?(params[:controller])
-      label = field_or_opts
-      docID = doc.id
-      link_to label, '/' + params[:controller] + '/' + docID
+      link_to field_or_opts, solr_document_path(doc)
     else
       super
     end
@@ -655,28 +659,38 @@ module DisplayHelper
   end
 
   # ============================================================================
-  # Overrides original method from blacklight_helper_behavior.rb
-  # Renders label for link to document using 'title : subtitle' if subtitle exists
-  # Also handle non-Roman script alternatives (vernacular) for title and subtitle
+  # Renders label for link to document, primarily for the document index page,
+  # using fulltitle_display if available
   # ----------------------------------------------------------------------------
-  def _cornell_render_document_index_label doc
-    # Rewriting because we can't get the above to work properly....
-    label = doc["title_display"]
-    title = doc['fulltitle_display']
-    vern  = doc['fulltitle_vern_display']
+  def render_document_label_fulltitle(document)
+    title = document['fulltitle_display'] || document['title_display']
+    vern  = document['fulltitle_vern_display'] || document['title_vern_display']
+    label = field_plus_vern(title, vern) || document['id']
+    render_language_code(label, document['language_iana_data']) if label.present?
+  end
 
-    if title.present?
-      label = title
-    end
+  # ============================================================================
+  # Renders the title for the document show page
+  # ----------------------------------------------------------------------------
 
-    if vern.present? && !title.nil?
-      label = vern + ' / ' + label
-    else
-      if vern.present?
-        label = vern
-      end
+  def render_document_show_title(document)
+    label = field_plus_vern(document['title_display'], document['title_vern_display'])
+    render_language_code(label, document['language_iana_data']) if label.present?
+  end
+
+  # ============================================================================
+  # Renders the subtitle for the document show page
+  # ----------------------------------------------------------------------------
+
+  def render_document_show_subtitle(document)
+    label = field_plus_vern(document['subtitle_display'], document['subtitle_vern_display'])
+    if label.present?
+      fulltitle = document['fulltitle_display'] || document['fulltitle_vern_display'] || ""
+      # Exclude the language code rendering from the subtitle, if the full title includes parallel title punctuation ("=") and the subtitle does not
+      # This is to avoid cases where parallel title punctuation has been stripped from the subtitle field in Solr
+      return label if fulltitle.include?("=") && !label.include?("=")
+      render_language_code(label, document['language_iana_data']) 
     end
-    label ||= doc['id']
   end
 
   # ============================================================================
@@ -695,15 +709,31 @@ module DisplayHelper
   end
 
   # ============================================================================
-  # To vernaculate or not...that is the question
-  # tlw72: modified this method for Blacklight 7. Now the values are passed in rather
-  # than the field names.
+  # Determines whether to display the vernacular field alongside the main field in the Latin alphabet, and formats them accordingly
+  # Only used for fulltitle, title, and subtitle fields; otherwise handled in Solr indexing
   # ----------------------------------------------------------------------------
-  def the_vernaculator(engl, vern)
-    display    = engl
-    vernacular = vern
-    display    = vernacular + ' / ' + display unless vernacular.blank?
-    display
+  def field_plus_vern(field = "", vern = "")
+    return field if vern.blank?
+    field.present? ? "#{vern} / #{field}" : vern
+  end
+
+  # ============================================================================
+  # Returns a language code span for title fields of non-English work (limited to title, subtitle, and fulltitle)
+  # ----------------------------------------------------------------------------
+
+  def render_language_code(field, lang = "")
+    # Return the field as-is if the language is blank or English
+    return field if lang.blank? || lang.include?("en")
+
+    # Exclude the parallel title (i.e., translation of the main title) from the language code span, using the parallel title punctuation "="
+    parallel_title = "" 
+    if field.include?("=")
+      field, parallel_title = field.split(/(?=\=)/, 2)
+    end
+
+    # Render the main field with the language code span and append the parallel title, if applicable
+    lang = lang.is_a?(Array) ? lang.first : lang
+    tag.span(field, lang: lang) + parallel_title
   end
 
   # ============================================================================
@@ -1074,7 +1104,11 @@ module DisplayHelper
               bs_html: "true", 
               bs_title: tooltip_text
             } do
-      content_tag(:i, '', class: 'fa fa-info-circle', aria: { hidden: true }) + ((" #{link_name}") if link_name.present?)
+      safe_join([
+        content_tag(:i, '', class: 'fa fa-info-circle', aria: { hidden: true }),
+        content_tag(:span, 'Search Logic', class: 'visually-hidden'),
+        (" #{link_name}" if link_name.present?)
+      ])
     end
   end
 end

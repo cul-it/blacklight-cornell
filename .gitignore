@@ -7,9 +7,6 @@
 # Ignore .env file
 /blacklight-cornell/.env
 /.env
-# Ignore vcr.log file
-/blacklight-cornell/vcr.log
-/vcr.log
 
 # Ignore bundler config
 /blacklight-cornell/.bundle
@@ -46,8 +43,6 @@
 # ignore tests Jenkins blacklight-cornell-merge-pr deletes
 /blacklight-cornell/results/*
 /results/*
-/blacklight-cornell/features/cassettes/cucumber_tags/*
-/features/cassettes/cucumber_tags/*
 
 
 # Elastic Beanstalk Files

@@ -9,10 +9,8 @@ class CatalogController < ApplicationController
   require 'rest-client'
   require 'cul/folio/edge'
 
-  if   ENV['SAML_IDP_TARGET_URL']
-    before_action :authenticate_user!, only: [  :email ]
-    #prepend_before_action :set_return_path
-  end
+  # Checked per request (not at class load) so specs can choose the SAML or non-SAML path.
+  before_action :authenticate_user!, only: :email, if: -> { ENV['SAML_IDP_TARGET_URL'].present? }
 
 
   # ============================================================================
@@ -40,7 +38,7 @@ class CatalogController < ApplicationController
   #  DACCESS-215
   def index
     if query_has_pub_date_facet? && !params.key?(:q)
-      redirect_to params.merge(q: '')
+      redirect_to search_state.to_h.merge(q: '')
     else
       super
     end
@@ -49,9 +47,7 @@ class CatalogController < ApplicationController
   def repository_class
     Blacklight::Solr::Repository
   end
-  unless  ENV['SAML_IDP_TARGET_URL']
-    before_action :authorize_email_use!, only: :email
-  end
+  before_action :authorize_email_use!, only: :email, unless: -> { ENV['SAML_IDP_TARGET_URL'].present? }
 
   # This is used to protect the email function by limiting it to only Cornell
   # users. If not signed in, the user is prompted to click a link that redirects
@@ -73,6 +69,15 @@ class CatalogController < ApplicationController
 
   configure_blacklight do |config|
     config.bootstrap_version = 5
+
+    # Custom (non-Blacklight) request params that SearchState should retain.
+    # Blacklight filters request params against this allowlist (facet and range
+    # params are permitted separately via the facet field configs).
+    config.search_state_fields += [
+      :advanced_query,
+      :click_to_search,
+      { q_row: [], op_row: [], search_field_row: [], boolean_row: {} }
+    ]
 
     # chris beer recommended for latest version of unapi
     config.unapi = {
@@ -748,9 +753,9 @@ class CatalogController < ApplicationController
 
   #TODO: Cleanout all the unused logins logic: https://culibrary.atlassian.net/browse/DACCESS-765
   def logins
-    # :nocov:
+    # simplecov:disable
       Rails.logger.info("es287_debug #{__FILE__}:#{__LINE__} params = #{params.inspect}")
-    # :nocov:
+    # simplecov:enable
   end
 
   # ============================================================================

@@ -37,7 +37,6 @@ brakeman --fast  -o brakeman-output.json
 echo "Rails environment: $RAILS_ENV"
 rm -fr results/*
 mkdir -p results
-rm -f features/cassettes/cucumber_tags/*
 echo ""
 echo "*********************************************************************************"
 echo "Starting tests..."

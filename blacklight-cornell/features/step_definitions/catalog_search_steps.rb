@@ -37,6 +37,12 @@ Then(/^I should see the "([^\"]*)" class$/) do |id|
    page.should have_selector(".#{id}")
 end
 
+# For content loaded after the page renders (e.g. availability icons) that can take
+# longer than Capybara.default_max_wait_time. Passes as soon as the element appears.
+Then(/^I should see the "([^\"]*)" class within (\d+) seconds?$/) do |id, seconds|
+  expect(page).to have_selector(".#{id}", wait: seconds.to_i)
+end
+
 #Then(/^I should see the 'fa\-on\-site' class (\d+) times$/) do |arg1|
 #Then(/^I should see the "([^\"]*)" class (\d+) times$/) do |id, times|
 Then(/^I should see the "([^\"]*)" class (\d+) times$/) do |id, times|

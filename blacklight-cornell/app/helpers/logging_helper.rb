@@ -1,5 +1,5 @@
 require 'pp'
-# :nocov:
+# simplecov:disable
   module LoggingHelper
     # ==========================================================================
     # temporarily set log level to debug, log message, then reset the log level
@@ -23,4 +23,4 @@ require 'pp'
       Rails.logger.level = original_level
     end
   end
-# :nocov:
+# simplecov:enable

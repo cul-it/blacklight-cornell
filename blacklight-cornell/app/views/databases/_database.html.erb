@@ -3,35 +3,15 @@
 <% if response.present?  %>
   <% response.each do |data| %>
     <% dbid = data["id"] %>
+    <% label = render_document_label_fulltitle(data) %>
     <div class="document blacklight-database-name clearfix">
       <div class="document-data">
         <h3 class="blacklight-title_display">
           <% if access_url_is_list?(data) %>
-            <% dbid = data["id"] %>
-            <%= link_to "/catalog/#{dbid}" do %>
-             <% if data["fulltitle_vern_display"].present? and data["fulltitle_display"].present? %>
-                  <%= data["fulltitle_vern_display"] + " / " +  data["fulltitle_display"] %>
-                <% else %>
-                  <% if data["fulltitle_vern_display"].present? %>
-                    <%= data["fulltitle_vern_display"] %>
-                  <% else %>
-                    <%= data["fulltitle_display"] %>
-                  <% end %>
-                <% end %>
-            <% end %>
+            <%= link_to label, "/catalog/#{dbid}" %>
           <% else %>
             <% access_url = access_url_single(data) %>
-              <%= link_to access_url, :onclick => "javascript:_paq.push(['trackEvent', 'databases', 'outlink']);" do %>
-                <% if data["fulltitle_vern_display"].present? and data["fulltitle_display"].present? %>
-                  <%= data["fulltitle_vern_display"] + " / " +  data["fulltitle_display"] %>
-                <% else %>
-                  <% if data["fulltitle_vern_display"].present? %>
-                    <%= data["fulltitle_vern_display"] %>
-                  <% else %>
-                    <%= data["fulltitle_display"] %>
-                  <% end %>
-                <% end %>
-            <% end %>
+            <%= link_to label, access_url, :onclick => "javascript:_paq.push(['trackEvent', 'databases', 'outlink']);" %>
           <% end %>
         </h3>
         <div class="description">

@@ -1,0 +1,60 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=penitentiary&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "ss:21820097",
+          "title_tesim": [
+            "Fourth of July at Auburn Prison (proceedings, and addresses of Horatio Seymour)"
+          ],
+          "collection_tesim": [
+            "19th Century Prison Reform Collection"
+          ],
+          "description_tesim": [
+            "This pamphlet recounts the 4th of July ceremony at Auburn Prison in 1879, where former Governor Horatio Seymour gave a speech as an honored guest. Both the description of the event and the transcription of his speech highlight the intense patriotic spirit connected with the penitentiary just over a century after the United States Declaration of Independence. What a strange hybrid of freedom and confinement, independence and control, this document embodies! Prison reform and the penitentiary itself had become deeply woven into the national fabric."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/0abe767f-05b5-4d19-a5eb-5f668cf84bbf_size0"
+          ],
+          "date_tesim": [
+            "1879"
+          ]
+        },
+        {
+          "id": "ss:21820100",
+          "title_tesim": [
+            "Memorandum of a late visit to the Auburn penitentiary (prepared for the Philadelphia Society for the Alleviation of the Miseries of Public Prisons.)"
+          ],
+          "collection_tesim": [
+            "19th Century Prison Reform Collection"
+          ],
+          "description_tesim": [
+            "Here, Fred. A. Packard describes his visit to Auburn Prison in 1842. \"Printed by order of the Philadelphia society for alleviating the miseries of public prisons,\" his memorandum evaluates some of the primary differences between the Auburn and Pennsylvania Systems of penal discipline. He states his unequivocal support for the Pennsylvania model and excuses himself for saying that \"though my opinion of the Auburn prison is much more favorable than it was before my late visit, I am strengthened in the conviction that our own system is decidedly, and in the most important respects, superior; while I am greatly surprised to find how indefinite and unfounded are the objections which prevail in some sections of the country against it.\""
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/dbe9f619-1f0c-4c96-a29b-8baba375faa5_size0"
+          ],
+          "date_tesim": [
+            "1842"
+          ]
+        },
+        {
+          "id": "may865012",
+          "title_tesim": [
+            "Memoir of Richard Dillingham"
+          ],
+          "collection_tesim": [
+            "Samuel J. May Anti-Slavery Pamphlet Collection"
+          ],
+          "date_tesim": [
+            "1852"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 683
+      }
+    }
+  }
+}

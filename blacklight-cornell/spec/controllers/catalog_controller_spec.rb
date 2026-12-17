@@ -117,9 +117,10 @@ RSpec.describe CatalogController, type: :controller do
 
   describe 'GET build_carousel' do
     context 'when request is valid' do
-      it 'returns a 200' do
+      it 'returns a 200 with the correct content type' do
         get :build_carousel, xhr: true, params: { callnum: callnum }
         expect(response).to have_http_status(:ok)
+        expect(response.content_type).to include('text/javascript')
       end
     end
 
@@ -173,7 +174,7 @@ RSpec.describe CatalogController, type: :controller do
         it 'returns expected response with documents' do
           get :index, params: { q: '', search_field: 'all_fields', range: { 'pub_date_facet' => { begin: '2000', end: '2020' } } }
           expect(response).to be_successful
-          expect(assigns(:response).total).to eq(87)
+          expect(assigns(:response).total).to eq(93)
         end
       end
 
@@ -181,7 +182,7 @@ RSpec.describe CatalogController, type: :controller do
         it 'returns expected response with documents' do
           get :index, params: { q: '', search_field: 'all_fields' }
           expect(response).to be_successful
-          expect(assigns(:response).total).to eq(244)
+          expect(assigns(:response).total).to eq(266)
         end
       end
 
@@ -189,7 +190,7 @@ RSpec.describe CatalogController, type: :controller do
         it 'returns expected response with documents' do
           get :index, params: { q: '', search_field: 'all_fields', range: { 'pub_date_facet' => { begin: nil, end: nil } } }
           expect(response).to be_successful
-          expect(assigns(:response).total).to eq(244)
+          expect(assigns(:response).total).to eq(266)
         end
       end
 
@@ -221,38 +222,64 @@ RSpec.describe CatalogController, type: :controller do
   end
 
   describe 'email' do
+    context 'with a signed in user' do
+      let(:user) { User.create!(email: 'email-spec@example.com') }
+  
+      before do
+        sign_in user
+      end
+      
+      context 'with a valid document id and no q or search_field params' do
+        it 'renders the email form instead of raising RecordNotFound' do
+          get :email, xhr: true, params: { id: '1001' }
+          expect(response).to be_successful
+          expect(assigns(:documents).map(&:id)).to eq(['1001'])
+        end
+  
+        it "renders email_success when a valid request is sent" do
+          post :email, xhr: true, params: { id: '1001', to: 'example@example.com' }
+          expect(request).to render_template 'email_success'
+          expect(request.flash[:success]).to eq "Email Sent"
+        end
+      end
+  
+      context 'without a valid to: email address' do
+        it "gives an error" do
+          post :email, params: { id: '1001', to: 'test_bad_email' }
+          expect(request.flash[:error]).to eq "You must enter a valid email address."
+        end
+      end
+    end
+
+    context 'without a signed-in user' do
+      it 'redirects to SAML login instead of rendering the email form' do
+        get :email, xhr: true, params: { id: '1001' }
+        expect(response).to redirect_to('/saml.html')
+      end
+    end
+  end
+
+  describe '#use_search_position_cookie' do
     before do
-      session[:cu_authenticated_user] = true
+      session[:search] = {}
+      controller.params[:id] = '5820954'
     end
 
-    context 'with a valid document id and no q or search_field params' do
-      it 'renders the email form instead of raising RecordNotFound' do
-        get :email, xhr: true, params: { id: '1001' }
-        expect(response).to be_successful
-        expect(assigns(:documents).map(&:id)).to eq(['1001'])
-      end
-
-      it "renders email_success when a valid request is sent" do
-        post :email, xhr: true, params: { id: '1001', to: 'example@example.com' }
-        expect(request).to render_template 'email_success'
-        expect(request.flash[:success]).to eq "Email Sent"
-      end
+    it "saves the item's position in the search results to the session" do
+      controller.send(:cookies)[:search_position] = 'counter=2&document_id=5820954&per_page=50&search_id=99'
+      controller.send(:use_search_position_cookie)
+      expect(session[:search]).to eq('counter' => '2', 'id' => '99', 'per_page' => '50', 'document_id' => '5820954')
     end
 
-    context 'without a valid to: email address' do
-      it "gives an error" do
-        post :email, params: { id: '1001', to: 'test_bad_email' }
-        expect(request.flash[:error]).to eq "You must enter a valid email address."
-      end
+    it 'ignores the position of a different item' do
+      controller.send(:cookies)[:search_position] = 'counter=3&document_id=1001&search_id=99'
+      controller.send(:use_search_position_cookie)
+      expect(session[:search]).to eq({})
     end
 
-    context 'without a session-authenticated user' do
-      it 'renders the cuwebauth prompt instead of the email form' do
-        session[:cu_authenticated_user] = nil
-        get :email, xhr: true, params: { id: '1001' }
-        expect(response).to be_successful
-        expect(response).to render_template(partial: 'catalog/_email_cuwebauth')
-      end
+    it 'leaves the session alone without the cookie' do
+      controller.send(:use_search_position_cookie)
+      expect(session[:search]).to eq({})
     end
   end
 

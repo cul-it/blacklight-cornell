@@ -177,18 +177,18 @@ class BookBagsController < CatalogController
   end
 
   def export
-    # :nocov:
+    # simplecov:disable
       save_level = Rails.logger.level
       Rails.logger.level = Logger::WARN
       Rails.logger.warn "jgr25_log #{__FILE__} #{__LINE__} #{__method__}: in export"
-    # :nocov:
+    # simplecov:enable
 
     msg = "book_bags_controler.rb export"
     puts msg.to_yaml
-    # :nocov:
+    # simplecov:disable
       @bb.debug
       Rails.logger.level = save_level
-    # :nocov:
+    # simplecov:enable
     redirect_to :action => "index"
   end
 
