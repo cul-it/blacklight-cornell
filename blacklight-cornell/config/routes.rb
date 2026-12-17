@@ -67,8 +67,6 @@ BlacklightCornell::Application.routes.draw do
   #  Do: get "controller#action"
 
   get "catalog/email" => "catalog#email", :as => "catalog_email", :via => :post
-  get "catalog/afemail/:id" => "catalog#afemail", :as => "catalog_afemail"
-  # get 'logins' => 'catalog#logins', :as => 'catalog_logins'
   get "credits" => "catalog#credits", :as => "catalog_credits"
 
   get "/number/:id", to: "catalog#worldcat_number", as: "number_search"

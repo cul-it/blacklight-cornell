@@ -15,8 +15,6 @@ class SearchHistoryController < ApplicationController
 
     session[:cuwebauth_return_path] = if (params['id'].present? && params['id'].include?('|'))
                                         '/bookmarks'
-                                      elsif (params['id'].present? && op.include?('email'))
-                                        "/catalog/afemail/#{params[:id]}"
                                       elsif (params['id'].present? && op.include?('unapi'))
                                         refp
                                       else
