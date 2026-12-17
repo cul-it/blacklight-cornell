@@ -535,7 +535,7 @@ module DisplayHelper
         search = heading['search2'].present? ? heading['search2'] : heading['search1']
 
         link_to(t('blacklight.related_auth.author'),
-          browse_info_path(authq: search.gsub("&", "%26"),
+          browse_info_path(authq: search,
                            bib: document.id,
                            browse_type: 'Author',
                            headingtype: type),

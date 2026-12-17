@@ -28,17 +28,10 @@ module AdvancedHelper
     query.html_safe
   end
 
-  def default_form_values(params)
-    [
-      { q: params[:q], search_field: params[:search_field] },
-      {}
-    ]
-  end
-
   def params_to_form_values(params)
-    q_row            = params[:q_row] || []
+    q_row            = params[:q_row] || Array(params[:q])
     op_row           = params[:op_row] || []
-    search_field_row = params[:search_field_row] || []
+    search_field_row = params[:search_field_row] || Array(params[:search_field])
     boolean_row      = params[:boolean_row] || {}
 
     form_values = []

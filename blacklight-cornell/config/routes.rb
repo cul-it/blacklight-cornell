@@ -100,7 +100,7 @@ BlacklightCornell::Application.routes.draw do
   get "/digitalcollections/searchdigreg/" => "digitalcollections#searchdigreg", :as => "digitalcollections_searchdigreg"
 
   get "/advanced", :to => "advanced_search#index", :as => "advanced_search_index"
-  get "/edit", :to => "advanced_search#edit", :as => "advanced_search_edit"
+  get "/edit", to: redirect(path: "/advanced")
 
   # Virtual callnumber browse (ajax calls from the item view page)
   # These include a xhr constraint to return 404 if X-Requested-With header isn't present, preventing basic bots from crawling
