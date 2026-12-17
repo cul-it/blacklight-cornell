@@ -235,6 +235,12 @@ When("I view my bookmarks") do
 	visit '/bookmarks'
 end
 
+When('I click the login link inside the bookmark email modal') do
+  within("div.bookmarks-email-require-login") do
+    click_link("Sign in to email items or save them to Book Bag")
+  end
+end
+
 Then("I disable ajax activity completion") do
   # true/enable is the default - wait for javascript activity to finish after each step
   $wait_for_ajax_to_run = false

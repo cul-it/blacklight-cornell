@@ -34,10 +34,9 @@ BlacklightCornell::Application.routes.draw do
     concerns [:exportable, :marc_viewable]
   end
 
-  #get 'bookmarks/email_login_required' => 'bookmarks#email_login_required'
   get "bookmarks/index" => "bookmarks#index"
-  get "bookmarks/show_email_login_required_bookmarks" => "bookmarks#show_email_login_required_bookmarks"
-  get "bookmarks/show_email_login_required_item/:id" => "bookmarks#show_email_login_required_item", :as => "email_require_login"
+  get "bookmarks/show_email_login_required_bookmarks" => "bookmarks#show_email_login_required_bookmarks", :as => "bookmarks_email_require_login" 
+  get "bookmarks/show_email_login_required_item/:id" => "bookmarks#show_email_login_required_item", :as => "email_require_login" #To-do: Update to catalog#show_email_login_required_item
   get "bookmarks/show_selected_item_limit_bookmarks" => "bookmarks#show_selected_item_limit_bookmarks"
   get "bookmarks/export" => "bookmarks#export"
   get "bookmarks/book_bags_login" => "bookmarks#bookmarks_book_bags_login", :as => "bookmarks_book_bags_login"
@@ -105,9 +104,8 @@ BlacklightCornell::Application.routes.draw do
   get "/advanced", :to => "advanced_search#index", :as => "advanced_search_index"
   get "/edit", :to => "advanced_search#edit", :as => "advanced_search_edit"
 
-  # Virtual callnumber browse
-  # first three are for ajax calls from the item view page
-  # added xhr constraint to return 404 if X-Requested-With header isn't present for some strange reason
+  # Virtual callnumber browse (ajax calls from the item view page)
+  # These include a xhr constraint to return 404 if X-Requested-With header isn't present, preventing basic bots from crawling
   get "/get_previous" => "catalog#previous_callnumber", as: "get_previous", constraints: lambda { |req| req.xhr? && req.format == :js }
   get "/get_next" => "catalog#next_callnumber", as: "get_next", constraints: lambda { |req| req.xhr? && req.format == :js }
   get "/get_carousel" => "catalog#build_carousel", as: "get_carousel", constraints: lambda { |req| req.xhr? && req.format == :js }
