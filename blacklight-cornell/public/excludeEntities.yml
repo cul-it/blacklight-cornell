@@ -35,7 +35,3 @@
 # Properties for Author-Title headings and catalog ids: codes, createdFor, date, locationLabel, opus,
 # dedicatedLabel, commissionedByLabel, tonalityLabel, librettistLabel, instrumentationLabel
 # NOTE: Headings in this file must exactly match the heading field in the browse indices to work
-
-? "2174743"
-:
-  - "opus"
