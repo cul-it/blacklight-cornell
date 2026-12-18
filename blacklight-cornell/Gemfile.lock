@@ -1,7 +1,7 @@
 GIT
   remote: https://github.com/cul-it/blacklight-cornell-requests
-  revision: 1a79c668dda1a21f27e83e0d4fd75e6ba477e5f0
-  tag: v5.6.1
+  revision: 43c40ca39eebf19ab7d6040a18403d9d3fb64740
+  tag: v5.6.1.1
   specs:
     blacklight_cornell_requests (5.6.1)
       blacklight (~> 8.0)
