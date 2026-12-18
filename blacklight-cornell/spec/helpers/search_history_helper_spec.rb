@@ -14,9 +14,8 @@ RSpec.describe SearchHistoryHelper, type: :helper do
   end
 
   def parsed_query(href_or_html)
-    href = href_or_html[%r{href="([^"]+)"}, 1] || href_or_html
-    q    = URI(href).query
-    Rack::Utils.parse_nested_query(q || '')
+    href = Nokogiri::HTML.fragment(href_or_html).at('a')&.[]('href') || href_or_html
+    Rack::Utils.parse_nested_query(URI(href).query || '')
   end
 
 

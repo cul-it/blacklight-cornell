@@ -1,0 +1,64 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=New+York+Times&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "ss:20631676",
+          "title_tesim": [
+            "New York Times Article \"Fund Misuse Laid to Workers Order,\" February 1949"
+          ],
+          "collection_tesim": [
+            "International Workers' Order (IWO) and Jewish People's Fraternal Order (JPFO)"
+          ],
+          "description_tesim": [
+            "New York Times clipping on IWO fundraising on Ingram case. The article basically repeats the press conference charges issued by Thurgood Marshall, then head of the NAACP's (National Association for the Advancement of Colored People) Legal Defense Fund. The charge (not a legal case) that Marshall makes is that the IWO is raising money for the Ingram legal defense (and for itself), a legal case that it had agreed would be pursued exclusively by the NAACP. The IWO response was that they were raising money to help two of Rosa Ingram's offspring whom they brought to Philadelphia and helped educate using a special fund set up for that purpose. The correspondence on this issue includes a letter from her son who went to Philadelphia."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/8345ac49-00b2-4430-abd4-1db201d0d7da_size0"
+          ],
+          "date_tesim": [
+            "1949-02-12"
+          ]
+        },
+        {
+          "id": "ss:20631696",
+          "title_tesim": [
+            "Nathan Witt to New York Times Requesting Article Correction, February 1949"
+          ],
+          "collection_tesim": [
+            "International Workers' Order (IWO) and Jewish People's Fraternal Order (JPFO)"
+          ],
+          "description_tesim": [
+            "5 pages. Edited letter to the New York Times from the IWO requesting a correction to the Time's article printed on February 12, 1949 that repeated the NAACP's allegation of IWO funds misuse in the Ingram case. The letter states that monies collected have gone to the Ingram Education Fund for the exclusive use of the two Ingram children now being raised and educated in Philadelphia through the support provided by the audited fund."
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/a1f04fee-13a7-4d02-bb3a-3b6d2b225d80_size0"
+          ],
+          "date_tesim": [
+            "1949-02-12"
+          ]
+        },
+        {
+          "id": "ss:19343244",
+          "title_tesim": [
+            "A Geography Lesson for Young Germany"
+          ],
+          "collection_tesim": [
+            "Persuasive Cartography: The PJ Mode Collection"
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/75de131e-4122-4983-b0fa-622172b92868_size0"
+          ],
+          "date_tesim": [
+            "1935",
+            "2017-04-14"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 39470
+      }
+    }
+  }
+}

@@ -39,14 +39,14 @@ class BookBag
       client.query("CREATE TABLE IF NOT EXISTS \
         book_bags(bagname varchar(255), bibid int unsigned, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (bagname, bibid))")
     rescue Mysql2::Error => e
-      # :nocov:
+      # simplecov:disable
         #TODO: investigate and clean up - Jira Ticket: https://culibrary.atlassian.net/browse/DACCESS-767
         save_level = Rails.logger.level; Rails.logger.level = Logger::WARN
         Rails.logger.warn "jgr25_log #{__FILE__} #{__LINE__} #{__method__}: in BookBag"
         puts e.error.to_yaml
         puts e.errno.inspect
         Rails.logger.level = save_level
-      # :nocov:
+      # simplecov:enable
     ensure
       disconnect
     end
@@ -166,7 +166,7 @@ class BookBag
   end
 
   def debug
-    # :nocov:
+    # simplecov:disable
       save_level = Rails.logger.level; Rails.logger.level = Logger::WARN
       Rails.logger.warn "jgr25_log #{__FILE__} #{__LINE__} #{__method__}: in BookBag debug"
       puts "@@bagname:\n" + @@bagname.to_yaml
@@ -178,17 +178,17 @@ class BookBag
       puts "Index:\n" + bibs.to_yaml
       # current_user, current_or_guest_user, user_session are all undefined
       Rails.logger.level = save_level
-    # :nocov:
+    # simplecov:enable
   end
 
   def export
-    # :nocov:
+    # simplecov:disable
       save_level = Rails.logger.level; Rails.logger.level = Logger::WARN
       Rails.logger.warn "jgr25_log #{__FILE__} #{__LINE__} #{__method__}: in authenticate"
       msg= "BookBag export"
       puts msg.to_yaml
       Rails.logger.level = save_level
-    # :nocov:
+    # simplecov:enable
     debug
   end
 

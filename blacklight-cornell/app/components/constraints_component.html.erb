@@ -4,7 +4,7 @@
 
     <% if helpers.advanced_search? && params[:controller] != 'advanced_search' %>
       <div class="modify-search-link">
-        <%= link_to 'Modify advanced search »', url_for(:controller=>"advanced_search", :action=>"edit", :q_row=>params[:q_row], :op_row=>params[:op_row], :search_field_row=>params[:search_field_row], :boolean_row=>params[:boolean_row], :f=>params[:f], :f_inclusive=>params[:f_inclusive], :range=>params[:range]), :class=>"btn btn-search" %>
+        <%= link_to 'Modify advanced search »', url_for(@search_state.to_h.slice(:q_row, :op_row, :search_field_row, :boolean_row, :f, :f_inclusive, :range).merge(:controller=>"advanced_search", :action=>"edit")), :class=>"btn btn-search" %>
       </div>
     <% end %>
   <% end %>

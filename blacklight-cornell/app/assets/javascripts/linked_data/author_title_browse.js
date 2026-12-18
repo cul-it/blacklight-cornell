@@ -3,11 +3,14 @@
 function AuthorTitleBrowse() {
   const locConnector = LOCConnector();
   const bamwowHelper = BamwowHelper();
-  // TODO: Add ability to exclude excludeEntities.yml?
+  const ldExcluder = LDExcluder();
 
   async function renderLinkedData() {
     let wikidata = {};
     try {
+      // Skip fetching if excluded in excludeEntities.yml
+      if (!ldExcluder.entityIsNotExcluded) return;
+
       // Query Library of Congress for localName that can be used to fetch Wikidata results
       const headingAttr = $('#author-title-heading').data('heading');
       const locQuery = parseHeadingAttr(headingAttr);
@@ -15,7 +18,7 @@ function AuthorTitleBrowse() {
 
       if (localName) {
         // If LOC name found for heading, query Wikidata for additional data to display
-        wikidata = await bamwowHelper.getWikidata(localName);
+        wikidata = ldExcluder.omitExcludedProperties(await bamwowHelper.getWikidata(localName));
       }
     } catch(err) {
       console.log(err);
@@ -37,6 +40,7 @@ function AuthorTitleBrowse() {
     } else {
       displayCatalogMetadata();
     }
+    displayAcknowledgement();
   };
 
   // when there's no wikidata or an error occurs in one of the ajax calls
@@ -47,6 +51,19 @@ function AuthorTitleBrowse() {
   function displayLinkedData() {
     $('#bio-with-ld').removeClass('d-none');
     $('#ref-info').addClass('mt-4');
+  };
+
+  // Drop acknowledgement elements that nothing was rendered into, and only show
+  // the acknowledgement container if at least one of them has content
+  function displayAcknowledgement() {
+    $('#wiki-acknowledge, #wiki-image-acknowledge').each(function() {
+      if (!this.innerHTML.trim().length) $(this).remove();
+    });
+    if ($('#ld-acknowledge').children().length) {
+      $('#ld-acknowledge').removeClass('d-none');
+    } else {
+      $('#ld-acknowledge').remove();
+    }
   };
 
   function renderWikidata(data) {

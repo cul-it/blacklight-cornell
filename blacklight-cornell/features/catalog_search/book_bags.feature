@@ -33,19 +33,18 @@ Feature: Book Bags for logged in users
 #        And I press 'search'
 #        Then I should get results
 #        And I select the first <count> catalog results
-#        And I sleep <sleep> seconds
 #        Then I clear the SQLite transactions
 #        Then navigation should show Book Bag contains <count>
 #        When I go to BookBag
 #        Then there should be <count> items in the BookBag
 #
 #    Examples:
-#    | count | sleep |
-#    | 3 | 8 |
-#    | 4 | 8 |
-#    | 5 | 9 |
-#    | 10 | 9 |
-#    | 20 | 9 |
+#    | count |
+#    | 3 |
+#    | 4 |
+#    | 5 |
+#    | 10 |
+#    | 20 |
 
     @book_bags_bookmarks_redirect
     @javascript
@@ -56,7 +55,6 @@ Feature: Book Bags for logged in users
         And navigation should show 'Book Bag'
         And I view my bookmarks
         # I should be redirected back to /book_bags/index
-        And I sleep 3 seconds
         Then navigation should show 'Book Bag'
         # Then I should see "Please use Book Bag while you are signed in." in the flash message
 
@@ -69,11 +67,9 @@ Feature: Book Bags for logged in users
         When I go to the home page
         And I fill in the search box with 'Britain'
         And I press 'search'
-        And I sleep 2 seconds
         Then I should get results
         And I should see 'A constitution for the socialist commonwealth of Great Britain'
         And I select the first 3 catalog results
-        And I sleep 5 seconds
         When I go to BookBag
         Then there should be 3 items in the BookBag
         And I should see 'A constitution for the socialist commonwealth of Great Britain'
@@ -113,7 +109,6 @@ Feature: Book Bags for logged in users
 		And I press 'search'
 		Then I should get results
         Then I select the first 1 catalog results
-        And I sleep 2 seconds
         When I view my selected items
         Then I should be on 'BookBags'
         And there should be 1 item in the BookBag
@@ -132,7 +127,6 @@ Feature: Book Bags for logged in users
 		Then I should get results
         Then I select the first 3 catalog results
         And I clear transactions
-        And I sleep 3 seconds
         Then navigation should show Book Bag contains 3
         When I go to BookBag
         And there should be 3 items in the BookBag
@@ -150,7 +144,6 @@ Feature: Book Bags for logged in users
 		And I press 'search'
 		Then I should get results
         Then I select the first 3 catalog results
-        And I sleep 2 seconds
         When I view my selected items
         Then I should be on 'BookBags'
         And there should be 3 items in the BookBag
@@ -171,7 +164,6 @@ Feature: Book Bags for logged in users
 		And I press 'search'
 		Then I should get results
         Then I select the first 3 catalog results
-        And I sleep 3 seconds
         When I view my selected items
         Then I should be on 'the bookmarks page'
         And there should be 3 items selected
@@ -198,7 +190,6 @@ Feature: Book Bags for logged in users
 		And I press 'search'
 		Then I should get results
         Then I select the first 3 catalog results
-        And I sleep 5 seconds
         And I am on the home page
         And navigation should show 3 items in the BookBag
 
@@ -214,14 +205,11 @@ Feature: Book Bags for logged in users
 		And I press 'search'
 		Then I should get results
         Then I select the first 3 catalog results
-        And I sleep 5 seconds
         Then navigation should show 3 items in the BookBag
-        And I sleep 2 seconds
         And I sign out
         And I request the item view for 361984
         Then I should see the label 'The annual of the British school at Athens'
         And I sign in to BookBag
-        And I sleep 2 seconds
         Then navigation should show the BookBag with no item count
         When I go to BookBag
         And there should be 3 items in the BookBag
@@ -238,7 +226,6 @@ Feature: Book Bags for logged in users
 		Then I should get results
         Then I select the first 3 catalog results
         And I clear transactions
-        And I sleep 5 seconds
         Then navigation should show 3 items in the BookBag
         And navigation should not show '%'
 
@@ -259,6 +246,8 @@ Feature: Book Bags for logged in users
         And there should be 1 item in the BookBag
         Then I click on link "Encyclopedia of pain"
         Then I should see "9783540439578"
+        And the virtual shelf should be initialized
+        And the item page should have a catalog URL
         Then I click on link "Back to Book Bag"
         And navigation should show 'Book Bag'
 

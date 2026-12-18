@@ -68,15 +68,15 @@ en:
         failure: 'Sorry, there was a problem adding your selected items.'
       need_login: 'Please log in to manage and view your selected items.'
       limit:
-        title: 'Too many bookmarks'
-        warning: 'You may save up to %{max_count} selected items.'
+        title: 'Maximum Selected Items'
+        info: 'You may save up to %{max_count} selected items.'
+        warning: "The Select All option will remain disabled until you remove some selected items from your list."
       email:
         title: 'Email this'
         warning: 'Email is limited to Cornell only.'
         action:
           item_view:
-            text: 'Please sign in with your NetID, then click the Email button again.'
-          bookmarks_view: 'Add items to Book Bag for email and saving options'
+            text: 'Please sign in with your NetID and select the Email button again.'
       list_title: 'Your selected items'
       delete: 'Remove'
 

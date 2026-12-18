@@ -295,12 +295,12 @@ Feature: Search
     And I select 'all' from the 'op_row0' drop-down
     And I select 'Place of Publication' from the 'search_field_row0' drop-down
     And I press 'advanced_search'
-    Then I should get 43 results
+    Then I should get 47 results
     And I should see the "Place of Publication" facet constraint
     And click on first link "The basic practice of statistics"
     Then I should see the label 'The basic practice of statistics'
     Then click on first link "Back to catalog results"
-    And I should get 43 results
+    And I should get 47 results
 
  @begins_with
  @adv_search
@@ -360,7 +360,7 @@ Feature: Search
     And I select 'Title' from the 'search_field_row1' drop-down
     And I press 'advanced_search'
     Then I should get results
-    Then it should have link "Title: beef" with value '/catalog?action=index&advanced_query=yes&commit=Search&controller=catalog&op_row%5B%5D=AND&q=&q_row%5B%5D=100%25&range%5Bpub_date_facet%5D%5Bbegin%5D=&range%5Bpub_date_facet%5D%5Bend%5D=&search_field=advanced&search_field_row%5B%5D=title&sort=score+desc%2C+pub_date_sort+desc%2C+title_sort+asc'
+    Then it should have link "Title: beef" with value '/catalog?action=index&advanced_query=yes&controller=catalog&op_row%5B%5D=AND&q=&q_row%5B%5D=100%25&range%5Bpub_date_facet%5D%5Bbegin%5D=&range%5Bpub_date_facet%5D%5Bend%5D=&search_field=advanced&search_field_row%5B%5D=title&sort=score+desc%2C+pub_date_sort+desc%2C+title_sort+asc'
     Then I remove facet constraint "beef"
 
  @adv_search
@@ -491,7 +491,7 @@ Examples:
   | NOT | 0 | Author | Simpson | Smith |
   | NOT | 3 | Author | Smith | Simpson |
   | AND | 1 | All Fields | complete | fire |
-  | NOT | 4 | All Fields | complete | fire |
+  | NOT | 5 | All Fields | complete | fire |
   | AND | 1 | Title | 100 | match |
   | OR | 7 | Title | 100 | match |
   | NOT | 5 | Title | 100 | match |

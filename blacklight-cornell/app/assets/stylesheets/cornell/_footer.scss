@@ -1,6 +1,9 @@
 footer {
 	background: $light-tan;
 	border-top: 1px solid #ddd;
+	h3 {
+		@include font-size(1.1rem);
+	}
 	p {
 		font-size: .9rem;
 	}
@@ -11,6 +14,9 @@ footer {
 		margin-top: .25em;
 		margin-bottom: 1.5em;
 		overflow: hidden;
+		li {
+			font-size: .9rem;
+		}
 	}
 	.footer-nav.nav > li {
 		padding: 0 10px;
@@ -59,7 +65,6 @@ footer {
 	.footer-nav {
 		li {
 			border-left: 1px solid $light-gray;
-			font-size: .9rem;
 		}
 		li:first-child {
 			border-left: 0;

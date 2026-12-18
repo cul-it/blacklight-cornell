@@ -37,6 +37,12 @@ Then(/^I should see the "([^\"]*)" class$/) do |id|
    page.should have_selector(".#{id}")
 end
 
+# For content loaded after the page renders (e.g. availability icons) that can take
+# longer than Capybara.default_max_wait_time. Passes as soon as the element appears.
+Then(/^I should see the "([^\"]*)" class within (\d+) seconds?$/) do |id, seconds|
+  expect(page).to have_selector(".#{id}", wait: seconds.to_i)
+end
+
 #Then(/^I should see the 'fa\-on\-site' class (\d+) times$/) do |arg1|
 #Then(/^I should see the "([^\"]*)" class (\d+) times$/) do |id, times|
 Then(/^I should see the "([^\"]*)" class (\d+) times$/) do |id, times|
@@ -83,22 +89,17 @@ end
 
 @javascript
 Then /^I should get results$/ do
-  patiently do
-    page.find(:css, "#documents")
-  end
+  expect(page).to have_css('#documents')
 end
 
 Then("I should get {int} results") do |int|
-  patiently do
-    expect(page.find(:css, "span#total-search-results")).to have_content(int)
-  end
+  expect(page).to have_css('span#total-search-results', text: int.to_s)
 end
 
 Then("I should have about {int} results") do |int|
-  patiently do
-    actual = page.find(:css, "span#total-search-results").text.to_i
-    expect(actual).to be_within(10).of(int)
-  end
+  # The filter block is re-evaluated until it passes or Capybara's wait time runs
+  # out, so a count that is still updating is retried instead of read once.
+  expect(page).to have_css('span#total-search-results') { |el| (el.text.to_i - int).abs <= 10 }
 end
 
 Then /^I should not get results$/ do
@@ -106,12 +107,7 @@ Then /^I should not get results$/ do
 end
 
 Then("the search results should not contain title {string}") do |string|
-  patiently do
-    docs = page.all(:css, "div.document-data h2.blacklight-title_display a")
-    docs.each do |doc|
-      expect(doc.text).not_to include(string)
-    end
-  end
+  expect(page).to have_no_css('div.document-data h2.blacklight-title_display a', text: string)
 end
 
 

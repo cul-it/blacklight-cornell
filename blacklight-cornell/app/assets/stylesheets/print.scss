@@ -21,7 +21,6 @@
 		display: none !important;
 	}
 
-	#skiptocontent,
 	.navbar,
 	.blacklight-nav,
 	.facets,
@@ -48,7 +47,6 @@
 	.databases-search,
 	.databases-az,
 	.digitalcollections-search .card,
-	.toplink,
 	.facet-pagination,
 	.navbar-toggler,
 	.other-resources {
@@ -93,6 +91,14 @@
 	.badge {
 		background: white;
 		color: black;
+		border: 0;
+	}
+
+	// size CUL logo for print
+	.cul-logo-print {
+		width: 250px;
+	}
+	.cornell-identity {
 		border: 0;
 	}
 }

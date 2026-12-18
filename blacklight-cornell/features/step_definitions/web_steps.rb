@@ -1,11 +1,18 @@
-require 'spreewald/web_steps'
-
 Given /^(?:|I )am on (.+)$/ do |page_name|
 	visit path_to(page_name)
 end
 
-When /^(?:|I )fill in "([^"]*)" with ['"]([^'"]*)['"]$/ do |field, value|
-  fill_in(field, :with => value)
+When /^(?:|I )fill in "([^"]*)" with (?:'(.*)'|"([^"]*)")$/ do |field, single_quoted, double_quoted|
+  fill_in(field, with: single_quoted || double_quoted)
+end
+
+Then /^(?:|I )should( not)? see (?:"([^"]*)"|'([^']*)')$/ do |negate, double_quoted, single_quoted|
+  text = double_quoted || single_quoted
+  if negate
+    expect(page).to have_no_content(text)
+  else
+    expect(page).to have_content(text)
+  end
 end
 
 When /^(?:|I )fill in "([^"]*)" with quoted ['"]([^'"]*)['"]$/ do |field, value|
@@ -48,12 +55,9 @@ When /^(?:|I )literally go to (.+)$/ do |page_name|
 end
 
 Then /^(?:|I )should be on (.+)$/ do |page_name|
-  current_path = URI.parse(current_url).path
-  if current_path.respond_to? :should
-    current_path.should == path_to(page_name)
-  else
-    assert_equal path_to(page_name), current_path
-  end
+  # have_current_path retries until the path matches (up to default_max_wait_time),
+  # so callers don't need a sleep before this step.
+  expect(page).to have_current_path(path_to(page_name), ignore_query: true)
 end
 
 Then /^show me the page$/ do
@@ -76,8 +80,12 @@ Then /^I should see an error$/ do
   (400 .. 599).should include(page.status_code)
 end
 
-Then(/^I sleep (\d+) seconds?$/) do |wait_seconds|
-  sleep wait_seconds.to_i
+# Blacklight's bookmark toggle saves with fetch(), which wait_for_ajax can't see.
+# It disables the checkbox while saving and flips the label to "Selected" when done,
+# so wait for both before navigating away (or the bookmark may never be saved).
+Then("the item should be saved to my selected items") do
+  expect(page).to have_css('label.toggle-bookmark', text: 'Selected')
+  expect(page).to have_no_css('input.toggle-bookmark[disabled]', visible: :all)
 end
 
 When /^I accept popup$/ do
@@ -133,22 +141,31 @@ end
 
 
 Then("I select the first {int} catalog results") do |int|
-  @all_checkboxes = page.all(:css, "input.toggle-bookmark")
-  @confirm = page.all(:css, "label.toggle-bookmark")
-  i = 0
-  while i < int
-    page.find(:xpath, @all_checkboxes[i].path).set(true)
-    i += 1
-  end
-  # wait for the ajax processing until the item shows up checked
-  while i < int
-    page.find(:xpath, @confirm[i].path).should have_content("Selected")
-    i += 1
-  end
+  checkboxes = page.all(:css, "input.toggle-bookmark", minimum: int)
+  labels = page.all(:css, "label.toggle-bookmark", minimum: int)
+  checkboxes.first(int).each { |checkbox| checkbox.set(true) }
+  # Blacklight 8's bookmark toggle submits with fetch(), which jQuery.active (and
+  # so wait_for_ajax) doesn't track. Wait for each label to flip to "Selected" so
+  # the bookmark is saved before the next step navigates away.
+  labels.first(int).each { |label| expect(label).to have_content("Selected") }
 end
 
 Then /^there should be ([0-9]+) items selected$/ do |int|
   expect(page.find(:xpath, '//span[@data-role="bookmark-counter"]')).to have_content(int)
+end
+
+# "Select all" (SelectAllComponent, select_all.js)
+# Blacklight disables each bookmark checkbox while its save request is in progress,
+# so waiting for none to be disabled means every save has finished.
+Then("every catalog result on the page should be selected") do
+  expect(page).to have_css('input.toggle-bookmark', visible: :all)
+  expect(page).to have_no_css('input.toggle-bookmark[disabled]', visible: :all)
+  expect(page).to have_no_css('input.toggle-bookmark:not(:checked)', visible: :all)
+  expect(find('#select_all_input')).to be_checked
+end
+
+Then("select all should not be checked") do
+  expect(find('#select_all_input')).not_to be_checked
 end
 
 Then("navigation should show Book Bag contains {int}") do |int|
@@ -156,8 +173,11 @@ Then("navigation should show Book Bag contains {int}") do |int|
 end
 
 Then /^navigation should( not)? show '([^']*)'$/ do |negation, string|
-  patiently do
-    negation ? page.first('ul.blacklight-nav').should_not(have_content(string)) : page.first('ul.blacklight-nav').should(have_content(string))
+  nav = page.first('ul.blacklight-nav')
+  if negation
+    expect(nav).to have_no_content(string)
+  else
+    expect(nav).to have_content(string)
   end
 end
 
@@ -184,11 +204,7 @@ Then /^navigation should show ([0-9]+) items? in the BookBag$/ do |int|
 end
 
 Then("navigation should show the BookBag with no item count") do
-  patiently do
-    within page.find('#book_bags_nav') do
-      find('span', text: "Book Bag")
-     end
-  end
+  expect(page).to have_css('#book_bags_nav span', text: 'Book Bag')
 end
 
 Given("I empty the BookBag") do
@@ -217,6 +233,12 @@ end
 
 When("I view my bookmarks") do
 	visit '/bookmarks'
+end
+
+When('I click the login link inside the bookmark email modal') do
+  within("div.bookmarks-email-require-login") do
+    click_link("Sign in to email items or save them to Book Bag")
+  end
 end
 
 Then("I disable ajax activity completion") do
@@ -351,5 +373,8 @@ Then("I clear transactions") do
 end
 
 Then("I did not catch any javascript errors") do
-  expect(page).to have_css('#js_error_report', visible: false, text: /^0$/)
+  unless page.has_css?('#js_error_report', visible: false, text: /^0$/)
+    report = page.find('#js_error_report', visible: false)
+    raise "Caught #{report.text(:all)} javascript error(s): #{report['data-errors']}"
+  end
 end

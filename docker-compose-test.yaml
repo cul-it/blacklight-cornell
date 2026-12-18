@@ -1,7 +1,9 @@
 services:
   webapp:
     tty: true
-    image: container-discovery-test:latest
+    # Jenkins sets TEST_ID per build so concurrent builds don't overwrite each
+    # other's image; local runs (no TEST_ID) keep using :latest.
+    image: container-discovery-test:${TEST_ID:-latest}
     build:
       context: .
       dockerfile: docker/trixie/Dockerfile
