@@ -1,9 +1,9 @@
 GIT
   remote: https://github.com/cul-it/blacklight-cornell-requests
-  revision: f90e639eff6e284751ac8672e23e29b299587978
-  tag: v5.6
+  revision: 1a79c668dda1a21f27e83e0d4fd75e6ba477e5f0
+  tag: v5.6.1
   specs:
-    blacklight_cornell_requests (5.6)
+    blacklight_cornell_requests (5.6.1)
       blacklight (~> 8.0)
       dotenv
       dotenv-deployment
@@ -27,10 +27,10 @@ GIT
 
 GIT
   remote: https://github.com/cul-it/cul-my-account
-  revision: cbd8e9fd032b66583e17c52b3f97ba8f1aba8c69
-  branch: dev
+  revision: e1e2c07f677057c5d516e157559f944a3ed76f17
+  tag: v2.6.5
   specs:
-    my_account (2.6.4)
+    my_account (2.6.5)
       blacklight (>= 7.0, < 9.0)
       cul-folio-edge (> 3.3)
       haml
