@@ -26,7 +26,7 @@
 #   - "citizenship"
 #   - "education"
 #   - "pseudonyms"
-# Author-Title headings work the same way, but only on their browse page
+# Author-Title headings work the same way as Author and Subject headings
 # ? "Beethoven, Ludwig van, 1770-1827. | Symphonies, no. 9, op. 125, D minor"
 # : ~
 # To hide Wikidata on one catalog item, use its catalog id
