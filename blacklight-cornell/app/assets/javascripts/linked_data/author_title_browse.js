@@ -3,11 +3,14 @@
 function AuthorTitleBrowse() {
   const locConnector = LOCConnector();
   const bamwowHelper = BamwowHelper();
-  // TODO: Add ability to exclude excludeEntities.yml?
+  const ldExcluder = LDExcluder();
 
   async function renderLinkedData() {
     let wikidata = {};
     try {
+      // Skip fetching if excluded in excludeEntities.yml
+      if (!ldExcluder.entityIsNotExcluded) return;
+
       // Query Library of Congress for localName that can be used to fetch Wikidata results
       const headingAttr = $('#author-title-heading').data('heading');
       const locQuery = parseHeadingAttr(headingAttr);
@@ -15,7 +18,7 @@ function AuthorTitleBrowse() {
 
       if (localName) {
         // If LOC name found for heading, query Wikidata for additional data to display
-        wikidata = await bamwowHelper.getWikidata(localName);
+        wikidata = ldExcluder.omitExcludedProperties(await bamwowHelper.getWikidata(localName));
       }
     } catch(err) {
       console.log(err);

@@ -2,8 +2,10 @@
   encoded_heading = (@heading_document['heading']).gsub('&', '%26').gsub('"', "'")
   bio_data = @heading_document['rda_json'].present? ? JSON.parse(@heading_document['rda_json']) : {}
 	display_info_details = bio_data.present? || @heading_document['notes'].present?
+  exclusions = check_permissions(@heading_document['heading'].delete_prefix('"').delete_suffix('"'))
 %>
 
+<input id='exclusions' type='hidden' value="<%= exclusions.to_json %>" />
 <div id='author-title-heading' class='row info-row mb-4 mt-4' data-heading="<%=encoded_heading%>" >
   <div id='left-container' class='col-sm-8'>
 		<%= render 'bio_info', heading_type: 'authortitle', bio_data: bio_data do %>
