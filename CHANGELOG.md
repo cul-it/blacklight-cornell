@@ -1,5 +1,62 @@
 # Changelog
 
+## 2026-12-18 - Sprint release (dev -> main)
+<!-- changelog-release-pr: #2603 -->
+
+### 🐛 Bug Fixes
+
+- Fix search result counters so page 2 starts at 21 instead of 41 ([DACCESS-1028](https://culibrary.atlassian.net/browse/DACCESS-1028)) (#2557)
+- Fix Docker Scout vulnerabilities and pin json below 3.0 so the app starts in production ([DACCESS-932](https://culibrary.atlassian.net/browse/DACCESS-932), [DACCESS-1040](https://culibrary.atlassian.net/browse/DACCESS-1040)) (#2568)
+- Resolve 500 error after successfully emailing records from the Book Bag ([DACCESS-1070](https://culibrary.atlassian.net/browse/DACCESS-1070)) (#2581)
+- Resolve failing email specs by choosing the login check per request ([DACCESS-1089](https://culibrary.atlassian.net/browse/DACCESS-1089)) (#2588)
+- Fix empty list in online links and improve link and status styling in the Availability box ([DACCESS-1086](https://culibrary.atlassian.net/browse/DACCESS-1086), [DACCESS-962](https://culibrary.atlassian.net/browse/DACCESS-962)) (#2590)
+- Fix virtual shelf loading when opening items from Selected Items or Book Bag ([DACCESS-1041](https://culibrary.atlassian.net/browse/DACCESS-1041)) (#2598)
+- Fix broken email button on the Selected Items page ([DACCESS-1076](https://culibrary.atlassian.net/browse/DACCESS-1076)) (#2599)
+- Fix virtual browse updating when a different call number is selected on item records ([DACCESS-877](https://culibrary.atlassian.net/browse/DACCESS-877)) (#2596)
+- Show Previous/Next links on item pages opened in a new tab from search results ([DACCESS-1094](https://culibrary.atlassian.net/browse/DACCESS-1094)) (#2597)
+- Remove Cancel links and clean up email and bookmark modals ([DACCESS-1078](https://culibrary.atlassian.net/browse/DACCESS-1078)) (#2600)
+
+### 🚀 Features
+
+- Replace Source Sans Pro with the system font stack for better diacritics display and faster loading ([DACCESS-1038](https://culibrary.atlassian.net/browse/DACCESS-1038)) (#2558)
+- Adjust font sizes across the catalog for the system font change and soften home page wording ([DACCESS-1038](https://culibrary.atlassian.net/browse/DACCESS-1038)) (#2564)
+- Show a helpful contact-us message in the Availability box when a record has no holdings ([DACCESS-1013](https://culibrary.atlassian.net/browse/DACCESS-1013)) (#2574)
+- Add a Cornell-branded signature to record emails and clean up the email template and previews ([DACCESS-844](https://culibrary.atlassian.net/browse/DACCESS-844)) (#2569)
+- Clean up base styles with consistent highlight boxes and remove the unneeded top link ([DACCESS-982](https://culibrary.atlassian.net/browse/DACCESS-982)) (#2586)
+- Add language attributes to non-English record titles for screen readers ([DACCESS-964](https://culibrary.atlassian.net/browse/DACCESS-964)) (#2579)
+- Prevent duplicate ArchivesSpace links from appearing as Finding Aid links ([DACCESS-1013](https://culibrary.atlassian.net/browse/DACCESS-1013)) (#2580)
+- Allow hiding Wikidata on specific Author-Title browse pages and catalog items ([DACCESS-23](https://culibrary.atlassian.net/browse/DACCESS-23)) (#2602)
+
+### 🧰 Maintenance
+
+- Update bump of dependencies, rolling 15 Dependabot updates (Rails 8.1.4.1, nokogiri, omniauth and others) into one ([DACCESS-1040](https://culibrary.atlassian.net/browse/DACCESS-1040)) (#2566)
+- Add git back to development images so git-sourced gems can be updated in dev containers (#2573)
+- Remove unnecessary gems, upgrade sprockets to v4, dotenv and puma ([DACCESS-1020](https://culibrary.atlassian.net/browse/DACCESS-1020)) (#2567)
+- Remove unused capybara-email gem ([DACCESS-1020](https://culibrary.atlassian.net/browse/DACCESS-1020)) (#2578)
+- Address Ruby 3.4 frozen string literal warnings ([DACCESS-987](https://culibrary.atlassian.net/browse/DACCESS-987)) (#2577)
+- Remove obsolete SerialsSolutions erm_data update functionality ([DACCESS-605](https://culibrary.atlassian.net/browse/DACCESS-605)) (#2575)
+- Upgrade Ruby to 4.0.10 (#2582)
+- Remove the unmaintained spreewald gem from Cucumber tests ([DACCESS-1073](https://culibrary.atlassian.net/browse/DACCESS-1073)) (#2584)
+- Rewrite CoffeeScript in plain JavaScript and fix related tests ([DACCESS-966](https://culibrary.atlassian.net/browse/DACCESS-966)) (#2587)
+- Point test environment to S3 and new test Solr indexes, and clean up unused Solr config ([DACCESS-697](https://culibrary.atlassian.net/browse/DACCESS-697)) (#2591)
+- Resolve SimpleCov deprecation warnings in test output ([DACCESS-1091](https://culibrary.atlassian.net/browse/DACCESS-1091)) (#2594)
+- Enable Rails strong parameters to prevent unpermitted mass assignment ([DACCESS-738](https://culibrary.atlassian.net/browse/DACCESS-738)) (#2595)
+- Clean up stylesheets and remove old logos; fix email modal field widths ([DACCESS-982](https://culibrary.atlassian.net/browse/DACCESS-982), [DACCESS-1100](https://culibrary.atlassian.net/browse/DACCESS-1100)) (#2593)
+- Update blacklight_cornell_requests and my_account gem versions (#2605)
+
+### 🦮 Accessibility
+
+- Add a screen-reader label to the search logic info icon ([DACCESS-1079](https://culibrary.atlassian.net/browse/DACCESS-1079)) (#2589)
+- Refactor Aeon request views to use shared Rails assets and improve wording ([DACCESS-971](https://culibrary.atlassian.net/browse/DACCESS-971), [DACCESS-1056](https://culibrary.atlassian.net/browse/DACCESS-1056)) (#2585)
+
+
+### Needs Review
+- 🧰 Maintenance Update changelog workflow to create one release-notes PR per sprint and skip Jenkins tests for changelog-only changes ([DACCESS-952](https://culibrary.atlassian.net/browse/DACCESS-952)) (#2559) — _Type of Change not visible (body truncated); inferred as Maintenance_
+- 🧰 Maintenance Render the linked data acknowledgement only when data exists and fix bottom margins on browse info pages ([DACCESS-609](https://culibrary.atlassian.net/browse/DACCESS-609)) (#2356) — _No PR template; category inferred as Maintenance (could be a bug fix)_
+- 🧰 Maintenance Remove Captcha code and the custom email form view in favor of Blacklight defaults ([DACCESS-1071](https://culibrary.atlassian.net/browse/DACCESS-1071)) (#2583) — _Type of Change not visible (body truncated); inferred as Maintenance_
+- 🧰 Maintenance Fix flaky tests by using saved responses for external services and stabilizing Selenium ([DACCESS-913](https://culibrary.atlassian.net/browse/DACCESS-913)) (#2576) — _Type of Change and Jira ticket not visible (body truncated); inferred as Maintenance_
+- 🧰 Maintenance Remove unused VCR gem and share Solr retry logic with RSpec tests ([DACCESS-1090](https://culibrary.atlassian.net/browse/DACCESS-1090)) (#2592) — _Type of Change not visible (body truncated); inferred as Maintenance_
+
 ## 2026-11-19 - Sprint release (dev -> main)
 
 ### 🧰 Maintenance
