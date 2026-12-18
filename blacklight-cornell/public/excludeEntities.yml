@@ -26,4 +26,16 @@
 #   - "citizenship"
 #   - "education"
 #   - "pseudonyms"
-# NOTE: The strings in this file must exactly match the heading field in the browse indices to work
+# Author-Title headings work the same way, but only on their browse page
+# ? "Beethoven, Ludwig van, 1770-1827. | Symphonies, no. 9, op. 125, D minor"
+# : ~
+# To hide Wikidata on one catalog item, use its catalog id
+# ? "2174743"
+# : ~
+# Properties for Author-Title headings and catalog ids: codes, createdFor, date, locationLabel, opus,
+# dedicatedLabel, commissionedByLabel, tonalityLabel, librettistLabel, instrumentationLabel
+# NOTE: Headings in this file must exactly match the heading field in the browse indices to work
+
+? "2174743"
+:
+  - "opus"

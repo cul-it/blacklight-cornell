@@ -3,11 +3,14 @@
 function Work() {
   const locConnector = LOCConnector();
   const bamwowHelper = BamwowHelper();
-  // TODO: Add ability to exclude excludeEntities.yml?
+  const ldExcluder = LDExcluder();
 
   // Fetch and display music data from wikidata if only one author title facet
   async function renderLinkedData() {
     try {
+      // Skip fetching if excluded in excludeEntities.yml
+      if (!ldExcluder.entityIsNotExcluded) return;
+
       // Data from html attributes
       const headingAttr = $('#work').data('heading');
       const headings = parseHeadingAttr(headingAttr);
@@ -57,7 +60,7 @@ function Work() {
     const localName = await locConnector.getLocalName(heading, 'NameTitle');
     if (localName) {
       // If LOC name found for heading, query Wikidata for additional data to display
-      const wikidata = await bamwowHelper.getWikidata(localName);
+      const wikidata = ldExcluder.omitExcludedProperties(await bamwowHelper.getWikidata(localName));
       renderWikidata(wikidata);
     }
   };
