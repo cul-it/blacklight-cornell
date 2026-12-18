@@ -18,7 +18,7 @@ RSpec.describe 'Bookmarks endpoints', type: :request do
   it 'renders the selected item limit view' do
     get '/bookmarks/show_selected_item_limit_bookmarks'
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include('Too many bookmarks')
+    expect(response.body).to include('Maximum Selected Items')
   end
 
   it 'initiates the book bag login flow' do
