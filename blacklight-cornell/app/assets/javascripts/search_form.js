@@ -60,8 +60,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 advancedSearchLinkParams.set("q_row[]", searchField.value.trim()); // Append q_row
             }
 
-            // Update link href to use the /edit path
-            advancedSearchLink.href = `/edit?${advancedSearchLinkParams.toString()}`;
+            // Update link href to use the /advanced path
+            advancedSearchLink.href = `/advanced?${advancedSearchLinkParams.toString()}`;
         };
 
         formFields.forEach((field) => {

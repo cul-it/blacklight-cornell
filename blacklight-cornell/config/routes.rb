@@ -67,8 +67,6 @@ BlacklightCornell::Application.routes.draw do
   #  Do: get "controller#action"
 
   get "catalog/email" => "catalog#email", :as => "catalog_email", :via => :post
-  get "catalog/afemail/:id" => "catalog#afemail", :as => "catalog_afemail"
-  # get 'logins' => 'catalog#logins', :as => 'catalog_logins'
   get "credits" => "catalog#credits", :as => "catalog_credits"
 
   get "/number/:id", to: "catalog#worldcat_number", as: "number_search"
@@ -102,7 +100,7 @@ BlacklightCornell::Application.routes.draw do
   get "/digitalcollections/searchdigreg/" => "digitalcollections#searchdigreg", :as => "digitalcollections_searchdigreg"
 
   get "/advanced", :to => "advanced_search#index", :as => "advanced_search_index"
-  get "/edit", :to => "advanced_search#edit", :as => "advanced_search_edit"
+  get "/edit", to: redirect(path: "/advanced")
 
   # Virtual callnumber browse (ajax calls from the item view page)
   # These include a xhr constraint to return 404 if X-Requested-With header isn't present, preventing basic bots from crawling

@@ -747,10 +747,6 @@ class CatalogController < ApplicationController
     config.spell_check_max = false
   end
 
-  def afemail
-    @id = params[:id]
-  end
-
   #TODO: Cleanout all the unused logins logic: https://culibrary.atlassian.net/browse/DACCESS-765
   def logins
     # simplecov:disable

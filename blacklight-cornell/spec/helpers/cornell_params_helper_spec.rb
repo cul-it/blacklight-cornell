@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-describe BrowseHelper do
+describe CornellParamsHelper do
   let(:blacklight_config) { CatalogController.blacklight_config }
 
   describe '#convert_to_advanced_params' do
@@ -27,6 +27,29 @@ describe BrowseHelper do
         expected_params = { q_row: ['test query'], search_field_row: ['title'], op_row: ['begins_with'] }
         expect(helper.convert_to_advanced_params(params)).to eq(expected_params)
       end
+
+    context 'with ActionController::Parameters' do
+      it 'keeps facet and range params and drops unrelated params' do
+        params = ActionController::Parameters.new(
+          q: 'test query',
+          search_field: 'title',
+          f: { format: ['Book'] },
+          f_inclusive: { language_facet: ['English', 'French'] },
+          range: { pub_date_facet: { begin: '1900', end: '2000' } },
+          controller: 'catalog',
+          action: 'index',
+          page: '2'
+        )
+        expected_params = {
+          f: { format: ['Book'] },
+          f_inclusive: { language_facet: ['English', 'French'] },
+          range: { pub_date_facet: { begin: '1900', end: '2000' } },
+          q_row: ['test query'],
+          search_field_row: ['title']
+        }.with_indifferent_access
+        expect(helper.convert_to_advanced_params(params)).to eq(expected_params)
+      end
+    end
     end
 
     context 'bento search' do

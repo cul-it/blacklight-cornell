@@ -5,35 +5,19 @@ class AdvancedSearchController < ApplicationController
 
   delegate :blacklight_config, to: :default_catalog_controller
 
-  before_action :set_facets, only: [:edit, :index]
-  after_action :reset_facets, only: [:edit, :index]
+  before_action :set_facets, only: [:index]
+  after_action :reset_facets, only: [:index]
 
   if ENV["SAML_IDP_TARGET_URL"]
     prepend_before_action :set_return_path
   end
 
-  def edit
-    params[:q_row].each { |q| q.gsub!('%26', '&') } if params[:q_row].is_a?(Array)
-
-    respond_to :html
-  end
-
   def index
     Appsignal.increment_counter("adv_search_index", 1)
 
-    unless params["q"].nil?
-      @query = params["q"]
-      @query.slice! "doi:"
-
-      if session[:search].nil?
-        session[:search] = {}
-      end
-
-      session[:search][:q] = @query
-      session[:search][:search_field] = "all_fields"
-      session[:search][:controller] = "search"
-      session[:search][:action] = "index"
-    end
+    # Strip "doi:" from simple search queries, matching bento search.
+    # TODO: Is this actually necessary? It removes "doi:" from any part of the query
+    params["q"].slice!("doi:") if params["q"].is_a?(String)
 
     respond_to :html
   end
@@ -44,8 +28,6 @@ class AdvancedSearchController < ApplicationController
 
     session[:cuwebauth_return_path] = if (params["id"].present? && params["id"].include?("|"))
                                         "/bookmarks"
-                                      elsif (params["id"].present? && op.include?("email"))
-                                        "/catalog/afemail/#{params[:id]}"
                                       elsif (params["id"].present? && op.include?("unapi"))
                                         refp
                                       else
@@ -79,14 +61,5 @@ class AdvancedSearchController < ApplicationController
 
   def advanced_facet_fields
     @advanced_facet_fields ||= blacklight_config.facet_fields.select { |_k, config| config.include_in_advanced_search }
-  end
-
-  # Overrides the Blacklight::Catalog provided #search_action_url.
-  # Defaults to using action from params to be able to prefill form values from params during edit
-  # TODO: Remove this override when /advanced and /edit are consolidated: DACCESS-692
-  def search_action_url options = {}
-    options = options.to_h if options.is_a? Blacklight::SearchState
-    action = params['action'] || 'index'
-    url_for(options.reverse_merge(action:))
   end
 end

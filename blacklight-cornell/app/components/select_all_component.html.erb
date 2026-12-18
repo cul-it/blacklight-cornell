@@ -9,7 +9,7 @@
   </div>
 <% else %>
   <div class="checkbox select_all">
-    <%= link_to '/bookmarks/show_selected_item_limit_bookmarks', {:name => 'Limit', data: { blacklight_modal: "trigger" }, :class => "lightboxLink btn btn-outline-secondary selected-item-limit"}  do %>
+    <%= link_to '/bookmarks/show_selected_item_limit_bookmarks', {:name => 'Limit', data: { blacklight_modal: "trigger" }, :class => "btn btn-outline-secondary selected-item-limit"}  do %>
       <%= "Maximum selected items: #{BookBagsController::MAX_BOOKBAGS_COUNT}" %>
     <% end %>
   </div>

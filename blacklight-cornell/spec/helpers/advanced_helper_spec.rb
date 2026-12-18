@@ -76,12 +76,37 @@ RSpec.describe AdvancedHelper, type: :helper do
         boolean_row: { '1' => 'OR', '2' => 'AND', '3' => 'NOT' },
         search_field_row: ['author', 'title', 'subject', 'series'],
         controller: 'advanced_search',
-        action: 'edit',
+        action: 'index',
         advanced_query: 'yes',
       }
     }
 
     context 'valid params' do
+      it 'returns an empty array when there are no query params' do
+        expect(helper.params_to_form_values({})).to eq([])
+      end
+
+      context 'simple search params (q, search_field)' do
+        it 'builds a single row from q and search_field' do
+          expect(helper.params_to_form_values({ q: 'Severus', search_field: 'title' })).to eq([
+            { q: 'Severus', op: 'AND', search_field: 'title' }
+          ])
+        end
+
+        it 'defaults search_field to "all_fields"' do
+          expect(helper.params_to_form_values({ q: 'Severus' })).to eq([
+            { q: 'Severus', op: 'AND', search_field: 'all_fields' }
+          ])
+        end
+
+        it 'uses q_row and search_field_row over q and search_field when both are present' do
+          expect(helper.params_to_form_values({ q: 'Severus', search_field: 'title',
+                                                q_row: ['Lily'], search_field_row: ['author'] })).to eq([
+            { q: 'Lily', op: 'AND', search_field: 'author' }
+          ])
+        end
+      end
+
       it 'returns an array of hashes' do
         expect(helper.params_to_form_values(params)).to eq([
           { q: 'Severus', op: 'AND', search_field: 'author' },
@@ -99,7 +124,7 @@ RSpec.describe AdvancedHelper, type: :helper do
             boolean_row: { '1' => 'OR' },
             search_field_row: ['title'],
             controller: 'advanced_search',
-            action: 'edit',
+            action: 'index',
             advanced_query: 'yes',
           }
         }

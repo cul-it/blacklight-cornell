@@ -535,7 +535,7 @@ module DisplayHelper
         search = heading['search2'].present? ? heading['search2'] : heading['search1']
 
         link_to(t('blacklight.related_auth.author'),
-          browse_info_path(authq: search.gsub("&", "%26"),
+          browse_info_path(authq: search,
                            bib: document.id,
                            browse_type: 'Author',
                            headingtype: type),
@@ -843,6 +843,7 @@ module DisplayHelper
   # switch to determine if a view is part of the main catalog and should get the header
   # ----------------------------------------------------------------------------
   def part_of_catalog?
+    # TODO: this matches if any part of the url includes "request", incl. /databases/searchdb?q=research+request
     if params[:controller] == 'catalog' || params[:controller] == 'bookmarks' ||
       request.original_url.include?("request") || params[:controller] == 'search_history' ||
       params[:controller] == 'advanced_search' || params[:controller] == 'aeon' || params[:controller] == 'browse' ||
