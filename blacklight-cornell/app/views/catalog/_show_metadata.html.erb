@@ -6,10 +6,8 @@
   <%
     # With Blacklight 7, we can't access these using field_value. So get them all out of
     # the Solr doc right up front.
-    title_display = @document['title_display']#folio_title_link(@document['title_display'], @document['instance_id'])
-    title_vern_display = @document['title_vern_display'] # 10751949
-    subtitle_display = @document['subtitle_display']
-    subtitle_vern_display = @document['subtitle_vern_display'] # 10615953
+	@title = render_document_show_title(@document)
+	@subtitle = render_document_show_subtitle(@document)
     responsibility = @document['title_responsibility_display']
     url_access_json = @document['url_access_json']
     holdings_json = @document['holdings_json']
@@ -21,10 +19,6 @@
 
   <% # bookmark/folder functions -%>
   <div class="document-header">
-  <%
-    @title = the_vernaculator(title_display, title_vern_display)
-    @subtitle = the_vernaculator(subtitle_display, subtitle_vern_display)
-  %>
   <% if @title.present? %>
     <h2><%= @title %></h2>
   <% end %>
@@ -39,18 +33,25 @@
     <div class="col-md-4 order-md-last">
 	  <div class="availability card">
 	    <div class="card-header">
-	      Availability
+	      <h3 class="mb-0">Availability</h3>
 	    </div>
 	    <div class="card-block">
+			<% # DACCESS-1013: display a message if there are no holdings instead of an empty availability box %>
+		  	<% if holdings_json.blank? %>
+				<p class="mb-0">We have encountered an error. Please <a href="https://cornell.libwizard.com/f/feedback">contact us</a> for access to this resource.</p>
+		  	<% end %>
+
 		  <% url_findingaid_displays = [] %>
 		  <% if @document['url_findingaid_display'].present? %>
 			<% url_findingaid_displays = render_display_link :document => @document, :field => 'url_findingaid_display', :format => 'default' %>
 		    
-			<% # if item is in Aspace, then hide the static finding aids %>
-			<% # this logic can be removed once the data is cleaned up %>
+			<%# If item is in Aspace, then hide the static finding aid resolver links
+				The 856 field may have aspace urls - remove them as finding aid links because they will be rendered as a Request button
+			%>
 			<% pui_url = aspace_pui_url(@document) %>
 		    <% if pui_url.present? %>
 			  <% url_findingaid_displays = url_findingaid_displays.reject { |link| link.include?('resolver.library.cornell.edu/cgi-bin/EADresolver') } %>
+			  <% url_findingaid_displays = url_findingaid_displays.reject { |link| link.include?('archives.library.cornell.edu/repositories/') } %>
 		    <% end %>
 
 			<% if url_findingaid_displays.present? %>
@@ -189,8 +190,8 @@
 
                 <% end %>
                 <% end %>
-	         </ul>
 			 <% end %>
+	         </ul>
 	         <% end %>
 	        </div>
 	      <%end %>

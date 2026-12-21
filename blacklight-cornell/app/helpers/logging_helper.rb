@@ -1,5 +1,5 @@
 require 'pp'
-# :nocov:
+# simplecov:disable
   module LoggingHelper
     # ==========================================================================
     # temporarily set log level to debug, log message, then reset the log level
@@ -17,10 +17,10 @@ require 'pp'
     def log_debug_info(context, *info)
       original_level = Rails.logger.level
       Rails.logger.level = Logger::INFO
-      log_message = PP.pp(["ZZZ #{context}", info], "")
+      log_message = ["ZZZ #{context}", info].pretty_inspect
       Rails.logger.info(log_message)
     ensure
       Rails.logger.level = original_level
     end
   end
-# :nocov:
+# simplecov:enable

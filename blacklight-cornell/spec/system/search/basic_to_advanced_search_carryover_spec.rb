@@ -88,14 +88,14 @@ RSpec.describe 'Basic Search to Advanced Search Carryover', type: :system do
     expect(find('#q_row0').value).to eq('')
   end
 
-  it 'handles URI too large error gracefully' do
+  it 'carries over a long query to advanced search' do
     large_text = 'A' * 10_000
     visit root_path
     assert_text "Search..."
     fill_in 'q', with: large_text
     assert_text "Advanced Search"
     click_on "Advanced Search"
-    expect(page).to have_content("Request-URI Too Large")
+    expect(find('#q_row0').value).to eq(large_text)
   end
 
   it 'handles special characters in input text' do

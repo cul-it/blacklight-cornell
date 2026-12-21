@@ -1,0 +1,59 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=mao+tse+tung+untold&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "ss:28431455",
+          "title_tesim": [
+            "[Sketch Map of the French People's Revolutionary Struggle]\t"
+          ],
+          "collection_tesim": [
+            "Persuasive Cartography: The PJ Mode Collection"
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/023156fe-e202-4e83-9d44-cb9ae52dd24a_size0"
+          ],
+          "date_tesim": [
+            "1968",
+            "2024-04-25"
+          ]
+        },
+        {
+          "id": "ss:27501127",
+          "title_tesim": [
+            "[American Imperialists are always hostile to the Chinese people!]\t"
+          ],
+          "collection_tesim": [
+            "Persuasive Cartography: The PJ Mode Collection"
+          ],
+          "media_URL_size_0_tesim": [
+            "https://stor.artstor.org/stor/c0ed2b1f-8992-4cff-95c3-df7958dca558_size0"
+          ],
+          "date_tesim": [
+            "1965",
+            "2024-04-25"
+          ]
+        },
+        {
+          "id": "sea011b",
+          "title_tesim": [
+            "Voyage d'exploration en Indo-Chine : effectue pendant les annees 1866, 1867 et 1868, v.2"
+          ],
+          "creator_facet_tesim": [
+            "Garnier, Francis"
+          ],
+          "collection_tesim": [
+            "Southeast Asia Visions"
+          ],
+          "date_tesim": [
+            "1873"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 17
+      }
+    }
+  }
+}

@@ -71,9 +71,4 @@ class DatabasesController < ApplicationController
     @defaultRightsText = r[:default_rights_text]
     @column_names      = r[:columns]
   end
-
-
-  def erm_update
-     Databases.update
-  end
 end

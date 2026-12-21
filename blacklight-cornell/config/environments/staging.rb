@@ -74,6 +74,9 @@ BlacklightCornell::Application.configure do
   # Set host to be used by links generated in mailer templates.
   # config.action_mailer.default_url_options = { host: "catalog-stg.library.cornell.edu" }
 
+  # Set the asset host for mailer templates
+  config.action_mailer.asset_host = "https://catalog-stg.library.cornell.edu"
+
   # Specify outgoing SMTP server.
   config.action_mailer.smtp_settings = {
     address: ENV["SMTP_ADDRESS"],

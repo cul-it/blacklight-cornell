@@ -34,10 +34,9 @@ BlacklightCornell::Application.routes.draw do
     concerns [:exportable, :marc_viewable]
   end
 
-  #get 'bookmarks/email_login_required' => 'bookmarks#email_login_required'
   get "bookmarks/index" => "bookmarks#index"
-  get "bookmarks/show_email_login_required_bookmarks" => "bookmarks#show_email_login_required_bookmarks"
-  get "bookmarks/show_email_login_required_item/:id" => "bookmarks#show_email_login_required_item", :as => "email_require_login"
+  get "bookmarks/show_email_login_required_bookmarks" => "bookmarks#show_email_login_required_bookmarks", :as => "bookmarks_email_require_login" 
+  get "bookmarks/show_email_login_required_item/:id" => "bookmarks#show_email_login_required_item", :as => "email_require_login" #To-do: Update to catalog#show_email_login_required_item
   get "bookmarks/show_selected_item_limit_bookmarks" => "bookmarks#show_selected_item_limit_bookmarks"
   get "bookmarks/export" => "bookmarks#export"
   get "bookmarks/book_bags_login" => "bookmarks#bookmarks_book_bags_login", :as => "bookmarks_book_bags_login"
@@ -66,11 +65,6 @@ BlacklightCornell::Application.routes.draw do
   #If you want to expose your action to GET, use `get` in the router:
   #  Instead of: match "controller#action"
   #  Do: get "controller#action"
-
-  #ArgumentError: Invalid route name, already in use: 'catalog_email'
-  #You may have defined two routes with the same name using the `:as` option, or you may be overriding a route already defined by a resource with the same naming. For the latter, you can restrict the routes created with `resources` as explained here:
-  #post 'catalog/sms' => 'catalog#sms', :as => 'catalog_sms' # :via => :post
-  get "catalog/check_captcha" => "catalog#check_captcha", :as => "check_captcha"
 
   get "catalog/email" => "catalog#email", :as => "catalog_email", :via => :post
   get "catalog/afemail/:id" => "catalog#afemail", :as => "catalog_afemail"
@@ -103,7 +97,6 @@ BlacklightCornell::Application.routes.draw do
   get "/catalog/tou/:id/:providercode/:dbcode" => "catalog#tou", :as => "catalog_tou"
   get "/catalog/new_tou/:title_id/:id" => "catalog#new_tou", :as => "catalog_new_tou"
 
-  get "/databases/erm_update" => "databases#erm_update", :as => "erm_update"
   get "/search", :to => "search#index", :as => "search_index"
   get "/digitalcollections" => "digitalcollections#index", :as => "digitalcollections_index"
   get "/digitalcollections/searchdigreg/" => "digitalcollections#searchdigreg", :as => "digitalcollections_searchdigreg"
@@ -111,9 +104,8 @@ BlacklightCornell::Application.routes.draw do
   get "/advanced", :to => "advanced_search#index", :as => "advanced_search_index"
   get "/edit", :to => "advanced_search#edit", :as => "advanced_search_edit"
 
-  # Virtual callnumber browse
-  # first three are for ajax calls from the item view page
-  # added xhr constraint to return 404 if X-Requested-With header isn't present for some strange reason
+  # Virtual callnumber browse (ajax calls from the item view page)
+  # These include a xhr constraint to return 404 if X-Requested-With header isn't present, preventing basic bots from crawling
   get "/get_previous" => "catalog#previous_callnumber", as: "get_previous", constraints: lambda { |req| req.xhr? && req.format == :js }
   get "/get_next" => "catalog#next_callnumber", as: "get_next", constraints: lambda { |req| req.xhr? && req.format == :js }
   get "/get_carousel" => "catalog#build_carousel", as: "get_carousel", constraints: lambda { |req| req.xhr? && req.format == :js }

@@ -30,14 +30,17 @@ Feature: Results list
 
   @all_results_list
   @next
-  Scenario: Search with results
+  Scenario: Search with results and navigate paginated results
     Given I am on the home page
     When I fill in the search box with 'the'
     And I press 'search'
     Then I should get results
     And I should see the text 'Request from Libraries Worldwide'
+    And the 'per_page' select list should default to '20 per page'
+    And I should see the text '1.'
     Then click on first link "Next »"
     Then I should get results
+    And I should see the text '21.'
 
   Scenario: Search with special characters
     Given I view the search results list for 'the /'

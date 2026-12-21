@@ -11,9 +11,9 @@ if ENV['REDIS_SESSION_HOST'] && ((ENV['RAILS_ENV'] == 'production') or (ENV['RAI
   BlacklightCornell::Application.config.session_store :redis_session_store,
   key: '_blacklightcornell_session',
   on_redis_down: ->(e, env, sid) {
-    # :nocov:
+    # simplecov:disable
       Rails.logger.error("Error: #{Time.now} : #{e} could not connect to redis.")
-    # :nocov:
+    # simplecov:enable
     Appsignal.send_error(e)
   },
   redis: {

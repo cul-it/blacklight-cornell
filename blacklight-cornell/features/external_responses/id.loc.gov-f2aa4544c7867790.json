@@ -1,0 +1,9 @@
+{
+  "key": "GET https://id.loc.gov/authorities/names/suggest?q=Cappiello%2C%20Katie%2C%20Now%20that%20we're%20men&rdftype=NameTitle&count=1",
+  "response": [
+    "Cappiello, Katie, Now that we're men",
+    [],
+    [],
+    []
+  ]
+}

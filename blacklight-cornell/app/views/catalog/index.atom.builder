@@ -1,7 +1,8 @@
 # this is the atom builder for catalog.atom
-#require 'base64'
-
 xml.instruct!(:xml, :encoding => "UTF-8")
+
+# Optional export format (e.g. marcxml) to embed in each entry's <content>
+content_format = params[:content_format].to_s.presence
 
 xml.feed("xmlns" => "http://www.w3.org/2005/Atom",
          "xmlns:opensearch"=>"http://a9.com/-/spec/opensearch/1.1/") do
@@ -10,11 +11,11 @@ xml.feed("xmlns" => "http://www.w3.org/2005/Atom",
   # an author is required, so we'll just use the app name
   xml.author { xml.name application_name }
 
-  xml.link    "rel" => "self", "href" => url_for(params.merge(:only_path => false))
-  xml.link    "rel" => "alternate", "href" => url_for(params.merge(:only_path => false, :format => "html")), "type" => "text/html"
-  xml.id      url_for(params.merge(:only_path => false, :format => "html", :content_format => nil, "type" => "text/html"))
+  xml.link    "rel" => "self", "href" => url_for(search_state.to_h.merge(:only_path => false, :content_format => content_format))
+  xml.link    "rel" => "alternate", "href" => url_for(search_state.to_h.merge(:only_path => false, :format => "html")), "type" => "text/html"
+  xml.id      url_for(search_state.to_h.merge(:only_path => false, :format => "html", :content_format => nil, "type" => "text/html"))
   xml.link( "rel" => "first",
-            "href" => url_for(params.merge(:only_path => false, :page => "1")))
+            "href" => url_for(search_state.to_h.merge(:only_path => false, :page => "1", :content_format => content_format)))
 
   xml.link( "rel" => "search",
             "type" => "application/opensearchdescription+xml",
@@ -39,13 +40,13 @@ xml.feed("xmlns" => "http://www.w3.org/2005/Atom",
         xml.author { xml.name(doc.to_semantic_values[:author][0]) }
       end
       #If they asked for a format, give it to them.
-      if (params["content_format"] &&
-          doc.export_formats[params["content_format"].to_sym])
+      if (content_format &&
+          doc.export_formats[content_format.to_sym])
 
-          type = doc.export_formats[params["content_format"].to_sym][:content_type]
- 
+          type = doc.export_formats[content_format.to_sym][:content_type]
+
           xml.content :type => type do |content_element|
-            data = dl.export_as(params["content_format"])
+            data = dl.export_as(content_format)
 
             # encode properly. See:
             # http://tools.ietf.org/html/rfc4287#section-4.1.3.3

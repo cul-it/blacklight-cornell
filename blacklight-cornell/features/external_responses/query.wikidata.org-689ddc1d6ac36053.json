@@ -1,0 +1,33 @@
+{
+  "key": "GET https://query.wikidata.org/sparql?query=SELECT%20%3Fentity%20%3Fcodeval%20%3Fcatalog%20%3FcatalogLabel%20%3Fmusic_created_for%20%3Fmusic_created_forLabel%20%3Fcreated_for_loc%20%20%3Fdate%20%3Flocation%20%3FlocationLabel%20%3Fopus%20%3Fdedicated%20%3FdedicatedLabel%20%3FcommissionedBy%20%3FcommissionedByLabel%20%20%3Ftonality%20%3FtonalityLabel%20%3Flibrettist%20%3FlibrettistLabel%20%3Finstrumentation%20%3FinstrumentationLabel%20%20WHERE%20%7B%20%20%3Fentity%20wdt%3AP244%20%22n2014039332%22.%20%20OPTIONAL%20%7B%20%3Fentity%20p%3AP528%20%3Fcode.%20%3Fcode%20ps%3AP528%20%3Fcodeval.%20%3Fcode%20pq%3AP972%20%3Fcatalog.%20%7D%20%20OPTIONAL%20%7B%20%3Fentity%20wdt%3AP9899%20%3Fmusic_created_for.%20%3Fmusic_created_for%20wdt%3AP244%20%3Fcreated_for_loc.%20%7D%20%20OPTIONAL%20%7B%20%3Fentity%20wdt%3AP1191%20%3Fdate.%20%7D%20%20OPTIONAL%20%7B%20%3Fentity%20wdt%3AP4647%20%3Flocation.%20%7D%20%20OPTIONAL%20%7B%20%3Fentity%20wdt%3AP10855%20%3Fopus.%20%7D%20%20OPTIONAL%20%7B%20%3Fentity%20wdt%3AP825%20%3Fdedicated%20.%20%7D%20%20OPTIONAL%20%7B%20%3Fentity%20wdt%3AP88%20%3FcommissionedBy.%20%7D%20%20OPTIONAL%20%7B%20%3Fentity%20wdt%3AP826%20%3Ftonality.%20%7D%20%20OPTIONAL%20%7B%20%3Fentity%20wdt%3AP87%20%3Flibrettist.%20%7D%20%20OPTIONAL%20%7B%20%3Fentity%20wdt%3AP870%20%3Finstrumentation.%20%7D%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22%5BAUTO_LANGUAGE%5D%2Cen%22.%20%7D%20%20%7D",
+  "response": {
+    "head": {
+      "vars": [
+        "entity",
+        "codeval",
+        "catalog",
+        "catalogLabel",
+        "music_created_for",
+        "music_created_forLabel",
+        "created_for_loc",
+        "date",
+        "location",
+        "locationLabel",
+        "opus",
+        "dedicated",
+        "dedicatedLabel",
+        "commissionedBy",
+        "commissionedByLabel",
+        "tonality",
+        "tonalityLabel",
+        "librettist",
+        "librettistLabel",
+        "instrumentation",
+        "instrumentationLabel"
+      ]
+    },
+    "results": {
+      "bindings": []
+    }
+  }
+}

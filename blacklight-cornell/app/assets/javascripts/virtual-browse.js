@@ -324,6 +324,7 @@ var  carouselActions = {
       $.ajax({
         url : "/get_carousel?callnum=" + callnumber,
         type: 'GET',
+        headers: { Accept: 'text/javascript' },
         data: remote,
         complete: function(xhr, status) {
             setTimeout(function(){ $('#vb-time-indicator').hide(); }, 3000);

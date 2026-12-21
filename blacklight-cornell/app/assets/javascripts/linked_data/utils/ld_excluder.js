@@ -37,8 +37,14 @@ function LDExcluder() {
     return exclusionHash;
   };
 
+  // Remove the fields listed in the yaml file
+  function omitExcludedProperties(data) {
+    return Object.fromEntries(Object.entries(data).filter(([prop]) => !isPropertyExcluded(prop)));
+  };
+
   return {
     entityIsNotExcluded,
     isPropertyExcluded,
+    omitExcludedProperties,
   }
 }

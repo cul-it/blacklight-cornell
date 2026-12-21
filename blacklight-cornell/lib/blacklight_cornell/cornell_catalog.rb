@@ -29,10 +29,6 @@ module BlacklightCornell::CornellCatalog extend Blacklight::Catalog
     if (op.include?('get_next') || op.include?('get_previous')) && !session[:cuwebauth_return_path].blank?
       op = session[:cuwebauth_return_path]
     end
-    op.dup.sub!('/range_limit','')
-
-    refp = ""
-    refp.sub!('/range_limit','') unless refp.nil?
 
     session[:cuwebauth_return_path] =
       if (params['id'].present? && params['id'].include?('|'))
@@ -42,9 +38,9 @@ module BlacklightCornell::CornellCatalog extend Blacklight::Catalog
       elsif (params['id'].present? && op.include?('email'))
         "/catalog/#{params[:id]}"
       elsif (params['id'].present? && op.include?('unapi'))
-        refp
+        ""
       elsif (op.include?('/range_limit'))
-        path = op.sub('/range_limit', '')
+        op.sub('/range_limit', '')
       else
         op
       end
@@ -61,6 +57,7 @@ module BlacklightCornell::CornellCatalog extend Blacklight::Catalog
     helper_method :search_action_url, :search_action_path, :search_facet_url, :display_helper
     before_action :search_session, :history_session
     before_action :delete_or_assign_search_session_params, :only => :index
+    before_action :use_search_position_cookie, only: :show
     # before_action :add_cjk_params_logic
     after_action :set_additional_search_session_values, :only=>:index
     rescue_from Blacklight::Exceptions::RecordNotFound, :with => :record_not_found_error
@@ -97,8 +94,8 @@ module BlacklightCornell::CornellCatalog extend Blacklight::Catalog
       session["search_limit_exceeded"] = true
     end
     # @bookmarks = current_or_guest_user.bookmarks
-    extra_head_content << view_context.auto_discovery_link_tag(:rss, url_for(params.to_unsafe_h.merge(:format => 'rss')), :title => t('blacklight.search.rss_feed') )
-    extra_head_content << view_context.auto_discovery_link_tag(:atom, url_for(params.to_unsafe_h.merge(:format => 'atom')), :title => t('blacklight.search.atom_feed') )
+    extra_head_content << view_context.auto_discovery_link_tag(:rss, url_for(search_state.to_h.merge(:format => 'rss')), :title => t('blacklight.search.rss_feed') )
+    extra_head_content << view_context.auto_discovery_link_tag(:atom, url_for(search_state.to_h.merge(:format => 'atom')), :title => t('blacklight.search.atom_feed') )
 
     search_session[:per_page] = params[:per_page]
 
@@ -233,22 +230,12 @@ module BlacklightCornell::CornellCatalog extend Blacklight::Catalog
 
   # Email Action (this will render the appropriate view on GET requests and process the form and send the email on POST requests)
   def email_action documents
-    mail = RecordMailer.email_record(documents, { to: params[:to], message: params[:message], :callnumber => params[:callnumber], :status => params[:itemStatus] }, url_options, params)
+    mail = RecordMailer.email_record(documents, { to: params[:to], message: params[:message] }, url_options)
     if mail.respond_to? :deliver_now
       mail.deliver_now
     else
       mail.deliver
     end
-  end
-
-  def validate_email_params
-    if params[:to].blank?
-      flash.now[:error] = I18n.t('blacklight.email.errors.to.blank')
-    elsif !params[:to].match(Blacklight::Engine.config.blacklight.email_regexp)
-      flash.now[:error] = I18n.t('blacklight.email.errors.to.invalid', to: params[:to])
-    end
-
-    flash[:error].blank?
   end
 
   def worldcat_number
@@ -319,6 +306,22 @@ protected
     end
   end
 
+  # Saves the item's position in the search results to the session, as Blacklight's #track does,
+  # when the item was opened without going through #track (e.g. in a new tab).
+  # The cookie is set in search_position.js.
+  def use_search_position_cookie
+    return if cookies[:search_position].blank?
+
+    position = Rack::Utils.parse_query(cookies[:search_position])
+    return unless position['document_id'] == params[:id]
+
+    search_session['counter'] = position['counter']
+    search_session['id'] = position['search_id']
+    search_session['per_page'] = position['per_page']
+    search_session['document_id'] = position['document_id']
+    cookies.delete(:search_position)
+  end
+
   # sets some additional search metadata so that the show view can display it.
   def set_additional_search_session_values
     unless @response.nil?
@@ -342,16 +345,8 @@ protected
   # remove the range params and redirect to a new query with an appropriate flash message
   def range_limit_error
     error = check_dates(params) || "general"
-    redirect_to params.except(:range)
+    redirect_to search_state.to_h.except(:range)
     flash[:notice] = I18n.t("blacklight.search.errors.publication_year_range.#{error}")
-  end
-
-  def blacklight_solr
-    @solr ||=  RSolr.connect(blacklight_solr_config)
-  end
-
-  def blacklight_solr_config
-    Blacklight.solr_config
   end
 
   def credits

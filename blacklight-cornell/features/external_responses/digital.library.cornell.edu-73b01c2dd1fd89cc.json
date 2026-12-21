@@ -1,0 +1,54 @@
+{
+  "key": "GET https://digital.library.cornell.edu/catalog.bento?q=eye+tracking&utf8=%E2%9C%93&search_field=all_fields&rows=3",
+  "response": {
+    "response": {
+      "docs": [
+        {
+          "id": "may865301",
+          "title_tesim": [
+            "Elegiac poem on the death of Nathaniel Peabody Rogers"
+          ],
+          "collection_tesim": [
+            "Samuel J. May Anti-Slavery Pamphlet Collection"
+          ],
+          "date_tesim": [
+            "1846"
+          ]
+        },
+        {
+          "id": "sea066",
+          "title_tesim": [
+            "Eighteen hundred miles on a Burmese tat : through Burmah, Siam, and the eastern Shan States"
+          ],
+          "creator_facet_tesim": [
+            "Younghusband, G. J. (George John)"
+          ],
+          "collection_tesim": [
+            "Southeast Asia Visions"
+          ],
+          "date_tesim": [
+            "1888"
+          ]
+        },
+        {
+          "id": "sea345",
+          "title_tesim": [
+            "Wild sports of Burma and Assam"
+          ],
+          "creator_facet_tesim": [
+            "Pollok, Fitz William Thomas"
+          ],
+          "collection_tesim": [
+            "Southeast Asia Visions"
+          ],
+          "date_tesim": [
+            "1900"
+          ]
+        }
+      ],
+      "pages": {
+        "total_count": 217
+      }
+    }
+  }
+}

@@ -36,7 +36,7 @@
 	}
 }
 .facets-heading {
-	font-size: 1.25rem;
+	@include font-size(1.2rem);
 }
 
 // DACCESS-290; label for multiple language values
@@ -185,7 +185,7 @@
 .selected-facets,
 .advanced-facets {
 	clear: both;
-	padding: 1.5em 0 0;
+	padding: 1.5rem 0 1rem;
 	i { 
 		color: $cornell-primary;
 	}

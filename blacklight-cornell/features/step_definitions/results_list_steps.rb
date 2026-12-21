@@ -74,11 +74,7 @@ Then (/^I select the sort option '(.*)'$/) do | option |
 end
 
 Then("I click on the first search result") do
-  patiently do
-    within (page.find('#documents')) do
-      first(:css, 'h2.blacklight-title_display a').click
-    end
-  end
+  find('#documents').first(:css, 'h2.blacklight-title_display a').click
 end
 
 Then (/^I visit Books page '(.*)' with '(.*)' per page$/) do |page, perpage|
