@@ -3,6 +3,8 @@ module ExternalDataHelper
 	require 'json'
  	def get_exclusion(key, exclude_entities)
  		return_json = {"exclusion": false}
+ 		# Unquoted catalog ids load as numbers, so compare as text
+ 		exclude_entities = exclude_entities.transform_keys(&:to_s)
  		# Commenting out code which replaced ending punctuation
  		# Now checks directly against the string
  		# Heading in yaml file must exactly match the heading field in the solr index

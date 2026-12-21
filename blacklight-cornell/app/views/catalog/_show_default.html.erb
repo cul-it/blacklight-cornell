@@ -5,3 +5,6 @@
 
 <%# Empty div with data-attributes for javascript %>
 <%= content_tag :div, nil, id: 'work', class: 'd-none', data: { heading: document['authortitle_facet'] } %>
+
+<%# Hide Wikidata if this catalog id is in excludeEntities.yml %>
+<%= hidden_field_tag nil, check_permissions(document.id).to_json, id: 'exclusions' %>
