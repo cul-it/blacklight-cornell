@@ -1,5 +1,73 @@
 # Changelog
 
+## 2026-12-18 - Sprint release (dev -> main)
+<!-- changelog-release-pr: #2603 -->
+
+### 🐛 Bug Fixes
+
+- Fix search result counters so page 2 starts at 21 instead of 41 by @ebtoner in [#2557](https://github.com/cul-it/blacklight-cornell/pull/2557) ([DACCESS-1028](https://culibrary.atlassian.net/browse/DACCESS-1028)) (#2557)
+- Fix Docker Scout vulnerabilities and pin json below 3.0 so the app starts in production by @JeremyDuncan in [#2568](https://github.com/cul-it/blacklight-cornell/pull/2568) ([DACCESS-932](https://culibrary.atlassian.net/browse/DACCESS-932), [DACCESS-1040](https://culibrary.atlassian.net/browse/DACCESS-1040)) (#2568)
+- Resolve 500 error after successfully emailing records from the Book Bag by @ebtoner in [#2581](https://github.com/cul-it/blacklight-cornell/pull/2581) ([DACCESS-1070](https://culibrary.atlassian.net/browse/DACCESS-1070)) (#2581)
+- Resolve failing email specs by choosing the login check per request by @JeremyDuncan in [#2588](https://github.com/cul-it/blacklight-cornell/pull/2588) ([DACCESS-1089](https://culibrary.atlassian.net/browse/DACCESS-1089)) (#2588)
+- Fix empty list in online links and improve link and status styling in the Availability box by @mhk33 in [#2590](https://github.com/cul-it/blacklight-cornell/pull/2590) ([DACCESS-1086](https://culibrary.atlassian.net/browse/DACCESS-1086), [DACCESS-962](https://culibrary.atlassian.net/browse/DACCESS-962)) (#2590)
+- Fix virtual shelf loading when opening items from Selected Items or Book Bag by @JeremyDuncan in [#2598](https://github.com/cul-it/blacklight-cornell/pull/2598) ([DACCESS-1041](https://culibrary.atlassian.net/browse/DACCESS-1041)) (#2598)
+- Fix broken email button on the Selected Items page by @ebtoner in [#2599](https://github.com/cul-it/blacklight-cornell/pull/2599) ([DACCESS-1076](https://culibrary.atlassian.net/browse/DACCESS-1076)) (#2599)
+- Fix virtual browse updating when a different call number is selected on item records by @ebtoner in [#2596](https://github.com/cul-it/blacklight-cornell/pull/2596) ([DACCESS-877](https://culibrary.atlassian.net/browse/DACCESS-877)) (#2596)
+- Show Previous/Next links on item pages opened in a new tab from search results by @JeremyDuncan in [#2597](https://github.com/cul-it/blacklight-cornell/pull/2597) ([DACCESS-1094](https://culibrary.atlassian.net/browse/DACCESS-1094)) (#2597)
+- Remove Cancel links and clean up email and bookmark modals by @ebtoner in [#2600](https://github.com/cul-it/blacklight-cornell/pull/2600) ([DACCESS-1078](https://culibrary.atlassian.net/browse/DACCESS-1078)) (#2600)
+- Render the linked data acknowledgement only when data exists and fix bottom margins on browse info pages by @JeremyDuncan in [#2356](https://github.com/cul-it/blacklight-cornell/pull/2356) ([DACCESS-609](https://culibrary.atlassian.net/browse/DACCESS-609)) (#2356)
+- Fix flaky tests by using saved responses for external services and stabilizing Selenium by @JeremyDuncan in [#2576](https://github.com/cul-it/blacklight-cornell/pull/2576) ([DACCESS-913](https://culibrary.atlassian.net/browse/DACCESS-913)) (#2576)
+- Fix bug where suppressed records appear in call number browse [#93](https://github.com/cul-it/da-solr-availability/pull/93) ([DACCESS-1053](https://culibrary.atlassian.net/browse/DACCESS-1053))
+- Don't build subject term json when term is empty string [#236](https://github.com/cul-it/da-solr/pull/236) ([DACCESS-904](https://culibrary.atlassian.net/browse/DACCESS-904))
+
+### 🚀 Features
+
+- Replace Source Sans Pro with the system font stack for better diacritics display and faster loading by @mhk33 in [#2558](https://github.com/cul-it/blacklight-cornell/pull/2558) ([DACCESS-1038](https://culibrary.atlassian.net/browse/DACCESS-1038)) (#2558)
+- Adjust font sizes across the catalog for the system font change and soften home page wording by @mhk33 in [#2564](https://github.com/cul-it/blacklight-cornell/pull/2564) ([DACCESS-1038](https://culibrary.atlassian.net/browse/DACCESS-1038)) (#2564)
+- Show a helpful contact-us message in the Availability box when a record has no holdings by @mhk33 in [#2574](https://github.com/cul-it/blacklight-cornell/pull/2574) ([DACCESS-1013](https://culibrary.atlassian.net/browse/DACCESS-1013)) (#2574)
+- Add a Cornell-branded signature to record emails and clean up the email template and previews by @ebtoner in [#2569](https://github.com/cul-it/blacklight-cornell/pull/2569) ([DACCESS-844](https://culibrary.atlassian.net/browse/DACCESS-844)) (#2569)
+- Clean up base styles with consistent highlight boxes and remove the unneeded top link by @mhk33 in [#2586](https://github.com/cul-it/blacklight-cornell/pull/2586) ([DACCESS-982](https://culibrary.atlassian.net/browse/DACCESS-982)) (#2586)
+- Add language attributes to non-English record titles for screen readers by @ebtoner in [#2579](https://github.com/cul-it/blacklight-cornell/pull/2579) ([DACCESS-964](https://culibrary.atlassian.net/browse/DACCESS-964)) (#2579) [#92](https://github.com/cul-it/da-solr-availability/pull/92) [#237](https://github.com/cul-it/da-solr/pull/237) [#226](https://github.com/cul-it/da-solr/pull/226) ([DACCESS-964](https://culibrary.atlassian.net/browse/DACCESS-593)) (#593)
+- Prevent duplicate ArchivesSpace links from appearing as Finding Aid links by @sarah-cul in [#2580](https://github.com/cul-it/blacklight-cornell/pull/2580) ([DACCESS-1013](https://culibrary.atlassian.net/browse/DACCESS-1013)) (#2580)
+- Allow hiding Wikidata on specific Author-Title browse pages and catalog items by @JeremyDuncan in [#2602](https://github.com/cul-it/blacklight-cornell/pull/2602) ([DACCESS-23](https://culibrary.atlassian.net/browse/DACCESS-23)) (#2602)
+- Don't show subject terms with no source vocabulary when LC subjects are also present [#241](https://github.com/cul-it/da-solr/pull/241) ([DACCESS-1069](https://culibrary.atlassian.net/browse/DACCESS-1069))
+- Recognize "Willis Room" as a call number prefix [#93](https://github.com/cul-it/da-solr-availability/pull/93) ([DACCESS-1053](https://culibrary.atlassian.net/browse/DACCESS-1053))
+- Add Olin Library > Games to location facet ([DACCESS-1048](https://culibrary.atlassian.net/browse/DACCESS-1048))
+- Add LC authority identifiers to author, author-title, and subject indexes [#238](https://github.com/cul-it/da-solr/pull/238) ([DACCESS-1046](https://culibrary.atlassian.net/browse/DACCESS-1046))
+- Add binding notes to display [#239](https://github.com/cul-it/da-solr/pull/239) ([DACCESS-1027](https://culibrary.atlassian.net/browse/DACCESS-1027))
+- Add counts for open recall, page, and hold requests to indexed data [#94](https://github.com/cul-it/da-solr-availability/pull/94) ([DACCESS-155](https://culibrary.atlassian.net/browse/DACCESS-155))
+- Apply more agressive subject display de-duplication [#236](https://github.com/cul-it/da-solr/pull/236) ([DACCESS-652](https://culibrary.atlassian.net/browse/DACCESS-652))
+- Add video-game subject vocabulary terms (vgmsgg, vgmsng, olacvggt) to display [#236](https://github.com/cul-it/da-solr/pull/236) ([DACCESS-928](https://culibrary.atlassian.net/browse/DACCESS-928))
+
+### 🧰 Maintenance
+
+- Update bump of dependencies, rolling 15 Dependabot updates (Rails 8.1.4.1, nokogiri, omniauth and others) into one by @JeremyDuncan in [#2566](https://github.com/cul-it/blacklight-cornell/pull/2566) ([DACCESS-1040](https://culibrary.atlassian.net/browse/DACCESS-1040)) (#2566)
+- Add git back to development images so git-sourced gems can be updated in dev containers by @JeremyDuncan in [#2573](https://github.com/cul-it/blacklight-cornell/pull/2573) (#2573)
+- Remove unnecessary gems, upgrade sprockets to v4, dotenv and puma by @chrisrlc in [#2567](https://github.com/cul-it/blacklight-cornell/pull/2567) ([DACCESS-1020](https://culibrary.atlassian.net/browse/DACCESS-1020)) (#2567)
+- Remove unused capybara-email gem by @chrisrlc in [#2578](https://github.com/cul-it/blacklight-cornell/pull/2578) ([DACCESS-1020](https://culibrary.atlassian.net/browse/DACCESS-1020)) (#2578)
+- Address Ruby 3.4 frozen string literal warnings by @chrisrlc in [#2577](https://github.com/cul-it/blacklight-cornell/pull/2577) ([DACCESS-987](https://culibrary.atlassian.net/browse/DACCESS-987)) (#2577)
+- Remove obsolete SerialsSolutions erm_data update functionality by @chrisrlc in [#2575](https://github.com/cul-it/blacklight-cornell/pull/2575) ([DACCESS-605](https://culibrary.atlassian.net/browse/DACCESS-605)) (#2575)
+- Upgrade Ruby to 4.0.10 by @chrisrlc in [#2582](https://github.com/cul-it/blacklight-cornell/pull/2582) (#2582)
+- Remove the unmaintained spreewald gem from Cucumber tests by @JeremyDuncan in [#2584](https://github.com/cul-it/blacklight-cornell/pull/2584) ([DACCESS-1073](https://culibrary.atlassian.net/browse/DACCESS-1073)) (#2584)
+- Rewrite CoffeeScript in plain JavaScript and fix related tests by @chrisrlc in [#2587](https://github.com/cul-it/blacklight-cornell/pull/2587) ([DACCESS-966](https://culibrary.atlassian.net/browse/DACCESS-966)) (#2587)
+- Point test environment to S3 and new test Solr indexes, and clean up unused Solr config by @chrisrlc in [#2591](https://github.com/cul-it/blacklight-cornell/pull/2591) ([DACCESS-697](https://culibrary.atlassian.net/browse/DACCESS-697)) (#2591)
+- Resolve SimpleCov deprecation warnings in test output by @JeremyDuncan in [#2594](https://github.com/cul-it/blacklight-cornell/pull/2594) ([DACCESS-1091](https://culibrary.atlassian.net/browse/DACCESS-1091)) (#2594)
+- Enable Rails strong parameters to prevent unpermitted mass assignment by @chrisrlc in [#2595](https://github.com/cul-it/blacklight-cornell/pull/2595) ([DACCESS-738](https://culibrary.atlassian.net/browse/DACCESS-738)) (#2595)
+- Clean up stylesheets and remove old logos; fix email modal field widths by @mhk33 in [#2593](https://github.com/cul-it/blacklight-cornell/pull/2593) ([DACCESS-982](https://culibrary.atlassian.net/browse/DACCESS-982), [DACCESS-1100](https://culibrary.atlassian.net/browse/DACCESS-1100)) (#2593)
+- Update blacklight_cornell_requests and my_account gem versions by @sarah-cul in [#2605](https://github.com/cul-it/blacklight-cornell/pull/2605) (#2605)
+- Update changelog workflow to create one release-notes PR per sprint and skip Jenkins tests for changelog-only changes by @JeremyDuncan in [#2559](https://github.com/cul-it/blacklight-cornell/pull/2559) ([DACCESS-952](https://culibrary.atlassian.net/browse/DACCESS-952)) (#2559)
+- Remove Captcha code and the custom email form view in favor of Blacklight defaults by @ebtoner in [#2583](https://github.com/cul-it/blacklight-cornell/pull/2583) ([DACCESS-1071](https://culibrary.atlassian.net/browse/DACCESS-1071)) (#2583)
+- Remove unused VCR gem and share Solr retry logic with RSpec tests by @JeremyDuncan in [#2592](https://github.com/cul-it/blacklight-cornell/pull/2592) ([DACCESS-1090](https://culibrary.atlassian.net/browse/DACCESS-1090)) (#2592)
+- Improve speed of nightly updates to author, author-title, subject browse data [#238](https://github.com/cul-it/da-solr/pull/238) ([DACCESS-1047](https://culibrary.atlassian.net/browse/DACCESS-1047))
+- Restructure nightly export to POD for speed and stability ([DACCESS-1012](https://culibrary.atlassian.net/browse/DACCESS-1012))
+- Restructure indexing code to introduce timeouts on all web, Folio, and database requests [#242](https://github.com/cul-it/da-solr/pull/242) [#95](https://github.com/cul-it/da-solr-availability/pull/95) ([DACCESS-1009](https://culibrary.atlassian.net/browse/DACCESS-1009))
+- Restructure subject term vocabulary identification to ignore slashes and any following text [#236](https://github.com/cul-it/da-solr/pull/236) [#95](https://github.com/cul-it/da-solr-availability/pull/95) ([DACCESS-578](https://culibrary.atlassian.net/browse/DACCESS-578))
+
+### 🦮 Accessibility
+
+- Add a screen-reader label to the search logic info icon by @mhk33 in [#2589](https://github.com/cul-it/blacklight-cornell/pull/2589) ([DACCESS-1079](https://culibrary.atlassian.net/browse/DACCESS-1079)) (#2589)
+- Refactor Aeon request views to use shared Rails assets and improve wording by @sarah-cul in [#2585](https://github.com/cul-it/blacklight-cornell/pull/2585) ([DACCESS-971](https://culibrary.atlassian.net/browse/DACCESS-971), [DACCESS-1056](https://culibrary.atlassian.net/browse/DACCESS-1056)) (#2585)
+
 ## 2026-11-19 - Sprint release (dev -> main)
 
 ### 🧰 Maintenance
