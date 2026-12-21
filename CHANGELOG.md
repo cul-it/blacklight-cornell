@@ -17,6 +17,7 @@
 - Remove Cancel links and clean up email and bookmark modals by @ebtoner in [#2600](https://github.com/cul-it/blacklight-cornell/pull/2600) ([DACCESS-1078](https://culibrary.atlassian.net/browse/DACCESS-1078)) (#2600)
 - Render the linked data acknowledgement only when data exists and fix bottom margins on browse info pages by @JeremyDuncan in [#2356](https://github.com/cul-it/blacklight-cornell/pull/2356) ([DACCESS-609](https://culibrary.atlassian.net/browse/DACCESS-609)) (#2356)
 - Fix flaky tests by using saved responses for external services and stabilizing Selenium by @JeremyDuncan in [#2576](https://github.com/cul-it/blacklight-cornell/pull/2576) ([DACCESS-913](https://culibrary.atlassian.net/browse/DACCESS-913)) (#2576)
+- Fix bug where suppressed records appear in call number browse [#93](https://github.com/cul-it/da-solr-availability/pull/93) ([DACCESS-1053](https://culibrary.atlassian.net/browse/DACCESS-1053))
 
 ### 🚀 Features
 
@@ -28,6 +29,11 @@
 - Add language attributes to non-English record titles for screen readers by @ebtoner in [#2579](https://github.com/cul-it/blacklight-cornell/pull/2579) ([DACCESS-964](https://culibrary.atlassian.net/browse/DACCESS-964)) (#2579)
 - Prevent duplicate ArchivesSpace links from appearing as Finding Aid links by @sarah-cul in [#2580](https://github.com/cul-it/blacklight-cornell/pull/2580) ([DACCESS-1013](https://culibrary.atlassian.net/browse/DACCESS-1013)) (#2580)
 - Allow hiding Wikidata on specific Author-Title browse pages and catalog items by @JeremyDuncan in [#2602](https://github.com/cul-it/blacklight-cornell/pull/2602) ([DACCESS-23](https://culibrary.atlassian.net/browse/DACCESS-23)) (#2602)
+- Don't show subject terms with no source vocabulary when LC subjects are also present [#241](https://github.com/cul-it/da-solr/pull/241) ([DACCESS-1069](https://culibrary.atlassian.net/browse/DACCESS-1069))
+- Recognize "Willis Room" as a call number prefix [#93](https://github.com/cul-it/da-solr-availability/pull/93) ([DACCESS-1053](https://culibrary.atlassian.net/browse/DACCESS-1053))
+- Add Olin Library > Games to location facet ([DACCESS-1048](https://culibrary.atlassian.net/browse/DACCESS-1048))
+- Add LC authority identifiers to author, author-title, and subject indexes [#238](https://github.com/cul-it/da-solr/pull/238) ([DACCESS-1046](https://culibrary.atlassian.net/browse/DACCESS-1046))
+- Add binding notes to display [#239](https://github.com/cul-it/da-solr/pull/239) ([DACCESS-1027](https://culibrary.atlassian.net/browse/DACCESS-1027))
 
 ### 🧰 Maintenance
 
@@ -48,6 +54,9 @@
 - Update changelog workflow to create one release-notes PR per sprint and skip Jenkins tests for changelog-only changes by @JeremyDuncan in [#2559](https://github.com/cul-it/blacklight-cornell/pull/2559) ([DACCESS-952](https://culibrary.atlassian.net/browse/DACCESS-952)) (#2559)
 - Remove Captcha code and the custom email form view in favor of Blacklight defaults by @ebtoner in [#2583](https://github.com/cul-it/blacklight-cornell/pull/2583) ([DACCESS-1071](https://culibrary.atlassian.net/browse/DACCESS-1071)) (#2583)
 - Remove unused VCR gem and share Solr retry logic with RSpec tests by @JeremyDuncan in [#2592](https://github.com/cul-it/blacklight-cornell/pull/2592) ([DACCESS-1090](https://culibrary.atlassian.net/browse/DACCESS-1090)) (#2592)
+- Improve speed of nightly updates to author, author-title, subject browse data [#238](https://github.com/cul-it/da-solr/pull/238) ([DACCESS-1047](https://culibrary.atlassian.net/browse/DACCESS-1047))
+- Restructure nightly export to POD for speed and stability ([DACCESS-1012](https://culibrary.atlassian.net/browse/DACCESS-1012))
+- Restructure indexing code to introduce timeouts on all web, Folio, and database requests [#242](https://github.com/cul-it/da-solr/pull/242) [#95](https://github.com/cul-it/da-solr-availability/pull/95) ([DACCESS-1009](https://culibrary.atlassian.net/browse/DACCESS-1009))
 
 ### 🦮 Accessibility
 
