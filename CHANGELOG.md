@@ -15,6 +15,8 @@
 - Fix virtual browse updating when a different call number is selected on item records ([DACCESS-877](https://culibrary.atlassian.net/browse/DACCESS-877)) (#2596)
 - Show Previous/Next links on item pages opened in a new tab from search results ([DACCESS-1094](https://culibrary.atlassian.net/browse/DACCESS-1094)) (#2597)
 - Remove Cancel links and clean up email and bookmark modals ([DACCESS-1078](https://culibrary.atlassian.net/browse/DACCESS-1078)) (#2600)
+- Render the linked data acknowledgement only when data exists and fix bottom margins on browse info pages ([DACCESS-609](https://culibrary.atlassian.net/browse/DACCESS-609)) (#2356)
+- Fix flaky tests by using saved responses for external services and stabilizing Selenium ([DACCESS-913](https://culibrary.atlassian.net/browse/DACCESS-913)) (#2576)
 
 ### 🚀 Features
 
@@ -43,19 +45,14 @@
 - Enable Rails strong parameters to prevent unpermitted mass assignment ([DACCESS-738](https://culibrary.atlassian.net/browse/DACCESS-738)) (#2595)
 - Clean up stylesheets and remove old logos; fix email modal field widths ([DACCESS-982](https://culibrary.atlassian.net/browse/DACCESS-982), [DACCESS-1100](https://culibrary.atlassian.net/browse/DACCESS-1100)) (#2593)
 - Update blacklight_cornell_requests and my_account gem versions (#2605)
+- Update changelog workflow to create one release-notes PR per sprint and skip Jenkins tests for changelog-only changes ([DACCESS-952](https://culibrary.atlassian.net/browse/DACCESS-952)) (#2559)
+- Remove Captcha code and the custom email form view in favor of Blacklight defaults ([DACCESS-1071](https://culibrary.atlassian.net/browse/DACCESS-1071)) (#2583)
+- Remove unused VCR gem and share Solr retry logic with RSpec tests ([DACCESS-1090](https://culibrary.atlassian.net/browse/DACCESS-1090)) (#2592)
 
 ### 🦮 Accessibility
 
 - Add a screen-reader label to the search logic info icon ([DACCESS-1079](https://culibrary.atlassian.net/browse/DACCESS-1079)) (#2589)
 - Refactor Aeon request views to use shared Rails assets and improve wording ([DACCESS-971](https://culibrary.atlassian.net/browse/DACCESS-971), [DACCESS-1056](https://culibrary.atlassian.net/browse/DACCESS-1056)) (#2585)
-
-
-### Needs Review
-- 🧰 Maintenance Update changelog workflow to create one release-notes PR per sprint and skip Jenkins tests for changelog-only changes ([DACCESS-952](https://culibrary.atlassian.net/browse/DACCESS-952)) (#2559) — _Type of Change not visible (body truncated); inferred as Maintenance_
-- 🧰 Maintenance Render the linked data acknowledgement only when data exists and fix bottom margins on browse info pages ([DACCESS-609](https://culibrary.atlassian.net/browse/DACCESS-609)) (#2356) — _No PR template; category inferred as Maintenance (could be a bug fix)_
-- 🧰 Maintenance Remove Captcha code and the custom email form view in favor of Blacklight defaults ([DACCESS-1071](https://culibrary.atlassian.net/browse/DACCESS-1071)) (#2583) — _Type of Change not visible (body truncated); inferred as Maintenance_
-- 🧰 Maintenance Fix flaky tests by using saved responses for external services and stabilizing Selenium ([DACCESS-913](https://culibrary.atlassian.net/browse/DACCESS-913)) (#2576) — _Type of Change and Jira ticket not visible (body truncated); inferred as Maintenance_
-- 🧰 Maintenance Remove unused VCR gem and share Solr retry logic with RSpec tests ([DACCESS-1090](https://culibrary.atlassian.net/browse/DACCESS-1090)) (#2592) — _Type of Change not visible (body truncated); inferred as Maintenance_
 
 ## 2026-11-19 - Sprint release (dev -> main)
 
